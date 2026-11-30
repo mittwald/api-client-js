@@ -340,11 +340,6 @@ const buildContractApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.contractGetDetailOfContractByDomain,
     baseClient.contract.getDetailOfContractByDomain,
   ).getApiResource,
-  /** Return the Contract for the given LeadFyndrProfile. */
-  getDetailOfContractByLeadFyndr: new ApiCallAsyncResourceFactory(
-    descriptors.contractGetDetailOfContractByLeadFyndr,
-    baseClient.contract.getDetailOfContractByLeadFyndr,
-  ).getApiResource,
   /** Return the Contract for the given License. */
   getDetailOfContractByLicense: new ApiCallAsyncResourceFactory(
     descriptors.contractGetDetailOfContractByLicense,

@@ -441,10 +441,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getDetailOfContractByDomain: this.requestFunctionFactory(
       descriptors.contractGetDetailOfContractByDomain,
     ),
-    /** Return the Contract for the given LeadFyndrProfile. */
-    getDetailOfContractByLeadFyndr: this.requestFunctionFactory(
-      descriptors.contractGetDetailOfContractByLeadFyndr,
-    ),
     /** Return the Contract for the given License. */
     getDetailOfContractByLicense: this.requestFunctionFactory(
       descriptors.contractGetDetailOfContractByLicense,

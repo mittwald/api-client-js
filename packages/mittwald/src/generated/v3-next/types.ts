@@ -1172,17 +1172,6 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
-    namespace ContractGetDetailOfContractByLeadFyndr {
-      type RequestData = InferredRequestData<
-        typeof descriptors.contractGetDetailOfContractByLeadFyndr
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.contractGetDetailOfContractByLeadFyndr,
-          TStatus
-        >;
-    }
-
     namespace ContractGetDetailOfContractByLicense {
       type RequestData = InferredRequestData<
         typeof descriptors.contractGetDetailOfContractByLicense
@@ -8725,6 +8714,9 @@ export declare namespace MittwaldAPIV3Next {
         destination?:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobUrl
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobCommand;
+        /**
+         * Notification address for failed executions. It only receives notifications after it was confirmed with the link in the verification mail; until then it is returned as `notificationEmailVerification`.
+         */
         email?: string;
         failedExecutionAlertThreshold?: number;
         interval: string;
@@ -8739,6 +8731,9 @@ export declare namespace MittwaldAPIV3Next {
         active: boolean;
         concurrencyPolicy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobConcurrencyPolicy;
         description: string;
+        /**
+         * Notification address for failed executions. It only receives notifications after it was confirmed with the link in the verification mail; until then it is returned as `notificationEmailVerification`.
+         */
         email?: string;
         failedExecutionAlertThreshold?: number;
         interval: string;
@@ -13755,6 +13750,9 @@ export declare namespace MittwaldAPIV3Next {
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleIntervalUpdated
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleTtlUpdated
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenRevoked
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogGenericAction;
         aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
         credential?: {
@@ -13781,7 +13779,15 @@ export declare namespace MittwaldAPIV3Next {
         impersonator?: {};
         user?: {
           id: string;
-          type: "user" | "extension";
+          /**
+           * Description of the project API token. Only set for `scopedToken`.
+           */
+          name?: string;
+          /**
+           * `scopedToken` is a project API token acting as itself; its `id` is the token's ID.
+           *
+           */
+          type: "user" | "extension" | "scopedToken";
         };
       }
 
@@ -14937,6 +14943,359 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
+       */
+      export type DeMittwaldCensusProjectRoles =
+        "notset" | "owner" | "emailadmin" | "external";
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
+       */
+      export interface DeMittwaldCensusCustomerFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
+        }[];
+      }
+
+      /**
+       * A condition on an organization. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusCustomerCondition {
+        /**
+         * Not implemented yet.
+         */
+        agency?: {};
+        /**
+         * The organization has an active AI hosting key (not blocked, not deleted).
+         */
+        aiHosting?: {};
+        contractItem?: {
+          /**
+           * Empty means any article.
+           */
+          articleIds?: string[];
+          /**
+           * Only items with a price above 0.
+           */
+          onlyPaid?: boolean;
+        };
+        /**
+         * Not implemented yet.
+         */
+        contributor?: {
+          states?: ("registered" | "unregistered")[];
+        };
+        customerIds?: {
+          /**
+           * @minItems 1
+           */
+          customerIds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * Matches organizations for which the condition does not hold.
+         */
+        negate?: boolean;
+        projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
+      }
+
+      export interface DeMittwaldCensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?:
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface DeMittwaldCensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface DeMittwaldCensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
+      /**
+       * A project the project conditions of the filter hit (projectWith, not negated).
+       */
+      export interface DeMittwaldCensusMatchedProject {
+        /**
+         * The project's description in mStudio. Empty if it has none.
+         */
+        name: string;
+        projectId: string;
+        shortId: string;
+      }
+
+      export interface DeMittwaldCensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface DeMittwaldCensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        userId: string;
+      }
+
+      export interface DeMittwaldCensusSelection {
+        authorId: string;
+        /**
+         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
+         */
+        automatic: boolean;
+        createdAt: string;
+        /**
+         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
+         */
+        deleted: boolean;
+        description: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
+         */
+        filter:
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
+        name: string;
+        recipientType: "customer" | "user";
+        selectionId: string;
+        /**
+         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
+         */
+        updatedAt: string;
+      }
+
+      export interface DeMittwaldCensusCustomer {
+        customerId: string;
+        customerNumber: string;
+        name: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface DeMittwaldCensusProjectMatch {
+        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+      }
+
+      /**
+       * A condition on a user. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusUserCondition {
+        /**
+         * The user is a member of an organization with one of the roles, for which all conditions hold.
+         */
+        customerWith?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles[];
+        };
+        /**
+         * Matches users for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * The user is a member of a project with one of the roles, for which all conditions hold.
+         */
+        projectWith?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectRoles[];
+        };
+        userIds?: {
+          /**
+           * @minItems 1
+           */
+          userIds: [string, ...string[]];
+        };
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
+       */
+      export type DeMittwaldCensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
+
+      /**
+       * A condition on a project. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusProjectCondition {
+        app?: {
+          appId: string;
+          /**
+           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
+           */
+          systemSoftware?: {
+            systemSoftwareId: string;
+            versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+          }[];
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+        cluster?: {
+          /**
+           * @minItems 1
+           */
+          clusterIds: [string, ...string[]];
+        };
+        database?: {
+          type: "mysql" | "redis";
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+        domain?: {
+          /**
+           * @minItems 1
+           */
+          tlds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension installed in this project.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * The project has at least `minCount` mail addresses (archived ones do not count).
+         */
+        mailAddress?: {
+          /**
+           * Count only mailboxes, not forwards.
+           */
+          mailboxesOnly?: boolean;
+          /**
+           * 0 counts as 1.
+           */
+          minCount?: number;
+        };
+        /**
+         * Matches projects for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * One of these projects, e.g. the projects affected by an incident.
+         */
+        projectIds?: {
+          /**
+           * @minItems 1
+           */
+          projectIds: [string, ...string[]];
+        };
+        /**
+         * One of these projects by short id, case does not matter.
+         */
+        projectShortIds?: {
+          /**
+           * @minItems 1
+           */
+          projectShortIds: [string, ...string[]];
+        };
+        server?: {
+          /**
+           * @minItems 1
+           */
+          serverIds: [string, ...string[]];
+        };
+        systemSoftware?: {
+          systemSoftwareId: string;
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenCreated {
+        changes: {
+          after?: {
+            description: string;
+            expiresAt: string | null;
+            scopes: string[];
+          };
+          before?: {
+            description: string | null;
+            expiresAt: string | null;
+            scopes: string[] | null;
+          };
+        };
+        name: "signup.scoped-token-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "signup.scoped-token-description-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenRevoked {
+        changes: {};
+        name: "signup.scoped-token-revoked" | "signup.scoped-token-expired";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
 
       export interface DeMittwaldCommonsAddress {
         street: string;
@@ -22787,68 +23146,7 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextCustomersCustomerIdLeadFyndrProfileContract {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldContractContract;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
+    namespace V3NextCustomersCustomerIdLeadFyndrProfileContract {}
 
     namespace V3NextLicensesLicenseIdContract {
       namespace Get {
@@ -25480,6 +25778,9 @@ export declare namespace MittwaldAPIV3Next {
             destination?:
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobUrl
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobCommand;
+            /**
+             * Notification address for failed executions. A new address only receives notifications after it was confirmed: it gets a verification mail and is returned as `notificationEmailVerification` until then, while the confirmed address keeps receiving them. Sending the confirmed or the pending address again changes nothing (the confirmed one withdraws a pending address); an empty string removes both. An address gets at most one verification mail per 10 minutes, across all cronjobs; a later one is sent when that time is over.
+             */
             email?: string;
             failedExecutionAlertThreshold?: number;
             interval?: string;
@@ -25761,6 +26062,14 @@ export declare namespace MittwaldAPIV3Next {
           }
 
           namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
