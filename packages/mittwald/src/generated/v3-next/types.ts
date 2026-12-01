@@ -15030,6 +15030,19 @@ export declare namespace MittwaldAPIV3Next {
         projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
       }
 
+      export interface DeMittwaldCensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
       /**
        * A project the project conditions of the filter hit (projectWith, not negated).
        */
@@ -15042,18 +15055,29 @@ export declare namespace MittwaldAPIV3Next {
         shortId: string;
       }
 
-      export interface DeMittwaldCensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
+      export interface DeMittwaldCensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface DeMittwaldCensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
         /**
          * Projects the project conditions of the filter hit; empty if it has none.
          */
         projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
+        userId: string;
       }
 
       export interface DeMittwaldCensusSelection {
@@ -15083,28 +15107,18 @@ export declare namespace MittwaldAPIV3Next {
         updatedAt: string;
       }
 
-      export interface DeMittwaldCensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface DeMittwaldCensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
+      export interface DeMittwaldCensusCustomer {
+        customerId: string;
+        customerNumber: string;
         name: string;
         /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         * Projects the project conditions of the filter hit; empty if it has none.
          */
-        recipientType: "customer" | "user";
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
       }
 
       /**
@@ -15141,20 +15155,6 @@ export declare namespace MittwaldAPIV3Next {
            */
           userIds: [string, ...string[]];
         };
-      }
-
-      export interface DeMittwaldCensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        userId: string;
       }
 
       /**

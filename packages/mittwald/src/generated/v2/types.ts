@@ -14943,23 +14943,6 @@ export declare namespace MittwaldAPIV2 {
       }
 
       /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface CensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface CensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV2.Components.Schemas.CensusUserCondition[];
-        }[];
-      }
-
-      /**
        * A condition on an organization. Exactly one of the conditions must be set.
        */
       export interface CensusCustomerCondition {
@@ -15009,6 +14992,36 @@ export declare namespace MittwaldAPIV2 {
         projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
       }
 
+      export interface CensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface CensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface CensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
       /**
        * A project the project conditions of the filter hit (projectWith, not negated).
        */
@@ -15021,18 +15034,29 @@ export declare namespace MittwaldAPIV2 {
         shortId: string;
       }
 
-      export interface CensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
+      export interface CensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface CensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
         /**
          * Projects the project conditions of the filter hit; empty if it has none.
          */
         projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
+        userId: string;
       }
 
       export interface CensusSelection {
@@ -15062,28 +15086,25 @@ export declare namespace MittwaldAPIV2 {
         updatedAt: string;
       }
 
-      export interface CensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface CensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
+      export interface CensusCustomer {
+        customerId: string;
+        customerNumber: string;
         name: string;
         /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         * Projects the project conditions of the filter hit; empty if it has none.
          */
-        recipientType: "customer" | "user";
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface CensusProjectMatch {
+        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
       }
 
       /**
@@ -15120,27 +15141,6 @@ export declare namespace MittwaldAPIV2 {
            */
           userIds: [string, ...string[]];
         };
-      }
-
-      export interface CensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        userId: string;
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface CensusProjectMatch {
-        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
       }
 
       /**
