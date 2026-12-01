@@ -6980,6 +6980,10 @@ export declare namespace MittwaldAPIV3Next {
          * Whether automatic updates are activated.
          */
         autoUpdatesActivated?: boolean;
+        /**
+         * Whether automatic updates were deactivated because an automatic update failed. Reset when automatic updates are activated again and not set by a manual deactivation, so it distinguishes a failure-induced stop from a deliberate deactivation.
+         */
+        autoUpdatesStoppedAfterFailure?: boolean;
         createdAt: string;
         customDocumentRoot?: string;
         deletionRequested?: boolean;
@@ -6989,7 +6993,7 @@ export declare namespace MittwaldAPIV3Next {
         id: string;
         installationPath: string;
         /**
-         * When the last automatic update failed. Automatic updates are deactivated after a failure. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; combine it with `autoUpdatesActivated` (e.g. only warn while that is false).
+         * When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure.
          */
         lastAutoUpdateFailedAt?: string;
         /**
@@ -14960,6 +14964,23 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface DeMittwaldCensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface DeMittwaldCensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
+        }[];
+      }
+
+      /**
        * A condition on an organization. Exactly one of the conditions must be set.
        */
       export interface DeMittwaldCensusCustomerCondition {
@@ -15009,38 +15030,6 @@ export declare namespace MittwaldAPIV3Next {
         projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
       }
 
-      export interface DeMittwaldCensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
-        name: string;
-        /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
-         */
-        recipientType: "customer" | "user";
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
       /**
        * A project the project conditions of the filter hit (projectWith, not negated).
        */
@@ -15053,29 +15042,18 @@ export declare namespace MittwaldAPIV3Next {
         shortId: string;
       }
 
-      export interface DeMittwaldCensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface DeMittwaldCensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
+      export interface DeMittwaldCensusCustomer {
+        customerId: string;
+        customerNumber: string;
+        name: string;
         /**
          * Projects the project conditions of the filter hit; empty if it has none.
          */
         projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        userId: string;
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
       }
 
       export interface DeMittwaldCensusSelection {
@@ -15105,25 +15083,28 @@ export declare namespace MittwaldAPIV3Next {
         updatedAt: string;
       }
 
-      export interface DeMittwaldCensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
+      export interface DeMittwaldCensusRecipient {
         /**
-         * Projects the project conditions of the filter hit; empty if it has none.
+         * Primary e-mail address, lower-cased. Empty if the user has none.
          */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
+        userId: string;
       }
 
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+      export interface DeMittwaldCensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
       }
 
       /**
@@ -15160,6 +15141,27 @@ export declare namespace MittwaldAPIV3Next {
            */
           userIds: [string, ...string[]];
         };
+      }
+
+      export interface DeMittwaldCensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        userId: string;
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface DeMittwaldCensusProjectMatch {
+        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
       }
 
       /**

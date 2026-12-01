@@ -6978,6 +6978,10 @@ export declare namespace MittwaldAPIV2 {
          * Whether automatic updates are activated.
          */
         autoUpdatesActivated?: boolean;
+        /**
+         * Whether automatic updates were deactivated because an automatic update failed. Reset when automatic updates are activated again and not set by a manual deactivation, so it distinguishes a failure-induced stop from a deliberate deactivation.
+         */
+        autoUpdatesStoppedAfterFailure?: boolean;
         createdAt: string;
         customDocumentRoot?: string;
         deletionRequested?: boolean;
@@ -6987,7 +6991,7 @@ export declare namespace MittwaldAPIV2 {
         id: string;
         installationPath: string;
         /**
-         * When the last automatic update failed. Automatic updates are deactivated after a failure. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; combine it with `autoUpdatesActivated` (e.g. only warn while that is false).
+         * When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure.
          */
         lastAutoUpdateFailedAt?: string;
         /**
@@ -15005,19 +15009,30 @@ export declare namespace MittwaldAPIV2 {
         projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
       }
 
-      export interface CensusSelectionInput {
-        description?: string;
+      /**
+       * A project the project conditions of the filter hit (projectWith, not negated).
+       */
+      export interface CensusMatchedProject {
         /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         * The project's description in mStudio. Empty if it has none.
          */
-        filter?:
-          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
-          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
+        name: string;
+        projectId: string;
+        shortId: string;
+      }
+
+      export interface CensusCustomer {
+        customerId: string;
+        customerNumber: string;
         name: string;
         /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         * Projects the project conditions of the filter hit; empty if it has none.
          */
-        recipientType: "customer" | "user";
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
       }
 
       export interface CensusSelection {
@@ -15047,26 +15062,6 @@ export declare namespace MittwaldAPIV2 {
         updatedAt: string;
       }
 
-      export interface CensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        userId: string;
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type CensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
-
       export interface CensusRecipient {
         /**
          * Primary e-mail address, lower-cased. Empty if the user has none.
@@ -15078,30 +15073,17 @@ export declare namespace MittwaldAPIV2 {
         userId: string;
       }
 
-      /**
-       * A project the project conditions of the filter hit (projectWith, not negated).
-       */
-      export interface CensusMatchedProject {
+      export interface CensusSelectionInput {
+        description?: string;
         /**
-         * The project's description in mStudio. Empty if it has none.
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
          */
-        name: string;
-        projectId: string;
-        shortId: string;
-      }
-
-      export interface CensusCustomer {
-        customerId: string;
-        customerNumber: string;
+        filter?: {};
         name: string;
         /**
-         * Projects the project conditions of the filter hit; empty if it has none.
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
          */
-        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
+        recipientType: "customer" | "user";
       }
 
       /**
@@ -15140,12 +15122,32 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
+      export interface CensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        userId: string;
+      }
+
       /**
        * All conditions hold for the same project.
        */
       export interface CensusProjectMatch {
         allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
       }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
+       */
+      export type CensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
 
       /**
        * A condition on a project. Exactly one of the conditions must be set.
