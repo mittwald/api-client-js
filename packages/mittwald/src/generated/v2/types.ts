@@ -5068,10 +5068,24 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface AihostingModel {
+        activeAt: string;
         displayName: string;
         docLink: string;
         label?: "lts" | "stable" | "experimental" | "legacy stable" | "preview";
         name: string;
+        /**
+         * The model is switched off at this date.
+         */
+        removalAt?: string;
+        /**
+         * This model was replaced by this value.
+         */
+        replacedBy?: string;
+        /**
+         * List of models which were replaced by this model.
+         */
+        replacesModelNames: string[];
+        status: MittwaldAPIV2.Components.Schemas.AihostingModelStatus;
         termsOfServiceLink: string;
         tokenFactor: number;
       }
@@ -10591,9 +10605,21 @@ export declare namespace MittwaldAPIV2 {
         iban: string;
       }
 
+      /**
+       * Details of the cancellation document. cancellationId is the reversing
+       * CANCELLATION document; its cancellationOf points to the original. Can
+       * be absent for a short while just after creation.
+       *
+       */
       export interface InvoiceCancellation {
+        /**
+         * The ID of the cancellation document, not the original invoice.
+         */
         cancellationId: string;
         cancelledAt: string;
+        /**
+         * The invoice number assigned to the cancellation document, not the original document.
+         */
         correctionNumber: string;
         pdfId: string;
         reason?: string;
@@ -10651,6 +10677,11 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface InvoiceInvoice {
+        /**
+         * Recorded settlement amount in euro cents (500 means EUR 5.00).
+         * Calculated as totalGross minus the accounting open amount.
+         *
+         */
         amountPaid: number;
         cancellation?: MittwaldAPIV2.Components.Schemas.InvoiceCancellation;
         /**
@@ -10667,6 +10698,16 @@ export declare namespace MittwaldAPIV2 {
         }[];
         id: string;
         invoiceNumber: string;
+        /**
+         * REGULAR is a standard invoice. REISSUE is a replacement for a
+         * cancelled invoice. CORRECTION is a credit document selected when the
+         * gross total is negative, including corrections or partial
+         * cancellations. CANCELLATION is the separate document reversing a
+         * cancelled invoice, with the original amounts negated and
+         * cancellationOf pointing to the original invoice. CANCELLATIONs
+         * are also possible for CORRECTION documents.
+         *
+         */
         invoiceType: "REGULAR" | "REISSUE" | "CORRECTION" | "CANCELLATION";
         paymentSettings?: MittwaldAPIV2.Components.Schemas.InvoicePaymentSettings;
         pdfId: string;
@@ -10675,6 +10716,15 @@ export declare namespace MittwaldAPIV2 {
          * The ID of the Invoice that is a Reissue of this one.
          */
         reissuedBy?: string;
+        /**
+         * NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.
+         * DENIED: deprecated and not used anymore.
+         * PAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;
+         * for non-negative totals, open at/above total stays CONFIRMED,
+         * otherwise PARTIALLY_PAID, negative OVERPAID; negative totals
+         * mirrored.
+         *
+         */
         status:
           | "NEW"
           | "CONFIRMED"
@@ -10682,7 +10732,13 @@ export declare namespace MittwaldAPIV2 {
           | "PAID"
           | "PARTIALLY_PAID"
           | "OVERPAID";
+        /**
+         * Total including VAT in euro cents (595 means EUR 5.95). Credit and cancellation documents can have negative totals.
+         */
         totalGross: number;
+        /**
+         * Total excluding VAT in euro cents (500 means EUR 5.00).
+         */
         totalNet: number;
         vatId?: string;
         /**
@@ -10726,6 +10782,11 @@ export declare namespace MittwaldAPIV2 {
         method: "debit";
       }
 
+      /**
+       * Payment by invoice rather than direct debit. This payment term is
+       * not returned as a separate field in the public invoice response.
+       *
+       */
       export interface InvoicePaymentSettingsInvoice {
         method: "invoice";
       }
@@ -14055,6 +14116,9 @@ export declare namespace MittwaldAPIV2 {
          */
         publicKeys?: MittwaldAPIV2.Components.Schemas.SshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name, generated with an `sftp-` prefix and unique among live users. Clients log in as `<userName>@<projectShortId>` against `ssh.<clusterId>.<clusterDomain>` on port 22, with the project's `shortId`, `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}`.
+         */
         userName: string;
       }
 
@@ -14077,6 +14141,9 @@ export declare namespace MittwaldAPIV2 {
          */
         publicKeys?: MittwaldAPIV2.Components.Schemas.SshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name. Clients connect as `<userName>@<targetShortId>` to `ssh.<clusterId>.<clusterDomain>` on port 22; the target is an app installation's short ID (project host) or a running container's short ID. Project SSH users get a generated name with an `ssh-` prefix, signup SSH users use their signup e-mail address.
+         */
         userName: string;
       }
 
@@ -14967,6 +15034,56 @@ export declare namespace MittwaldAPIV2 {
         }[];
       }
 
+      /**
+       * A condition on an organization. Exactly one of the conditions must be set.
+       */
+      export interface CensusCustomerCondition {
+        /**
+         * Not implemented yet.
+         */
+        agency?: {};
+        /**
+         * The organization has an active AI hosting key (not blocked, not deleted).
+         */
+        aiHosting?: {};
+        contractItem?: {
+          /**
+           * Empty means any article.
+           */
+          articleIds?: string[];
+          /**
+           * Only items with a price above 0.
+           */
+          onlyPaid?: boolean;
+        };
+        /**
+         * Not implemented yet.
+         */
+        contributor?: {
+          states?: ("registered" | "unregistered")[];
+        };
+        customerIds?: {
+          /**
+           * @minItems 1
+           */
+          customerIds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * Matches organizations for which the condition does not hold.
+         */
+        negate?: boolean;
+        projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
+      }
+
       export interface CensusSelectionInput {
         description?: string;
         /**
@@ -15017,6 +15134,33 @@ export declare namespace MittwaldAPIV2 {
         userId: string;
       }
 
+      export interface CensusSelection {
+        authorId: string;
+        /**
+         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
+         */
+        automatic: boolean;
+        createdAt: string;
+        /**
+         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
+         */
+        deleted: boolean;
+        description: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
+         */
+        filter:
+          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
+          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
+        name: string;
+        recipientType: "customer" | "user";
+        selectionId: string;
+        /**
+         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
+         */
+        updatedAt: string;
+      }
+
       export interface CensusCustomer {
         customerId: string;
         customerNumber: string;
@@ -15030,19 +15174,6 @@ export declare namespace MittwaldAPIV2 {
          */
         recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
       }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface CensusProjectMatch {
-        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type CensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
 
       /**
        * A condition on a user. Exactly one of the conditions must be set.
@@ -15080,82 +15211,18 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
-      export interface CensusSelection {
-        authorId: string;
-        /**
-         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
-         */
-        automatic: boolean;
-        createdAt: string;
-        /**
-         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
-         */
-        deleted: boolean;
-        description: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
-         */
-        filter:
-          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
-          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
-        name: string;
-        recipientType: "customer" | "user";
-        selectionId: string;
-        /**
-         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
-         */
-        updatedAt: string;
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface CensusProjectMatch {
+        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
       }
 
       /**
-       * A condition on an organization. Exactly one of the conditions must be set.
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
        */
-      export interface CensusCustomerCondition {
-        /**
-         * Not implemented yet.
-         */
-        agency?: {};
-        /**
-         * The organization has an active AI hosting key (not blocked, not deleted).
-         */
-        aiHosting?: {};
-        contractItem?: {
-          /**
-           * Empty means any article.
-           */
-          articleIds?: string[];
-          /**
-           * Only items with a price above 0.
-           */
-          onlyPaid?: boolean;
-        };
-        /**
-         * Not implemented yet.
-         */
-        contributor?: {
-          states?: ("registered" | "unregistered")[];
-        };
-        customerIds?: {
-          /**
-           * @minItems 1
-           */
-          customerIds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * Matches organizations for which the condition does not hold.
-         */
-        negate?: boolean;
-        projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
-      }
+      export type CensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
 
       /**
        * A condition on a project. Exactly one of the conditions must be set.
@@ -15285,6 +15352,11 @@ export declare namespace MittwaldAPIV2 {
           description: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
         };
       }
+
+      /**
+       * Lifecycle of a model: deprecated models carry a removalAt date.
+       */
+      export type AihostingModelStatus = "active" | "deprecated";
 
       export interface CommonsAddress {
         street: string;

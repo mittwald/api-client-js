@@ -5068,10 +5068,24 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldAihostingModel {
+        activeAt: string;
         displayName: string;
         docLink: string;
         label?: "lts" | "stable" | "experimental" | "legacy stable" | "preview";
         name: string;
+        /**
+         * The model is switched off at this date.
+         */
+        removalAt?: string;
+        /**
+         * This model was replaced by this value.
+         */
+        replacedBy?: string;
+        /**
+         * List of models which were replaced by this model.
+         */
+        replacesModelNames: string[];
+        status: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAihostingModelStatus;
         termsOfServiceLink: string;
         tokenFactor: number;
       }
@@ -10607,9 +10621,21 @@ export declare namespace MittwaldAPIV3Next {
         iban: string;
       }
 
+      /**
+       * Details of the cancellation document. cancellationId is the reversing
+       * CANCELLATION document; its cancellationOf points to the original. Can
+       * be absent for a short while just after creation.
+       *
+       */
       export interface DeMittwaldInvoiceCancellation {
+        /**
+         * The ID of the cancellation document, not the original invoice.
+         */
         cancellationId: string;
         cancelledAt: string;
+        /**
+         * The invoice number assigned to the cancellation document, not the original document.
+         */
         correctionNumber: string;
         pdfId: string;
         reason?: string;
@@ -10667,6 +10693,11 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldInvoiceInvoice {
+        /**
+         * Recorded settlement amount in euro cents (500 means EUR 5.00).
+         * Calculated as totalGross minus the accounting open amount.
+         *
+         */
         amountPaid: number;
         cancellation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldInvoiceCancellation;
         /**
@@ -10683,6 +10714,16 @@ export declare namespace MittwaldAPIV3Next {
         }[];
         id: string;
         invoiceNumber: string;
+        /**
+         * REGULAR is a standard invoice. REISSUE is a replacement for a
+         * cancelled invoice. CORRECTION is a credit document selected when the
+         * gross total is negative, including corrections or partial
+         * cancellations. CANCELLATION is the separate document reversing a
+         * cancelled invoice, with the original amounts negated and
+         * cancellationOf pointing to the original invoice. CANCELLATIONs
+         * are also possible for CORRECTION documents.
+         *
+         */
         invoiceType: "REGULAR" | "REISSUE" | "CORRECTION" | "CANCELLATION";
         paymentSettings?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldInvoicePaymentSettings;
         pdfId: string;
@@ -10691,6 +10732,15 @@ export declare namespace MittwaldAPIV3Next {
          * The ID of the Invoice that is a Reissue of this one.
          */
         reissuedBy?: string;
+        /**
+         * NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.
+         * DENIED: deprecated and not used anymore.
+         * PAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;
+         * for non-negative totals, open at/above total stays CONFIRMED,
+         * otherwise PARTIALLY_PAID, negative OVERPAID; negative totals
+         * mirrored.
+         *
+         */
         status:
           | "NEW"
           | "CONFIRMED"
@@ -10698,7 +10748,13 @@ export declare namespace MittwaldAPIV3Next {
           | "PAID"
           | "PARTIALLY_PAID"
           | "OVERPAID";
+        /**
+         * Total including VAT in euro cents (595 means EUR 5.95). Credit and cancellation documents can have negative totals.
+         */
         totalGross: number;
+        /**
+         * Total excluding VAT in euro cents (500 means EUR 5.00).
+         */
         totalNet: number;
         vatId?: string;
         /**
@@ -10742,6 +10798,11 @@ export declare namespace MittwaldAPIV3Next {
         method: "debit";
       }
 
+      /**
+       * Payment by invoice rather than direct debit. This payment term is
+       * not returned as a separate field in the public invoice response.
+       *
+       */
       export interface DeMittwaldInvoicePaymentSettingsInvoice {
         method: "invoice";
       }
@@ -14072,6 +14133,9 @@ export declare namespace MittwaldAPIV3Next {
          */
         publicKeys?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldSshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name, generated with an `sftp-` prefix and unique among live users. Clients log in as `<userName>@<projectShortId>` against `ssh.<clusterId>.<clusterDomain>` on port 22, with the project's `shortId`, `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}`.
+         */
         userName: string;
       }
 
@@ -14094,6 +14158,9 @@ export declare namespace MittwaldAPIV3Next {
          */
         publicKeys?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldSshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name. Clients connect as `<userName>@<targetShortId>` to `ssh.<clusterId>.<clusterDomain>` on port 22; the target is an app installation's short ID (project host) or a running container's short ID. Project SSH users get a generated name with an `ssh-` prefix, signup SSH users use their signup e-mail address.
+         */
         userName: string;
       }
 
@@ -14972,23 +15039,6 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
        * A condition on an organization. Exactly one of the conditions must be set.
        */
       export interface DeMittwaldCensusCustomerCondition {
@@ -15049,6 +15099,23 @@ export declare namespace MittwaldAPIV3Next {
          * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
          */
         recipientType: "customer" | "user";
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface DeMittwaldCensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface DeMittwaldCensusVersionRange {
+        max?: string;
+        min?: string;
       }
 
       /**
@@ -15130,6 +15197,13 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
+       * All conditions hold for the same project.
+       */
+      export interface DeMittwaldCensusProjectMatch {
+        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+      }
+
+      /**
        * A condition on a user. Exactly one of the conditions must be set.
        */
       export interface DeMittwaldCensusUserCondition {
@@ -15163,13 +15237,6 @@ export declare namespace MittwaldAPIV3Next {
            */
           userIds: [string, ...string[]];
         };
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
       }
 
       /**
@@ -15306,6 +15373,11 @@ export declare namespace MittwaldAPIV3Next {
           description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
         };
       }
+
+      /**
+       * Lifecycle of a model: deprecated models carry a removalAt date.
+       */
+      export type DeMittwaldAihostingModelStatus = "active" | "deprecated";
 
       export interface DeMittwaldCommonsAddress {
         street: string;
