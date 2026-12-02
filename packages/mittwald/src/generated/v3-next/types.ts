@@ -6560,7 +6560,7 @@ export declare namespace MittwaldAPIV3Next {
             projectId?: string;
             route: string;
           };
-          contractVersion?: 1;
+          contractVersion?: 2;
           model: "default";
         };
         messages: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAissistantRunMessage[];
@@ -7532,10 +7532,18 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldContainerAddTemplateComponent {
+        /**
+         * The Template's Services and Volumes are added to the Stack and its domains are configured afterwards. A Service whose name already exists in the Stack is added with the suffix `_` and six random characters; the response does not report the new name, but the added Services carry the Template's ID as `templateId`. A Service name that differs from an existing one only in case results in `400`. For Templates with `deliveryBoxes`, the Services are added asynchronously while the Stack's `status` is `templateInstalling`.
+         *
+         */
         templateConfig: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -7547,15 +7555,27 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerCreateRegistry {
         credentials?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerSetRegistryCredentials;
         description: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri: string;
       }
 
       export interface DeMittwaldContainerCreateStack {
         description: string;
+        /**
+         * Installs a Container Template into the new Stack: its Services and Volumes are created, its domains are configured afterwards, and the Stack receives a random daily image update schedule between 02:00 and 05:59 (Europe/Berlin). Templates of type `standalone` are meant for this; `component` Templates are added to existing Stacks using `POST /v2/stacks/{stackId}/actions/add-template-component`. For Templates with `deliveryBoxes`, the Services are created asynchronously: the Stack's `status` is `templateInstalling` and the Services are missing from the response until the installation is finished.
+         *
+         */
         templateConfig?: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -7674,6 +7694,10 @@ export declare namespace MittwaldAPIV3Next {
         description: string;
         id: string;
         projectId: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`.
+         *
+         */
         uri: string;
       }
 
@@ -7683,7 +7707,8 @@ export declare namespace MittwaldAPIV3Next {
          */
         username: string;
         /**
-         * Status of the credentials.
+         * Whether the registry accepted the stored credentials at the last check. Credentials are checked when they are set and re-checked once a day.
+         *
          */
         valid: boolean;
       }
@@ -7857,6 +7882,10 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerServiceResponse {
         deploy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerDeploy;
         deployedState: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceState;
+        /**
+         * Human-readable description of the Service (`x-description` in requests); defaults to the service name.
+         *
+         */
         description: string;
         id: string;
         /**
@@ -7866,9 +7895,13 @@ export declare namespace MittwaldAPIV3Next {
         message?: string;
         pendingState: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceState;
         projectId: string;
+        /**
+         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.
+         *
+         */
         requiresRecreate: boolean;
         /**
-         * Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.
+         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
          *
          */
         restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
@@ -7899,7 +7932,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         entrypoint?: string[];
         /**
-         * Key-value map of environment variables that should be passed into the container.
+         * Key-value map of environment variables that are passed into the container (`environment` in requests).
          *
          */
         envs?: {
@@ -7942,7 +7975,7 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerSetRegistryCredentials {
         /**
-         * Your registry password or access token.
+         * Your registry password or access token. It is stored encrypted and never returned.
          */
         password: string;
         /**
@@ -7956,6 +7989,10 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerStackResponse {
         description: string;
+        /**
+         * Whether the Stack is disabled or suspended, which happens when its Project is disabled or suspended. While a Stack is disabled, the lifecycle actions of its Services (start, stop, restart, recreate, and pull unless `skipRecreate` is set) return `412`.
+         *
+         */
         disabled: boolean;
         id: string;
         /**
@@ -7964,7 +8001,12 @@ export declare namespace MittwaldAPIV3Next {
          */
         prefix: string;
         projectId: string;
-        services?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceResponse[];
+        services: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceResponse[];
+        /**
+         * `templateInstalling` while the Services of a Container Template are still being created in the background (templates with delivery boxes are installed asynchronously after their mailboxes have been created); the Services appear in `services` once the installation is finished. While the status is `templateInstalling`, `PUT`/`PATCH /v2/stacks/{stackId}` and adding template components return `412`. `ready` otherwise.
+         *
+         */
+        status: "ready" | "templateInstalling";
         /**
          * Id of the Template used to create this stack, if one was used.
          */
@@ -7973,17 +8015,49 @@ export declare namespace MittwaldAPIV3Next {
           cron: string;
           timezone?: string;
         } | null;
-        volumes?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerVolumeResponse[];
+        volumes: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerVolumeResponse[];
       }
 
       export interface DeMittwaldContainerTemplate {
+        /**
+         * Free-form category names; the `category` filter of `GET /v2/container-templates` matches them exactly.
+         *
+         */
         categories: string[];
+        /**
+         * Outbound mailboxes the Template needs. When a Template with delivery boxes is installed, one mailbox per purpose is created first and its credentials are passed to the Services, so the Services are created asynchronously; the Stack's `status` is `templateInstalling` until then.
+         *
+         */
+        deliveryBoxes?: {
+          purpose: string;
+        }[];
         description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         developer: string;
+        /**
+         * Docker Compose file of the Template as stored in its repository. Placeholders such as `${HOST}` are replaced with the values of `userInputs` (or of inputs provided by the platform) when the Template is installed. Only returned by `GET /v2/container-templates/{templateId}`.
+         *
+         */
+        dockerCompose?: string;
+        /**
+         * Domains that are configured when the Template is installed.
+         *
+         */
         domains?: {
+          /**
+           * Container port of that Service the domain is routed to.
+           */
           port: string;
+          /**
+           * Identifier of the domain within the Template.
+           */
           purpose?: string;
+          /**
+           * Name of the Service in `dockerCompose` the domain is routed to.
+           */
           service: string;
+          /**
+           * Name of the user input (see `userInputs`) whose value is the domain.
+           */
           userInput: string;
         }[];
         help?: {
@@ -7992,6 +8066,9 @@ export declare namespace MittwaldAPIV3Next {
             heading: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             link?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             linkText?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+            /**
+             * Severity of the alert as defined by the Template (free-form).
+             */
             status: string;
           }[];
           technicalDetails?: {
@@ -7999,7 +8076,15 @@ export declare namespace MittwaldAPIV3Next {
             value: string;
           }[];
         };
+        /**
+         * URL of the Template's icon. Usually a path relative to the API base URL that is served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`; may also be an absolute URL.
+         *
+         */
         iconUrl: string;
+        /**
+         * Identifier of the Template, used as `templateConfig.templateId` when installing it.
+         *
+         */
         id: string;
         license?: {
           link?: string;
@@ -8012,19 +8097,37 @@ export declare namespace MittwaldAPIV3Next {
         name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         repository?: string;
         screenshots?: {
+          /**
+           * Path of the background image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           bg: string;
+          /**
+           * Path of the screenshot image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           screenshot: string;
           text: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         }[];
         supportLink?: string;
         tagline: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+        /**
+         * `standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.
+         *
+         */
         type: "component" | "standalone";
         userInputs?: {
+          /**
+           * Hint for clients where to source suggested values from; not evaluated by the API.
+           */
           dataSource?: string;
           /**
            * How the installer renders the input. Missing means text.
            */
           dataType?: "text" | "boolean" | "consent" | "select";
+          /**
+           * Value that is used when no value is provided for this input.
+           */
           defaultValue?: string;
           description?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
           errorMessage?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
@@ -8033,6 +8136,10 @@ export declare namespace MittwaldAPIV3Next {
            */
           format?: "email" | "password" | "url" | "textarea";
           label?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+          /**
+           * Name of the input, used as `templateConfig.userInputs[].name` when installing the Template and as `${name}` placeholder in `dockerCompose`.
+           *
+           */
           name: string;
           /**
            * Options of a select input; their values match the enum of the validation schema.
@@ -8041,14 +8148,23 @@ export declare namespace MittwaldAPIV3Next {
             label: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             value: string;
           }[];
+          /**
+           * Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.
+           *
+           */
           positionMeta?: {
             index?: number;
             section?: string;
             step?: string;
           };
+          /**
+           * Whether a value must be provided when installing the Template. An input with a `defaultValue` never has to be provided.
+           *
+           */
           required: boolean;
           /**
-           * JSON schema the value is validated against; values are always strings.
+           * JSON Schema, encoded as a JSON string, that the input's value (always a string) must satisfy when installing the Template.
+           *
            */
           validationSchema?: string;
         }[];
@@ -8078,14 +8194,24 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerUpdateRegistry {
         credentials?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerSetRegistryCredentials | null;
         description?: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri?: string;
       }
 
       export interface DeMittwaldContainerVolumeDeclareRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name: string;
       }
 
       export interface DeMittwaldContainerVolumeRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name?: string;
       }
 
@@ -8100,6 +8226,10 @@ export declare namespace MittwaldAPIV3Next {
         orphaned: boolean;
         stackId: string;
         storageUsageInBytes: number;
+        /**
+         * Time at which `storageUsageInBytes` was last updated. The usage is only updated when it changed by at least 100 KB, or at least every 12 days; until the first measurement, this is the creation time of the Volume.
+         *
+         */
         storageUsageInBytesSetAt: string;
       }
 
@@ -14409,7 +14539,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         databases: MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsSeries[];
         /**
-         * Current server limit in the unit of the requested metric (CPU seconds per second or memory bytes).
+         * Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes).
          */
         limit: number;
         /**
@@ -15039,6 +15169,23 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface DeMittwaldCensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface DeMittwaldCensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
+      /**
        * A condition on an organization. Exactly one of the conditions must be set.
        */
       export interface DeMittwaldCensusCustomerCondition {
@@ -15099,23 +15246,6 @@ export declare namespace MittwaldAPIV3Next {
          * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
          */
         recipientType: "customer" | "user";
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
       }
 
       /**
@@ -15197,13 +15327,6 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-      }
-
-      /**
        * A condition on a user. Exactly one of the conditions must be set.
        */
       export interface DeMittwaldCensusUserCondition {
@@ -15237,6 +15360,13 @@ export declare namespace MittwaldAPIV3Next {
            */
           userIds: [string, ...string[]];
         };
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface DeMittwaldCensusProjectMatch {
+        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
       }
 
       /**
@@ -17770,9 +17900,11 @@ export declare namespace MittwaldAPIV3Next {
 
           namespace $400 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError
+                | {
+                    message: string;
+                  };
             }
           }
 
@@ -17795,7 +17927,7 @@ export declare namespace MittwaldAPIV3Next {
           namespace $413 {
             namespace Content {
               export interface ApplicationJson {
-                [k: string]: unknown;
+                message: string;
               }
             }
           }
@@ -20633,7 +20765,9 @@ export declare namespace MittwaldAPIV3Next {
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -20642,7 +20776,8 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceDeclareRequest;
             };
             /**
-             * A set of named volumes that should exist in this stack, keyed by volume name. Missing
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
              * volumes are created. Volumes are never removed by this request (for safety): a volume that is
              * left out stays part of the stack and keeps its data. To delete a volume, use the
              * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
@@ -20808,7 +20943,9 @@ export declare namespace MittwaldAPIV3Next {
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -20823,14 +20960,18 @@ export declare namespace MittwaldAPIV3Next {
              *
              */
             updateSchedule?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
             /**
-             * A set of named volumes that should exist in this stack, keyed by volume name. Missing
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
              * volumes are created. Volumes are never removed by this request (for safety): a volume that is
              * left out stays part of the stack and keeps its data. To delete a volume, use the
              * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
@@ -20846,14 +20987,19 @@ export declare namespace MittwaldAPIV3Next {
              */
             "x-description"?: string;
             /**
-             * Schedule for automatic image updates of this stack. Set to `null` to remove the
-             * schedule; omit the property to leave it unchanged.
+             * Schedule for automatic image updates of this stack. At each scheduled time, the image of
+             * every Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,
+             * so Services with a new image digest are recreated. Set to `null` to remove the schedule; omit
+             * the property to leave it unchanged.
              *
              */
             "x-update-schedule"?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
