@@ -7352,9 +7352,12 @@ export declare namespace MittwaldAPIV3Next {
          * Whether to clear the target path before restoring. If true, existing files in the target path will be deleted before the restore. If false, existing files will be kept and may be overwritten if they exist in the backup.
          */
         clearTargetPath?: boolean;
+        /**
+         * Absolute path inside the backup that should be restored. If targetPath is not set, the source path is also the target and may have at most 32 path segments.
+         */
         sourcePath: string;
         /**
-         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetPath?: string;
       }
@@ -7365,11 +7368,13 @@ export declare namespace MittwaldAPIV3Next {
          */
         clearTargetPath?: boolean;
         /**
+         * Absolute paths inside the backup that should be restored. If targetRestorePath is not set, each source path is also the target and may have at most 32 path segments.
+         *
          * @minItems 1
          */
         sourcePaths: [string, ...string[]];
         /**
-         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetRestorePath?: string;
       }
@@ -11111,6 +11116,9 @@ export declare namespace MittwaldAPIV3Next {
         extensionId: string;
         extensionInstanceId: string;
         parentCustomerId: string;
+        pricingDetails?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplacePricePlanDetails;
+        projectId?: string;
+        variantKey?: string;
       }
 
       export type DeMittwaldMembershipCustomerInheritedRoles =
@@ -24198,6 +24206,7 @@ export declare namespace MittwaldAPIV3Next {
             {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
 
           export type Query = {
+            searchTerm?: string;
             extensionId?: string;
             extensionInstanceId?: string;
             limit?: number;

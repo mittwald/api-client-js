@@ -7346,9 +7346,12 @@ export declare namespace MittwaldAPIV2 {
          * Whether to clear the target path before restoring. If true, existing files in the target path will be deleted before the restore. If false, existing files will be kept and may be overwritten if they exist in the backup.
          */
         clearTargetPath?: boolean;
+        /**
+         * Absolute path inside the backup that should be restored. If targetPath is not set, the source path is also the target and may have at most 32 path segments.
+         */
         sourcePath: string;
         /**
-         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetPath?: string;
       }
@@ -7359,11 +7362,13 @@ export declare namespace MittwaldAPIV2 {
          */
         clearTargetPath?: boolean;
         /**
+         * Absolute paths inside the backup that should be restored. If targetRestorePath is not set, each source path is also the target and may have at most 32 path segments.
+         *
          * @minItems 1
          */
         sourcePaths: [string, ...string[]];
         /**
-         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetRestorePath?: string;
       }
@@ -11095,6 +11100,9 @@ export declare namespace MittwaldAPIV2 {
         extensionId: string;
         extensionInstanceId: string;
         parentCustomerId: string;
+        pricingDetails?: MittwaldAPIV2.Components.Schemas.MarketplacePricePlanDetails;
+        projectId?: string;
+        variantKey?: string;
       }
 
       export type MembershipCustomerInheritedRoles =
@@ -14943,6 +14951,163 @@ export declare namespace MittwaldAPIV2 {
       }
 
       /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface CensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface CensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusUserCondition[];
+        }[];
+      }
+
+      export interface CensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
+      /**
+       * A project the project conditions of the filter hit (projectWith, not negated).
+       */
+      export interface CensusMatchedProject {
+        /**
+         * The project's description in mStudio. Empty if it has none.
+         */
+        name: string;
+        projectId: string;
+        shortId: string;
+      }
+
+      export interface CensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface CensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        userId: string;
+      }
+
+      export interface CensusCustomer {
+        customerId: string;
+        customerNumber: string;
+        name: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface CensusProjectMatch {
+        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
+       */
+      export type CensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
+
+      /**
+       * A condition on a user. Exactly one of the conditions must be set.
+       */
+      export interface CensusUserCondition {
+        /**
+         * The user is a member of an organization with one of the roles, for which all conditions hold.
+         */
+        customerWith?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusCustomerCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles[];
+        };
+        /**
+         * Matches users for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * The user is a member of a project with one of the roles, for which all conditions hold.
+         */
+        projectWith?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV2.Components.Schemas.CensusProjectRoles[];
+        };
+        userIds?: {
+          /**
+           * @minItems 1
+           */
+          userIds: [string, ...string[]];
+        };
+      }
+
+      export interface CensusSelection {
+        authorId: string;
+        /**
+         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
+         */
+        automatic: boolean;
+        createdAt: string;
+        /**
+         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
+         */
+        deleted: boolean;
+        description: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
+         */
+        filter:
+          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
+          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
+        name: string;
+        recipientType: "customer" | "user";
+        selectionId: string;
+        /**
+         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
+         */
+        updatedAt: string;
+      }
+
+      /**
        * A condition on an organization. Exactly one of the conditions must be set.
        */
       export interface CensusCustomerCondition {
@@ -14991,163 +15156,6 @@ export declare namespace MittwaldAPIV2 {
         negate?: boolean;
         projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
       }
-
-      export interface CensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
-        name: string;
-        /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
-         */
-        recipientType: "customer" | "user";
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface CensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV2.Components.Schemas.CensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface CensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
-      /**
-       * A project the project conditions of the filter hit (projectWith, not negated).
-       */
-      export interface CensusMatchedProject {
-        /**
-         * The project's description in mStudio. Empty if it has none.
-         */
-        name: string;
-        projectId: string;
-        shortId: string;
-      }
-
-      export interface CensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface CensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        userId: string;
-      }
-
-      export interface CensusSelection {
-        authorId: string;
-        /**
-         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
-         */
-        automatic: boolean;
-        createdAt: string;
-        /**
-         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
-         */
-        deleted: boolean;
-        description: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
-         */
-        filter:
-          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
-          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
-        name: string;
-        recipientType: "customer" | "user";
-        selectionId: string;
-        /**
-         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
-         */
-        updatedAt: string;
-      }
-
-      export interface CensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface CensusProjectMatch {
-        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
-      }
-
-      /**
-       * A condition on a user. Exactly one of the conditions must be set.
-       */
-      export interface CensusUserCondition {
-        /**
-         * The user is a member of an organization with one of the roles, for which all conditions hold.
-         */
-        customerWith?: {
-          allOf?: MittwaldAPIV2.Components.Schemas.CensusCustomerCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles[];
-        };
-        /**
-         * Matches users for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * The user is a member of a project with one of the roles, for which all conditions hold.
-         */
-        projectWith?: {
-          allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV2.Components.Schemas.CensusProjectRoles[];
-        };
-        userIds?: {
-          /**
-           * @minItems 1
-           */
-          userIds: [string, ...string[]];
-        };
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type CensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
 
       /**
        * A condition on a project. Exactly one of the conditions must be set.
@@ -24201,6 +24209,7 @@ export declare namespace MittwaldAPIV2 {
             {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
 
           export type Query = {
+            searchTerm?: string;
             extensionId?: string;
             extensionInstanceId?: string;
             limit?: number;
