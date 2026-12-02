@@ -952,7 +952,7 @@ const buildMiscApi = (baseClient: MittwaldAPIV2Client) => ({
 });
 
 const buildNotificationApi = (baseClient: MittwaldAPIV2Client) => ({
-  /** Getting the subscription status of the subscription. */
+  /** Get the newsletter subscription status of the executing user. */
   newsletterGetInfo: new ApiCallAsyncResourceFactory(
     descriptors.newsletterGetInfo,
     baseClient.notification.newsletterGetInfo,
@@ -1161,11 +1161,6 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.projectListMembershipsForProject,
     baseClient.project.listMembershipsForProject,
   ).getApiResource,
-  /** Get the activities of a project. */
-  listProjectActivities: new ApiCallAsyncResourceFactory(
-    descriptors.projectListProjectActivities,
-    baseClient.project.listProjectActivities,
-  ).getApiResource,
   /** List ProjectInvites belonging to the executing user. */
   listProjectInvites: new ApiCallAsyncResourceFactory(
     descriptors.projectListProjectInvites,
@@ -1195,6 +1190,11 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
   storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
+  ).getApiResource,
+  /** Get the activities of a project. */
+  listProjectActivities: new ApiCallAsyncResourceFactory(
+    descriptors.projectListProjectActivities,
+    baseClient.project.listProjectActivities,
   ).getApiResource,
 });
 

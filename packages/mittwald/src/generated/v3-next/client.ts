@@ -1402,7 +1402,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     newsletterSubscribeUser: this.requestFunctionFactory(
       descriptors.newsletterSubscribeUser,
     ),
-    /** Getting the subscription status of the subscription. */
+    /** Get the newsletter subscription status of the executing user. */
     newsletterGetInfo: this.requestFunctionFactory(
       descriptors.newsletterGetInfo,
     ),
@@ -1631,14 +1631,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     verifyRegistration: this.requestFunctionFactory(
       descriptors.userVerifyRegistration,
     ),
-    /** Confirm your second factor for the current session. */
-    confirmSecondFactor: this.requestFunctionFactory(
-      descriptors.userConfirmSecondFactor,
-    ),
-    /** Request the code that confirms your second factor by email. */
-    requestSecondFactorCode: this.requestFunctionFactory(
-      descriptors.userRequestSecondFactorCode,
-    ),
   };
 
   /** The file API allows you to manage your files, for example for conversations attachments and avatar uploads. */
@@ -1833,10 +1825,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     listMembershipsForProject: this.requestFunctionFactory(
       descriptors.projectListMembershipsForProject,
     ),
-    /** Get the activities of a project. */
-    listProjectActivities: this.requestFunctionFactory(
-      descriptors.projectListProjectActivities,
-    ),
     /** List ProjectInvites belonging to the executing user. */
     listProjectInvites: this.requestFunctionFactory(
       descriptors.projectListProjectInvites,
@@ -1868,6 +1856,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
+    ),
+    /** Get the activities of a project. */
+    listProjectActivities: this.requestFunctionFactory(
+      descriptors.projectListProjectActivities,
     ),
   };
 

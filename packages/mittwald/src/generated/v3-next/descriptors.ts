@@ -6991,6 +6991,11 @@ export const customerAcceptCustomerInvite: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomerInvitesCustomerInviteIdActionsAccept.Post.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCustomerInvitesCustomerInviteIdActionsAccept.Post.Responses.$412.Content.ApplicationJson>,
       412,
       "application/json"
@@ -9223,11 +9228,6 @@ export const newsletterSubscribeUser: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextNewsletterSubscriptions.Post.Responses.$200.Content.ApplicationJson>,
       200,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextNewsletterSubscriptions.Post.Responses.$400.Content.ApplicationJson>,
-      400,
       "application/json"
     >
   | Response<
@@ -14491,7 +14491,7 @@ export const miscellaneousListTimeZones: OpenAPIOperation<
   operationId: "miscellaneous-list-time-zones",
 };
 
-/** Getting the subscription status of the subscription. */
+/** Get the newsletter subscription status of the executing user. */
 export const newsletterGetInfo: OpenAPIOperation<
   RequestType<
     Simplify<null>,
@@ -15320,6 +15320,11 @@ export const projectAcceptProjectInvite: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextProjectInvitesProjectInviteIdActionsAccept.Post.Responses.$403.Content.ApplicationJson>,
       403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectInvitesProjectInviteIdActionsAccept.Post.Responses.$404.Content.ApplicationJson>,
+      404,
       "application/json"
     >
   | Response<
@@ -16660,50 +16665,6 @@ export const projectListMembershipsForProject: OpenAPIOperation<
   path: "/v3-next/projects/{projectId}/memberships",
   method: "GET",
   operationId: "project-list-memberships-for-project",
-};
-
-/** Get the activities of a project. */
-export const projectListProjectActivities: OpenAPIOperation<
-  RequestType<
-    Simplify<null>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Header>
-  >,
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$200.Content.ApplicationJson>,
-      200,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$400.Content.ApplicationJson>,
-      400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$403.Content.ApplicationJson>,
-      403,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$404.Content.ApplicationJson>,
-      404,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$429.Content.ApplicationJson>,
-      429,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.Default.Content.ApplicationJson>,
-      "default",
-      "application/json"
-    >
-> = {
-  path: "/v3-next/projects/{projectId}/activities",
-  method: "GET",
-  operationId: "project-list-project-activities",
 };
 
 /** List ProjectInvites belonging to the executing user. */
@@ -18158,11 +18119,6 @@ export const userChangeEmail: OpenAPIOperation<
     Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsEmail.Put.Parameters.Header>
   >,
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsEmail.Put.Responses.$202.Content.ApplicationJson>,
-      202,
-      "application/json"
-    >
-  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsEmail.Put.Responses.$204.Content.Empty>,
       204,
       "empty"
@@ -18437,11 +18393,6 @@ export const userCreateApiToken: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfApiTokens.Post.Responses.$400.Content.ApplicationJson>,
       400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfApiTokens.Post.Responses.$403.Content.ApplicationJson>,
-      403,
       "application/json"
     >
   | Response<
@@ -18752,11 +18703,6 @@ export const userCreateSshKey: OpenAPIOperation<
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfSshKeys.Post.Responses.$403.Content.ApplicationJson>,
-      403,
-      "application/json"
-    >
-  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfSshKeys.Post.Responses.$429.Content.ApplicationJson>,
       429,
       "application/json"
@@ -18822,11 +18768,6 @@ export const userEditApiToken: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfApiTokensApiTokenId.Put.Responses.$400.Content.ApplicationJson>,
       400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfApiTokensApiTokenId.Put.Responses.$403.Content.ApplicationJson>,
-      403,
       "application/json"
     >
   | Response<
@@ -19017,11 +18958,6 @@ export const userEditSshKey: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfSshKeysSshKeyId.Put.Responses.$400.Content.ApplicationJson>,
       400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfSshKeysSshKeyId.Put.Responses.$403.Content.ApplicationJson>,
-      403,
       "application/json"
     >
   | Response<
@@ -19527,11 +19463,6 @@ export const userInitMfa: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsInitMfa.Post.Responses.$200.Content.ApplicationJson>,
       200,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsInitMfa.Post.Responses.$202.Content.ApplicationJson>,
-      202,
       "application/json"
     >
   | Response<
@@ -20240,163 +20171,46 @@ export const verificationVerifyCompany: OpenAPIOperation<
   operationId: "verification-verify-company",
 };
 
-/** Resend the verification mail for the notification email of a Cronjob. */
-export const cronjobResendNotificationEmailVerification: OpenAPIOperation<
+/** Get the activities of a project. */
+export const projectListProjectActivities: OpenAPIOperation<
   RequestType<
     Simplify<null>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Parameters.Header>
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Header>
   >,
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Responses.$204.Content.Empty>,
-      204,
-      "empty"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Responses.$404.Content.ApplicationJson>,
-      404,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Responses.$412.Content.ApplicationJson>,
-      412,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Responses.$429.Content.ApplicationJson>,
-      429,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsResendNotificationEmailVerification.Post.Responses.Default.Content.ApplicationJson>,
-      "default",
-      "application/json"
-    >
-> = {
-  path: "/v3-next/cronjobs/{cronjobId}/actions/resend-notification-email-verification",
-  method: "POST",
-  operationId: "cronjob-resend-notification-email-verification",
-};
-
-/** Confirm the notification email of a Cronjob. */
-export const cronjobVerifyNotificationEmail: OpenAPIOperation<
-  RequestType<
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Parameters.RequestBody>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Parameters.Header>
-  >,
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.$204.Content.Empty>,
-      204,
-      "empty"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.$400.Content.ApplicationJson>,
-      400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.$403.Content.ApplicationJson>,
-      403,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.$412.Content.ApplicationJson>,
-      412,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.$429.Content.ApplicationJson>,
-      429,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextCronjobsCronjobIdActionsVerifyNotificationEmail.Post.Responses.Default.Content.ApplicationJson>,
-      "default",
-      "application/json"
-    >
-> = {
-  path: "/v3-next/cronjobs/{cronjobId}/actions/verify-notification-email",
-  method: "POST",
-  operationId: "cronjob-verify-notification-email",
-};
-
-/** Confirm your second factor for the current session. */
-export const userConfirmSecondFactor: OpenAPIOperation<
-  RequestType<
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Parameters.RequestBody>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Parameters.Header>
-  >,
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Responses.$200.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$200.Content.ApplicationJson>,
       200,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Responses.$400.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$400.Content.ApplicationJson>,
       400,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Responses.$403.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$403.Content.ApplicationJson>,
       403,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Responses.$429.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$429.Content.ApplicationJson>,
       429,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsConfirmSecondFactor.Post.Responses.Default.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.Default.Content.ApplicationJson>,
       "default",
       "application/json"
     >
 > = {
-  path: "/v3-next/users/self/credentials/actions/confirm-second-factor",
-  method: "POST",
-  operationId: "user-confirm-second-factor",
-};
-
-/** Request the code that confirms your second factor by email. */
-export const userRequestSecondFactorCode: OpenAPIOperation<
-  RequestType<
-    Simplify<null>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Parameters.Header>
-  >,
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Responses.$204.Content.Empty>,
-      204,
-      "empty"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Responses.$400.Content.ApplicationJson>,
-      400,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Responses.$403.Content.ApplicationJson>,
-      403,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Responses.$429.Content.ApplicationJson>,
-      429,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextUsersSelfCredentialsActionsRequestSecondFactorCode.Post.Responses.Default.Content.ApplicationJson>,
-      "default",
-      "application/json"
-    >
-> = {
-  path: "/v3-next/users/self/credentials/actions/request-second-factor-code",
-  method: "POST",
-  operationId: "user-request-second-factor-code",
+  path: "/v3-next/projects/{projectId}/activities",
+  method: "GET",
+  operationId: "project-list-project-activities",
 };
