@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.542.0](https://github.com/mittwald/api-client-js/compare/4.541.0...4.542.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.541.0](https://github.com/mittwald/api-client-js/compare/4.540.0...4.541.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.540.0](https://github.com/mittwald/api-client-js/compare/4.539.0...4.540.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.539.0](https://github.com/mittwald/api-client-js/compare/4.538.0...4.539.0) (2026-12-01)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.538.0](https://github.com/mittwald/api-client-js/compare/4.537.0...4.538.0) (2026-12-01)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.537.0](https://github.com/mittwald/api-client-js/compare/4.536.0...4.537.0) (2026-11-30)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.536.0](https://github.com/mittwald/api-client-js/compare/4.535.0...4.536.0) (2026-11-27)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
+# [4.535.0](https://github.com/mittwald/api-client-js/compare/4.534.0...4.535.0) (2026-11-26)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
 # [4.534.0](https://github.com/mittwald/api-client-js/compare/4.533.0...4.534.0) (2026-11-24)
 
 **Note:** Version bump only for package @mittwald/api-code-generator

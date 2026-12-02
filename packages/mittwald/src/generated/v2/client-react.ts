@@ -340,11 +340,6 @@ const buildContractApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.contractGetDetailOfContractByDomain,
     baseClient.contract.getDetailOfContractByDomain,
   ).getApiResource,
-  /** Return the Contract for the given LeadFyndrProfile. */
-  getDetailOfContractByLeadFyndr: new ApiCallAsyncResourceFactory(
-    descriptors.contractGetDetailOfContractByLeadFyndr,
-    baseClient.contract.getDetailOfContractByLeadFyndr,
-  ).getApiResource,
   /** Return the Contract for the given License. */
   getDetailOfContractByLicense: new ApiCallAsyncResourceFactory(
     descriptors.contractGetDetailOfContractByLicense,
@@ -966,6 +961,11 @@ const buildNotificationApi = (baseClient: MittwaldAPIV2Client) => ({
   scountUnreadNotifications: new ApiCallAsyncResourceFactory(
     descriptors.notificationsCountUnreadNotifications,
     baseClient.notification.scountUnreadNotifications,
+  ).getApiResource,
+  /** Get the notification settings the executing user adjusted. */
+  sgetNotificationSettingsOverrides: new ApiCallAsyncResourceFactory(
+    descriptors.notificationsGetNotificationSettingsOverrides,
+    baseClient.notification.sgetNotificationSettingsOverrides,
   ).getApiResource,
   /** Get notification settings for a user. */
   sgetNotificationSettings: new ApiCallAsyncResourceFactory(
