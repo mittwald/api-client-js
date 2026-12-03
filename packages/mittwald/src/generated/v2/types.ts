@@ -6992,7 +6992,8 @@ export declare namespace MittwaldAPIV2 {
         | "reconfiguring";
 
       /**
-       * AppUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect. Whether an AppInstallation is updated automatically is controlled by `autoUpdatesActivated`, the range of automatic updates by the `updateConstraint` of its AppVersion.
        */
       export type AppAppUpdatePolicy = "none" | "patchLevel" | "all";
 
@@ -7013,12 +7014,18 @@ export declare namespace MittwaldAPIV2 {
          */
         autoUpdatesStoppedAfterFailure?: boolean;
         createdAt: string;
+        /**
+         * Document root of the AppInstallation, relative to its `installationPath` (for example `/public` for `/html/my-app/public`). Unset if the default `docRoot` of the AppVersion is used.
+         */
         customDocumentRoot?: string;
         deletionRequested?: boolean;
         description: string;
         disabled: boolean;
         hostname?: string;
         id: string;
+        /**
+         * Directory of the AppInstallation, relative to the project's web directory `/html` (for example `/my-app` for `/html/my-app`).
+         */
         installationPath: string;
         /**
          * When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure.
@@ -7073,7 +7080,13 @@ export declare namespace MittwaldAPIV2 {
         breakingNote?: MittwaldAPIV2.Components.Schemas.AppBreakingNote;
         databases?: MittwaldAPIV2.Components.Schemas.AppDatabaseDependency[];
         defaultCronjobs?: MittwaldAPIV2.Components.Schemas.AppDefaultCronjob[];
+        /**
+         * Default document root, relative to the installation path of an AppInstallation.
+         */
         docRoot: string;
+        /**
+         * Whether the document root of an AppInstallation in this version can be changed via `customDocumentRoot`.
+         */
         docRootUserEditable: boolean;
         externalVersion: string;
         id: string;
@@ -7202,7 +7215,8 @@ export declare namespace MittwaldAPIV2 {
       }
 
       /**
-       * SystemSoftwareUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect, the value is stored but not evaluated. Which SystemSoftware updates are applied automatically does not depend on it.
        */
       export type AppSystemSoftwareUpdatePolicy =
         "none" | "inheritedFromApp" | "patchLevel" | "all";
@@ -10057,6 +10071,10 @@ export declare namespace MittwaldAPIV2 {
         customerIsNotAllowedToOrder: boolean;
         legacyTokenNotAuthorized: boolean;
         noDomainsInSource: boolean;
+        /**
+         * The contract of the target project or its server is in termination. Cancelling the termination or choosing another project makes the migration possible again.
+         */
+        projectInTermination: boolean;
       }
 
       export interface DomainmigrationNonMigratableDomain {
@@ -18321,6 +18339,10 @@ export declare namespace MittwaldAPIV2 {
              * Enabling automatic updates may first update the AppInstallation to the newest permitted app version.
              */
             autoUpdatesActivated?: boolean;
+            /**
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             *
+             */
             customDocumentRoot?: string;
             /**
              * Desired changes to the databases linked to this AppInstallation, keyed by
@@ -18704,7 +18726,7 @@ export declare namespace MittwaldAPIV2 {
                 k: string
               ]: MittwaldAPIV2.Components.Schemas.AppDesiredSystemSoftware;
             };
-            updatePolicy: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            updatePolicy?: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
             userInputs: MittwaldAPIV2.Components.Schemas.AppSavedUserInput[];
           }
 
