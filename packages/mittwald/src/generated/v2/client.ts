@@ -784,6 +784,10 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     customerUpdatePaymentMethod: this.requestFunctionFactory(
       descriptors.marketplaceCustomerUpdatePaymentMethod,
     ),
+    /** Get detailed statistics of an own Extension. */
+    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
+      descriptors.extensionGetOwnExtensionStatistics,
+    ),
   };
 
   /** The conversation API allows you to manage your support conversations. */

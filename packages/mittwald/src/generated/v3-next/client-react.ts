@@ -549,6 +549,11 @@ const buildMarketplaceApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.marketplaceCustomerGetPaymentMethod,
     baseClient.marketplace.customerGetPaymentMethod,
   ).getApiResource,
+  /** Get detailed statistics of an own Extension. */
+  extensionGetOwnExtensionStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.extensionGetOwnExtensionStatistics,
+    baseClient.marketplace.extensionGetOwnExtensionStatistics,
+  ).getApiResource,
 });
 
 const buildConversationApi = (baseClient: MittwaldAPIV3NextClient) => ({
