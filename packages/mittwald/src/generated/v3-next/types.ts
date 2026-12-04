@@ -2904,6 +2904,17 @@ export declare namespace MittwaldAPIV3Next {
         InferredResponseData<typeof descriptors.extensionGetExtension, TStatus>;
     }
 
+    namespace ExtensionGetOwnExtensionStatistics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.extensionGetOwnExtensionStatistics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.extensionGetOwnExtensionStatistics,
+          TStatus
+        >;
+    }
+
     namespace ExtensionGetProjectExtensionInstanceOrders {
       type RequestData = InferredRequestData<
         typeof descriptors.extensionGetProjectExtensionInstanceOrders
@@ -4967,17 +4978,6 @@ export declare namespace MittwaldAPIV3Next {
           TStatus
         >;
     }
-
-    namespace ExtensionGetOwnExtensionStatistics {
-      type RequestData = InferredRequestData<
-        typeof descriptors.extensionGetOwnExtensionStatistics
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.extensionGetOwnExtensionStatistics,
-          TStatus
-        >;
-    }
   }
 
   namespace Components {
@@ -6576,7 +6576,7 @@ export declare namespace MittwaldAPIV3Next {
             projectId?: string;
             route: string;
           };
-          contractVersion?: 2;
+          contractVersion?: 3;
           model: "default";
         };
         messages: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAissistantRunMessage[];
@@ -10244,6 +10244,20 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldMarketplaceContributorState =
         "enabled" | "disabled";
 
+      export interface DeMittwaldMarketplaceDetailedExtensionStatistics {
+        /**
+         * The exact amount of instances of this extension, regardless of their state.
+         */
+        amountOfInstances: number;
+        /**
+         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
+         */
+        variants: {
+          amountOfInstances: number;
+          variant: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionVariant;
+        }[];
+      }
+
       export interface DeMittwaldMarketplaceExtension {
         /**
          * The assets/media (images and videos) of the extension.
@@ -10490,6 +10504,25 @@ export declare namespace MittwaldAPIV3Next {
          * The amount of instances for this extension. Accurate for the Contributor. Publicly rounded to the next lower hundred.
          */
         amountOfInstances?: number;
+      }
+
+      /**
+       * A variant of an extension's price plan.
+       */
+      export interface DeMittwaldMarketplaceExtensionVariant {
+        deletionDeadline?: string;
+        description?: string;
+        /**
+         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
+         */
+        isBookingStopped: boolean;
+        isDeletionScheduled: boolean;
+        key: string;
+        name?: string;
+        /**
+         * The monthly price in Euro Cents before tax.
+         */
+        priceInCents: number;
       }
 
       export interface DeMittwaldMarketplaceWebhookUrl {
@@ -10939,10 +10972,13 @@ export declare namespace MittwaldAPIV3Next {
           v6: string[];
         };
         /**
-         * Whether this ingress is the default ingress or not. A default ingress is automatically created, it cannot be deleted. There can be only one default ingress per project.
+         * Whether this is the automatically created project ingress. There is only one per project, and it cannot be deleted.
          */
         isDefault: boolean;
         isDomain?: boolean;
+        /**
+         * Whether this ingress is enabled for serving its hostname.
+         */
         isEnabled: boolean;
         ownership: MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressOwnership;
         /**
@@ -11013,13 +11049,19 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldIngressOwnership {
         txtRecord?: string;
         /**
-         * Whether the domain ownership is verified or not.
+         * Whether domain ownership has been verified for this ingress. Default project ingresses use a hostname owned by mittwald and therefore do not require verification.
          */
         verified: boolean;
       }
 
       export interface DeMittwaldIngressPath {
+        /**
+         * Configured URL path, normalized to lowercase with a leading slash and no trailing slash, except for `/`.
+         */
         path: string;
+        /**
+         * Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page.
+         */
         target:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressTargetUrl
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressTargetInstallation
@@ -11037,6 +11079,9 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldIngressTargetContainer {
+        /**
+         * Container that serves this path, and the port it receives requests on.
+         */
         container: {
           id: string;
           /**
@@ -11047,14 +11092,23 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldIngressTargetInstallation {
+        /**
+         * ID of the AppInstallation that serves this path.
+         */
         installationId: string;
       }
 
       export interface DeMittwaldIngressTargetUrl {
+        /**
+         * URL that requests to this path are redirected to.
+         */
         url: string;
       }
 
       export interface DeMittwaldIngressTargetUseDefaultPage {
+        /**
+         * Whether the default page is served at this path.
+         */
         useDefaultPage: boolean;
       }
 
@@ -15533,39 +15587,6 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
 
-      export interface DeMittwaldMarketplaceDetailedExtensionStatistics {
-        /**
-         * The exact amount of instances of this extension, regardless of their state.
-         */
-        amountOfInstances: number;
-        /**
-         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
-         */
-        variants: {
-          amountOfInstances: number;
-          variant: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionVariant;
-        }[];
-      }
-
-      /**
-       * A variant of an extension's price plan.
-       */
-      export interface DeMittwaldMarketplaceExtensionVariant {
-        deletionDeadline?: string;
-        description?: string;
-        /**
-         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
-         */
-        isBookingStopped: boolean;
-        isDeletionScheduled: boolean;
-        key: string;
-        name?: string;
-        /**
-         * The monthly price in Euro Cents before tax.
-         */
-        priceInCents: number;
-      }
-
       export interface DeMittwaldCommonsAddress {
         street: string;
         houseNumber: string;
@@ -18736,6 +18757,9 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppDesiredSystemSoftware;
             };
             updatePolicy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppAppUpdatePolicy;
+            /**
+             * Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme.
+             */
             userInputs: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppSavedUserInput[];
           }
 
@@ -33269,6 +33293,54 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
+    namespace V3NextContributorsContributorIdExtensionsExtensionIdStatistics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            contributorId: string;
+            extensionId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedExtensionStatistics;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V3NextProjectsProjectIdExtensionOrders {
       namespace Get {
         namespace Parameters {
@@ -45575,12 +45647,13 @@ export declare namespace MittwaldAPIV3Next {
 
           export type Query = {
             grant_consent?: boolean;
+            consent_challenge?: string;
             grant_type?: "authorization_code";
             response_type: "code";
             client_id: string;
             redirect_uri?: string;
             scope?: string;
-            state?: string;
+            state: string;
             code_challenge?: string;
             code_challenge_method?: "S256";
           };
@@ -45595,7 +45668,7 @@ export declare namespace MittwaldAPIV3Next {
           namespace $400 {
             namespace Content {
               export interface ApplicationJson {
-                error: "invalid_request";
+                error: "invalid_request" | "invalid_grant";
                 error_description?: string;
               }
             }
@@ -46383,54 +46456,6 @@ export declare namespace MittwaldAPIV3Next {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V3NextContributorsContributorIdExtensionsExtensionIdStatistics {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            contributorId: string;
-            extensionId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedExtensionStatistics;
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
             }
           }
 

@@ -6576,7 +6576,7 @@ export declare namespace MittwaldAPIV2 {
             projectId?: string;
             route: string;
           };
-          contractVersion?: 2;
+          contractVersion?: 3;
           model: "default";
         };
         messages: MittwaldAPIV2.Components.Schemas.AissistantRunMessage[];
@@ -10923,10 +10923,13 @@ export declare namespace MittwaldAPIV2 {
           v6: string[];
         };
         /**
-         * Whether this ingress is the default ingress or not. A default ingress is automatically created, it cannot be deleted. There can be only one default ingress per project.
+         * Whether this is the automatically created project ingress. There is only one per project, and it cannot be deleted.
          */
         isDefault: boolean;
         isDomain?: boolean;
+        /**
+         * Whether this ingress is enabled for serving its hostname.
+         */
         isEnabled: boolean;
         ownership: MittwaldAPIV2.Components.Schemas.IngressOwnership;
         /**
@@ -10997,13 +11000,19 @@ export declare namespace MittwaldAPIV2 {
       export interface IngressOwnership {
         txtRecord?: string;
         /**
-         * Whether the domain ownership is verified or not.
+         * Whether domain ownership has been verified for this ingress. Default project ingresses use a hostname owned by mittwald and therefore do not require verification.
          */
         verified: boolean;
       }
 
       export interface IngressPath {
+        /**
+         * Configured URL path, normalized to lowercase with a leading slash and no trailing slash, except for `/`.
+         */
         path: string;
+        /**
+         * Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page.
+         */
         target:
           | MittwaldAPIV2.Components.Schemas.IngressTargetUrl
           | MittwaldAPIV2.Components.Schemas.IngressTargetInstallation
@@ -11021,6 +11030,9 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface IngressTargetContainer {
+        /**
+         * Container that serves this path, and the port it receives requests on.
+         */
         container: {
           id: string;
           /**
@@ -11031,14 +11043,23 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface IngressTargetInstallation {
+        /**
+         * ID of the AppInstallation that serves this path.
+         */
         installationId: string;
       }
 
       export interface IngressTargetUrl {
+        /**
+         * URL that requests to this path are redirected to.
+         */
         url: string;
       }
 
       export interface IngressTargetUseDefaultPage {
+        /**
+         * Whether the default page is served at this path.
+         */
         useDefaultPage: boolean;
       }
 
@@ -18727,6 +18748,9 @@ export declare namespace MittwaldAPIV2 {
               ]: MittwaldAPIV2.Components.Schemas.AppDesiredSystemSoftware;
             };
             updatePolicy?: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            /**
+             * Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme.
+             */
             userInputs: MittwaldAPIV2.Components.Schemas.AppSavedUserInput[];
           }
 
@@ -45658,12 +45682,13 @@ export declare namespace MittwaldAPIV2 {
 
           export type Query = {
             grant_consent?: boolean;
+            consent_challenge?: string;
             grant_type?: "authorization_code";
             response_type: "code";
             client_id: string;
             redirect_uri?: string;
             scope?: string;
-            state?: string;
+            state: string;
             code_challenge?: string;
             code_challenge_method?: "S256";
           };
@@ -45678,7 +45703,7 @@ export declare namespace MittwaldAPIV2 {
           namespace $400 {
             namespace Content {
               export interface ApplicationJson {
-                error: "invalid_request";
+                error: "invalid_request" | "invalid_grant";
                 error_description?: string;
               }
             }
