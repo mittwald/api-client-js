@@ -702,6 +702,10 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     extensionGetExtension: this.requestFunctionFactory(
       descriptors.extensionGetExtension,
     ),
+    /** Get detailed statistics of an own Extension. */
+    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
+      descriptors.extensionGetOwnExtensionStatistics,
+    ),
     /** Get all open extension orders for given project */
     extensionGetProjectExtensionInstanceOrders: this.requestFunctionFactory(
       descriptors.extensionGetProjectExtensionInstanceOrders,
@@ -783,10 +787,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Get the link to update the marketplace payment method */
     customerUpdatePaymentMethod: this.requestFunctionFactory(
       descriptors.marketplaceCustomerUpdatePaymentMethod,
-    ),
-    /** Get detailed statistics of an own Extension. */
-    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
-      descriptors.extensionGetOwnExtensionStatistics,
     ),
   };
 

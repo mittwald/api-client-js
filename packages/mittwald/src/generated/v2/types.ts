@@ -2904,6 +2904,17 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.extensionGetExtension, TStatus>;
     }
 
+    namespace ExtensionGetOwnExtensionStatistics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.extensionGetOwnExtensionStatistics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.extensionGetOwnExtensionStatistics,
+          TStatus
+        >;
+    }
+
     namespace ExtensionGetProjectExtensionInstanceOrders {
       type RequestData = InferredRequestData<
         typeof descriptors.extensionGetProjectExtensionInstanceOrders
@@ -4964,17 +4975,6 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.verificationVerifyCompany,
-          TStatus
-        >;
-    }
-
-    namespace ExtensionGetOwnExtensionStatistics {
-      type RequestData = InferredRequestData<
-        typeof descriptors.extensionGetOwnExtensionStatistics
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.extensionGetOwnExtensionStatistics,
           TStatus
         >;
     }
@@ -10233,6 +10233,20 @@ export declare namespace MittwaldAPIV2 {
        */
       export type MarketplaceContributorState = "enabled" | "disabled";
 
+      export interface MarketplaceDetailedExtensionStatistics {
+        /**
+         * The exact amount of instances of this extension, regardless of their state.
+         */
+        amountOfInstances: number;
+        /**
+         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
+         */
+        variants: {
+          amountOfInstances: number;
+          variant: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionVariant;
+        }[];
+      }
+
       export interface MarketplaceExtension {
         /**
          * The assets/media (images and videos) of the extension.
@@ -10477,6 +10491,25 @@ export declare namespace MittwaldAPIV2 {
          * The amount of instances for this extension. Accurate for the Contributor. Publicly rounded to the next lower hundred.
          */
         amountOfInstances?: number;
+      }
+
+      /**
+       * A variant of an extension's price plan.
+       */
+      export interface MarketplaceExtensionVariant {
+        deletionDeadline?: string;
+        description?: string;
+        /**
+         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
+         */
+        isBookingStopped: boolean;
+        isDeletionScheduled: boolean;
+        key: string;
+        name?: string;
+        /**
+         * The monthly price in Euro Cents before tax.
+         */
+        priceInCents: number;
       }
 
       export interface MarketplaceWebhookUrl {
@@ -15532,39 +15565,6 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      export interface MarketplaceDetailedExtensionStatistics {
-        /**
-         * The exact amount of instances of this extension, regardless of their state.
-         */
-        amountOfInstances: number;
-        /**
-         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
-         */
-        variants: {
-          amountOfInstances: number;
-          variant: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionVariant;
-        }[];
-      }
-
-      /**
-       * A variant of an extension's price plan.
-       */
-      export interface MarketplaceExtensionVariant {
-        deletionDeadline?: string;
-        description?: string;
-        /**
-         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
-         */
-        isBookingStopped: boolean;
-        isDeletionScheduled: boolean;
-        key: string;
-        name?: string;
-        /**
-         * The monthly price in Euro Cents before tax.
-         */
-        priceInCents: number;
-      }
 
       export interface CommonsAddress {
         street: string;
@@ -33332,6 +33332,54 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2ContributorsContributorIdExtensionsExtensionIdStatistics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            contributorId: string;
+            extensionId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.MarketplaceDetailedExtensionStatistics;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2ProjectsProjectIdExtensionOrders {
       namespace Get {
         namespace Parameters {
@@ -46503,54 +46551,6 @@ export declare namespace MittwaldAPIV2 {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ContributorsContributorIdExtensionsExtensionIdStatistics {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            contributorId: string;
-            extensionId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.MarketplaceDetailedExtensionStatistics;
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
             }
           }
 
