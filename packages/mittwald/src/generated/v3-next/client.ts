@@ -702,6 +702,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     extensionGetExtension: this.requestFunctionFactory(
       descriptors.extensionGetExtension,
     ),
+    /** Get detailed statistics of an own Extension. */
+    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
+      descriptors.extensionGetOwnExtensionStatistics,
+    ),
     /** Get all open extension orders for given project */
     extensionGetProjectExtensionInstanceOrders: this.requestFunctionFactory(
       descriptors.extensionGetProjectExtensionInstanceOrders,
@@ -783,10 +787,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     /** Get the link to update the marketplace payment method */
     customerUpdatePaymentMethod: this.requestFunctionFactory(
       descriptors.marketplaceCustomerUpdatePaymentMethod,
-    ),
-    /** Get detailed statistics of an own Extension. */
-    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
-      descriptors.extensionGetOwnExtensionStatistics,
     ),
   };
 
@@ -1765,10 +1765,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getSelfMembershipForProject: this.requestFunctionFactory(
       descriptors.projectGetSelfMembershipForProject,
     ),
-    /** Get a usage-metrics breakdown for a server. */
-    getServerUsageMetricsBreakdown: this.requestFunctionFactory(
-      descriptors.projectGetServerUsageMetricsBreakdown,
-    ),
     /** Get usage metrics for a server. */
     getServerUsageMetrics: this.requestFunctionFactory(
       descriptors.projectGetServerUsageMetrics,
@@ -1777,10 +1773,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getServer: this.requestFunctionFactory(descriptors.projectGetServer),
     /** Update a Server. */
     updateServer: this.requestFunctionFactory(descriptors.projectUpdateServer),
-    /** Get a usage-metrics breakdown for a project. */
-    getUsageMetricsBreakdown: this.requestFunctionFactory(
-      descriptors.projectGetUsageMetricsBreakdown,
-    ),
     /** Get usage metrics for a project. */
     getUsageMetrics: this.requestFunctionFactory(
       descriptors.projectGetUsageMetrics,

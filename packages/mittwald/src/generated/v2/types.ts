@@ -4032,17 +4032,6 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
-    namespace ProjectGetServerUsageMetricsBreakdown {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetServerUsageMetricsBreakdown
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectGetServerUsageMetricsBreakdown,
-          TStatus
-        >;
-    }
-
     namespace ProjectGetServerUsageMetrics {
       type RequestData = InferredRequestData<
         typeof descriptors.projectGetServerUsageMetrics
@@ -4068,17 +4057,6 @@ export declare namespace MittwaldAPIV2 {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.projectUpdateServer, TStatus>;
-    }
-
-    namespace ProjectGetUsageMetricsBreakdown {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetUsageMetricsBreakdown
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectGetUsageMetricsBreakdown,
-          TStatus
-        >;
     }
 
     namespace ProjectGetUsageMetrics {
@@ -7237,11 +7215,17 @@ export declare namespace MittwaldAPIV2 {
        * A SystemSoftwareVersion is an officially  supported version of a SystemSoftware, containing the necessary and recommended configuration und dependencies.
        */
       export interface AppSystemSoftwareVersion {
+        /**
+         * Timestamp after which this version is expired. The SystemSoftware version list does not automatically exclude versions past this date, even with `recommended=true`. Compare this timestamp with the current time before describing a version as unexpired.
+         */
         expiryDate?: string;
         externalVersion: string;
         fee?: MittwaldAPIV2.Components.Schemas.FeeFeeStrategy;
         id: string;
         internalVersion: string;
+        /**
+         * In the SystemSoftware version list, `true` identifies the version with the highest `internalVersion` among the returned versions. Other versions returned with the query parameter `recommended=true` can have this field set to `false`.
+         */
         recommended?: boolean;
         systemSoftwareDependencies?: MittwaldAPIV2.Components.Schemas.AppSystemSoftwareDependency[];
         userInputs?: MittwaldAPIV2.Components.Schemas.AppUserInput[];
@@ -12005,7 +11989,7 @@ export declare namespace MittwaldAPIV2 {
         customerId: string;
         dueDate?: string;
         /**
-         * Invoicing period in months
+         * Invoicing period in months. A value of 0 means no invoicing period is specified on the order, not a free order or a monthly invoicing period. Recurring prices are monthly amounts, not totals for this period.
          */
         invoicingPeriod: number;
         items: MittwaldAPIV2.Components.Schemas.OrderOrderItem[];
@@ -12148,8 +12132,17 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface OrderMailArchiveOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR), including any additional storage.
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
@@ -12172,6 +12165,9 @@ export declare namespace MittwaldAPIV2 {
         isInclusive: boolean;
         orderItemId: string;
         predefinedDomainAggregateId?: string;
+        /**
+         * Net unit price in euro cents (EUR), so 2100 means EUR 21.00. Recurring articles are priced per month, independently of invoicingPeriod; non-recurring articles are priced once.
+         */
         price: number;
         reference?: MittwaldAPIV2.Components.Schemas.OrderReference;
       }
@@ -12186,10 +12182,16 @@ export declare namespace MittwaldAPIV2 {
         "NEW" | "CONFIRMED" | "REJECTED" | "ABORTED" | "EXECUTED";
 
       export interface OrderOrderSummary {
+        /**
+         * Total non-recurring one-time net price in euro cents (EUR), including item quantities.
+         */
         nonRecurring: number;
+        /**
+         * Total recurring net price per month in euro cents (EUR), including item quantities, independently of invoicingPeriod.
+         */
         recurring: number;
         /**
-         * The total price of the order
+         * Total net price in euro cents (EUR), so 2100 means EUR 21.00. Sum of recurring monthly prices and non-recurring one-time prices, including item quantities, not an invoice total.
          */
         summary: number;
       }
@@ -12197,6 +12199,9 @@ export declare namespace MittwaldAPIV2 {
       export type OrderOrderType = "NEW_ORDER" | "CONTRACT_CHANGE";
 
       export interface OrderAIHostingOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12205,10 +12210,16 @@ export declare namespace MittwaldAPIV2 {
        * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
        */
       export interface OrderLeadFyndrOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
       export interface OrderLicenseOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12217,21 +12228,48 @@ export declare namespace MittwaldAPIV2 {
          * Contract duration in months.
          */
         domainContractDuration: number;
+        /**
+         * Net domain price in euro cents (EUR) for domainContractDuration months, not per month.
+         */
         domainPrice: number;
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Total net price in euro cents (EUR), including the domain price for domainContractDuration months and the one-time setup fee.
+         */
         totalPrice: number;
       }
 
       export interface OrderExternalCertificateOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR).
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
       export interface OrderHostingOrderPreviewResponse {
+        /**
+         * Net machine type price per month in euro cents (EUR).
+         */
         machineTypePrice: number;
         possibleFreeTrialDays?: number;
+        /**
+         * Net storage price per month in euro cents (EUR).
+         */
         storagePrice: number;
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -13074,11 +13112,9 @@ export declare namespace MittwaldAPIV2 {
         changes: {
           after?: {
             description: string;
-            storage: string;
           };
           before?: {
             description: string | null;
-            storage: string | null;
           };
         };
         name: "container.stack-created";
@@ -13110,6 +13146,10 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
+      /**
+       * @deprecated
+       * No longer returned. The stack's storage is an internal detail.
+       */
       export interface ActivitylogContainerStackStorageUpdated {
         changes: {
           after?: {
@@ -14236,11 +14276,19 @@ export declare namespace MittwaldAPIV2 {
 
       export interface ProjectFilesystemDirectoryListing {
         absolutePath: string;
+        /**
+         * The last status change of the entry's inode (ctime), in UTC. Not set when the file system cannot report it.
+         */
+        changedAt?: string;
         isDirectory?: boolean;
         isExecutable?: boolean;
         isFile?: boolean;
         isSymlink?: boolean;
         items?: MittwaldAPIV2.Components.Schemas.ProjectFilesystemDirectoryListing[];
+        /**
+         * The last modification time of the entry's content (mtime), in UTC.
+         */
+        modifiedAt?: string;
         name: string;
         size: number;
         target?: string;
@@ -14941,7 +14989,7 @@ export declare namespace MittwaldAPIV2 {
          */
         apps: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
         /**
-         * Usage per container relative to the applicable limit, labelled with `stack` and `container`.
+         * Usage per container relative to the applicable limit, labeled with `stack` and `container`.
          */
         containers: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
         /**
@@ -14952,7 +15000,7 @@ export declare namespace MittwaldAPIV2 {
 
       export interface UsagemetricsGetServerUsageBreakdownResponse {
         /**
-         * Absolute database usage (CPU seconds per second or memory bytes), labelled with `database_type` and `database_version`.
+         * Absolute database usage (CPU seconds per second or memory bytes), labeled with `database_type` and `database_version`.
          */
         databases: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
         /**
@@ -14960,12 +15008,16 @@ export declare namespace MittwaldAPIV2 {
          */
         limit: number;
         /**
-         * Usage per project relative to the server limit, labelled with `project`.
+         * Usage per project relative to the server limit, labeled with `project`.
          */
         projects: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
       }
 
       export interface UsagemetricsGetUsageResponse {
+        /**
+         * Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes). Only returned for server usage; absent for project usage and when the server has no limit at that time.
+         */
+        limit?: number;
         /**
          * Usage relative to the applicable limit (1 = 100 %).
          */
@@ -14979,7 +15031,7 @@ export declare namespace MittwaldAPIV2 {
 
       export interface UsagemetricsSeries {
         /**
-         * Prometheus labels identifying the series, e.g. `project`, `stack`, `container`, `database_type` or `database_version`; empty for an aggregated series.
+         * Labels identifying the series within its group, for example `stack` and `container`; empty for an aggregated series.
          */
         labels: {
           [k: string]: string;
@@ -27875,6 +27927,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -28824,6 +28884,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -29932,6 +30000,10 @@ export declare namespace MittwaldAPIV2 {
         }
       }
     }
+
+    namespace V2ServersServerIdUsageMetricsBreakdown {}
+
+    namespace V2ProjectsProjectIdUsageMetricsBreakdown {}
 
     namespace V2ProjectsProjectIdLeave {}
 
@@ -38626,8 +38698,17 @@ export declare namespace MittwaldAPIV2 {
           namespace $200 {
             namespace Content {
               export interface ApplicationJson {
+                /**
+                 * Net machine type price per month in euro cents (EUR).
+                 */
                 machineTypePrice: number;
+                /**
+                 * Net storage price per month in euro cents (EUR).
+                 */
                 storagePrice: number;
+                /**
+                 * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+                 */
                 totalPrice: number;
               }
             }
@@ -39980,6 +40061,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -40052,6 +40140,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -40135,6 +40230,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -40292,6 +40394,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -40428,97 +40537,6 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
-    namespace V2ServersServerIdUsageMetricsBreakdown {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            serverId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {
-            metric: "cpu" | "memory";
-            from?: string | Date;
-            to?: string | Date;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.UsagemetricsGetServerUsageBreakdownResponse;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $500 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $503 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V2ServersServerIdUsageMetrics {
       namespace Get {
         namespace Parameters {
@@ -40533,6 +40551,7 @@ export declare namespace MittwaldAPIV2 {
             metric: "cpu" | "memory";
             from?: string | Date;
             to?: string | Date;
+            groupBy?: "project" | "database";
           };
         }
         namespace Responses {
@@ -40721,97 +40740,6 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
-    namespace V2ProjectsProjectIdUsageMetricsBreakdown {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {
-            metric: "cpu" | "memory";
-            from?: string | Date;
-            to?: string | Date;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.UsagemetricsGetProjectUsageBreakdownResponse;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $500 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $503 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V2ProjectsProjectIdUsageMetrics {
       namespace Get {
         namespace Parameters {
@@ -40826,6 +40754,7 @@ export declare namespace MittwaldAPIV2 {
             metric: "cpu" | "memory";
             from?: string | Date;
             to?: string | Date;
+            groupBy?: "container" | "kind";
           };
         }
         namespace Responses {

@@ -508,6 +508,11 @@ const buildMarketplaceApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.extensionGetExtension,
     baseClient.marketplace.extensionGetExtension,
   ).getApiResource,
+  /** Get detailed statistics of an own Extension. */
+  extensionGetOwnExtensionStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.extensionGetOwnExtensionStatistics,
+    baseClient.marketplace.extensionGetOwnExtensionStatistics,
+  ).getApiResource,
   /** Get all open extension orders for given project */
   extensionGetProjectExtensionInstanceOrders: new ApiCallAsyncResourceFactory(
     descriptors.extensionGetProjectExtensionInstanceOrders,
@@ -548,11 +553,6 @@ const buildMarketplaceApi = (baseClient: MittwaldAPIV3NextClient) => ({
   customerGetPaymentMethod: new ApiCallAsyncResourceFactory(
     descriptors.marketplaceCustomerGetPaymentMethod,
     baseClient.marketplace.customerGetPaymentMethod,
-  ).getApiResource,
-  /** Get detailed statistics of an own Extension. */
-  extensionGetOwnExtensionStatistics: new ApiCallAsyncResourceFactory(
-    descriptors.extensionGetOwnExtensionStatistics,
-    baseClient.marketplace.extensionGetOwnExtensionStatistics,
   ).getApiResource,
 });
 
@@ -1116,11 +1116,6 @@ const buildProjectApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.projectGetSelfMembershipForProject,
     baseClient.project.getSelfMembershipForProject,
   ).getApiResource,
-  /** Get a usage-metrics breakdown for a server. */
-  getServerUsageMetricsBreakdown: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetServerUsageMetricsBreakdown,
-    baseClient.project.getServerUsageMetricsBreakdown,
-  ).getApiResource,
   /** Get usage metrics for a server. */
   getServerUsageMetrics: new ApiCallAsyncResourceFactory(
     descriptors.projectGetServerUsageMetrics,
@@ -1130,11 +1125,6 @@ const buildProjectApi = (baseClient: MittwaldAPIV3NextClient) => ({
   getServer: new ApiCallAsyncResourceFactory(
     descriptors.projectGetServer,
     baseClient.project.getServer,
-  ).getApiResource,
-  /** Get a usage-metrics breakdown for a project. */
-  getUsageMetricsBreakdown: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetUsageMetricsBreakdown,
-    baseClient.project.getUsageMetricsBreakdown,
   ).getApiResource,
   /** Get usage metrics for a project. */
   getUsageMetrics: new ApiCallAsyncResourceFactory(
