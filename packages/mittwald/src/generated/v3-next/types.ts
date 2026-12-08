@@ -7766,8 +7766,8 @@ export declare namespace MittwaldAPIV3Next {
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
         name: string;
+        recipientSelectionId: string;
         recipientType: "customer" | "user";
-        selectionId: string;
         /**
          * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
          */
@@ -10589,6 +10589,10 @@ export declare namespace MittwaldAPIV3Next {
         deletionDeadline?: string;
         deprecation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionDeprecation;
         description?: string;
+        /**
+         * English short description, when provided. Otherwise consumers can fall back to description.
+         */
+        descriptionEn?: string;
         detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
         /**
          * @deprecated
@@ -10612,6 +10616,10 @@ export declare namespace MittwaldAPIV3Next {
          */
         logoRefId?: string;
         name: string;
+        /**
+         * English name, when provided. Otherwise consumers can fall back to name.
+         */
+        nameEn?: string;
         pricing?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceMonthlyPricePlanStrategy;
         pricingDetails?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplacePricePlanDetails;
         published: boolean;
@@ -11890,6 +11898,44 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldMembershipProjectRoles =
         "notset" | "owner" | "emailadmin" | "external";
+
+      export type DeMittwaldMessagingArchivedMailDetail =
+        MittwaldAPIV3Next.Components.Schemas.DeMittwaldMessagingArchivedMail & {
+          /**
+           * The text part of the mail, or its HTML part as text with the link targets in brackets. The archive keeps neither HTML nor attachments. Empty if the mail has no text.
+           */
+          plainText: string;
+          recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMessagingArchivedMailRecipient[];
+        };
+
+      export interface DeMittwaldMessagingArchivedMailRecipient {
+        /**
+         * Lower case.
+         */
+        address: string;
+        header: "to" | "cc";
+      }
+
+      /**
+       * A mail mittwald sent, as Mailpit forwarded a copy of it to the mail archive.
+       */
+      export interface DeMittwaldMessagingArchivedMail {
+        archivedMailId: string;
+        fromAddress: string;
+        /**
+         * Only for mails of the messaging-service, e.g. `massmailing/default`.
+         */
+        messageType?: string;
+        /**
+         * When the archive received the copy, about when the mail was sent.
+         */
+        receivedAt: string;
+        /**
+         * The `Date` header of the mail; missing if the mail has none.
+         */
+        sentAt?: string;
+        subject: string;
+      }
 
       export interface DeMittwaldMessagingAggregateReference {
         aggregate: string;
@@ -32756,6 +32802,10 @@ export declare namespace MittwaldAPIV3Next {
             assets?: string[];
             deprecation?: MittwaldAPIV3Next.Components.RequestSchemas.DeMittwaldMarketplaceExtensionDeprecation;
             description?: string;
+            /**
+             * Set to null to remove the English short description.
+             */
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
             externalFrontends?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExternalComponent[];
             frontendFragments?: {
@@ -32764,6 +32814,10 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceFrontendFragment;
             };
             name?: string;
+            /**
+             * Set to null to remove the English name.
+             */
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSubTitle;
             support?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
@@ -33325,7 +33379,9 @@ export declare namespace MittwaldAPIV3Next {
             extensionId: string;
           };
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {};
         }
@@ -33679,7 +33735,9 @@ export declare namespace MittwaldAPIV3Next {
         namespace Parameters {
           export type Path = {};
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
@@ -33772,6 +33830,7 @@ export declare namespace MittwaldAPIV3Next {
           export interface RequestBody {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             description?: string;
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
             /**
              * @deprecated
@@ -33784,6 +33843,7 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceFrontendFragment;
             };
             name: string;
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSubTitle;
             support?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
