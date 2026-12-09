@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.551.0](https://github.com/mittwald/api-client-js/compare/4.550.0...4.551.0) (2026-12-09)
+
+### Features
+
+* update generated client ([6c048db](https://github.com/mittwald/api-client-js/commit/6c048db197b5940206f6c72ef4073e56315b666b))
+
 # [4.550.0](https://github.com/mittwald/api-client-js/compare/4.549.0...4.550.0) (2026-12-09)
 
 ### Features
