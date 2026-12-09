@@ -42722,6 +42722,10 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
+            /**
+             * How the verification code is delivered. Request `call` again for a pending verification to receive the same code by phone call.
+             */
+            channel?: "sms" | "call";
             phoneNumber: string;
           }
 
