@@ -9086,6 +9086,9 @@ export declare namespace MittwaldAPIV3Next {
         email?: string;
         failedExecutionAlertThreshold: number;
         id: string;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         latestExecution?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobExecution;
         nextExecutionTime?: string;
@@ -9095,6 +9098,9 @@ export declare namespace MittwaldAPIV3Next {
         target?:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTargetResponse;
+        /**
+         * IANA time zone name used to evaluate `interval`. Returns `UTC` when no time zone was set.
+         */
         timeZone?: string;
         timeout: number;
         updatedAt: string;
@@ -9195,10 +9201,16 @@ export declare namespace MittwaldAPIV3Next {
          */
         email?: string;
         failedExecutionAlertThreshold?: number;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         target?:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTarget;
+        /**
+         * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. Defaults to `UTC` when omitted.
+         */
         timeZone?: string;
         timeout: number;
       }
@@ -26193,10 +26205,16 @@ export declare namespace MittwaldAPIV3Next {
              */
             email?: string;
             failedExecutionAlertThreshold?: number;
+            /**
+             * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+             */
             interval?: string;
             target?:
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTarget;
+            /**
+             * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. When omitted, the cronjob keeps its current time zone. Cronjobs created without a time zone use `UTC`.
+             */
             timeZone?: string;
             timeout?: number;
           }
