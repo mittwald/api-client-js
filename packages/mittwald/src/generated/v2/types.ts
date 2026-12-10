@@ -8616,6 +8616,7 @@ export declare namespace MittwaldAPIV2 {
         nextPossibleUpgradeDate?: string;
         orderDate?: string;
         orderId?: string;
+        pendingPriceChange?: MittwaldAPIV2.Components.Schemas.ContractPendingPriceChange;
         replacedByItem?: string;
         tariffChange?: MittwaldAPIV2.Components.Schemas.ContractTariffChange;
         termination?: MittwaldAPIV2.Components.Schemas.ContractTermination;
@@ -15675,6 +15676,14 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       */
+      export interface ContractPendingPriceChange {
+        newArticles: MittwaldAPIV2.Components.Schemas.ContractArticle[];
+        targetDate: string;
+      }
 
       export interface CommonsAddress {
         street: string;
