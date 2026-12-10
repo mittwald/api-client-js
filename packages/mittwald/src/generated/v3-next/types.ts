@@ -2943,6 +2943,17 @@ export declare namespace MittwaldAPIV3Next {
         InferredResponseData<typeof descriptors.extensionGetExtension, TStatus>;
     }
 
+    namespace ExtensionGetOwnExtensionStatistics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.extensionGetOwnExtensionStatistics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.extensionGetOwnExtensionStatistics,
+          TStatus
+        >;
+    }
+
     namespace ExtensionGetProjectExtensionInstanceOrders {
       type RequestData = InferredRequestData<
         typeof descriptors.extensionGetProjectExtensionInstanceOrders
@@ -4104,17 +4115,6 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
-    namespace ProjectGetServerUsageMetricsBreakdown {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetServerUsageMetricsBreakdown
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectGetServerUsageMetricsBreakdown,
-          TStatus
-        >;
-    }
-
     namespace ProjectGetServerUsageMetrics {
       type RequestData = InferredRequestData<
         typeof descriptors.projectGetServerUsageMetrics
@@ -4140,17 +4140,6 @@ export declare namespace MittwaldAPIV3Next {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.projectUpdateServer, TStatus>;
-    }
-
-    namespace ProjectGetUsageMetricsBreakdown {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetUsageMetricsBreakdown
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectGetUsageMetricsBreakdown,
-          TStatus
-        >;
     }
 
     namespace ProjectGetUsageMetrics {
@@ -5183,6 +5172,11 @@ export declare namespace MittwaldAPIV3Next {
         termsOfServiceLink: string;
         tokenFactor: number;
       }
+
+      /**
+       * Lifecycle of a model: deprecated models carry a removalAt date.
+       */
+      export type DeMittwaldAihostingModelStatus = "active" | "deprecated";
 
       export interface DeMittwaldAihostingPlanBillingPeriods {
         customerId: string;
@@ -6654,7 +6648,7 @@ export declare namespace MittwaldAPIV3Next {
             projectId?: string;
             route: string;
           };
-          contractVersion?: 2;
+          contractVersion?: 3;
           model: "default";
         };
         messages: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAissistantRunMessage[];
@@ -7072,7 +7066,8 @@ export declare namespace MittwaldAPIV3Next {
         | "reconfiguring";
 
       /**
-       * AppUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect. Whether an AppInstallation is updated automatically is controlled by `autoUpdatesActivated`, the range of automatic updates by the `updateConstraint` of its AppVersion.
        */
       export type DeMittwaldAppAppUpdatePolicy = "none" | "patchLevel" | "all";
 
@@ -7093,12 +7088,18 @@ export declare namespace MittwaldAPIV3Next {
          */
         autoUpdatesStoppedAfterFailure?: boolean;
         createdAt: string;
+        /**
+         * Document root of the AppInstallation, relative to its `installationPath` (for example `/public` for `/html/my-app/public`). Unset if the default `docRoot` of the AppVersion is used.
+         */
         customDocumentRoot?: string;
         deletionRequested?: boolean;
         description: string;
         disabled: boolean;
         hostname?: string;
         id: string;
+        /**
+         * Directory of the AppInstallation, relative to the project's web directory `/html` (for example `/my-app` for `/html/my-app`).
+         */
         installationPath: string;
         /**
          * When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure.
@@ -7155,7 +7156,13 @@ export declare namespace MittwaldAPIV3Next {
         breakingNote?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppBreakingNote;
         databases?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppDatabaseDependency[];
         defaultCronjobs?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppDefaultCronjob[];
+        /**
+         * Default document root, relative to the installation path of an AppInstallation.
+         */
         docRoot: string;
+        /**
+         * Whether the document root of an AppInstallation in this version can be changed via `customDocumentRoot`.
+         */
         docRootUserEditable: boolean;
         externalVersion: string;
         id: string;
@@ -7284,7 +7291,8 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
-       * SystemSoftwareUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect, the value is stored but not evaluated. Which SystemSoftware updates are applied automatically does not depend on it.
        */
       export type DeMittwaldAppSystemSoftwareUpdatePolicy =
         "none" | "inheritedFromApp" | "patchLevel" | "all";
@@ -7305,11 +7313,17 @@ export declare namespace MittwaldAPIV3Next {
        * A SystemSoftwareVersion is an officially  supported version of a SystemSoftware, containing the necessary and recommended configuration und dependencies.
        */
       export interface DeMittwaldAppSystemSoftwareVersion {
+        /**
+         * Timestamp after which this version is expired. The SystemSoftware version list does not automatically exclude versions past this date, even with `recommended=true`. Compare this timestamp with the current time before describing a version as unexpired.
+         */
         expiryDate?: string;
         externalVersion: string;
         fee?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldFeeFeeStrategy;
         id: string;
         internalVersion: string;
+        /**
+         * In the SystemSoftware version list, `true` identifies the version with the highest `internalVersion` among the returned versions. Other versions returned with the query parameter `recommended=true` can have this field set to `false`.
+         */
         recommended?: boolean;
         systemSoftwareDependencies?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppSystemSoftwareDependency[];
         userInputs?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppUserInput[];
@@ -7629,6 +7643,312 @@ export declare namespace MittwaldAPIV3Next {
         customerId: string;
         customerNumber: string;
         name: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
+      }
+
+      /**
+       * A condition on an organization. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusCustomerCondition {
+        /**
+         * Not implemented yet.
+         */
+        agency?: {};
+        /**
+         * The organization has an active AI hosting key (not blocked, not deleted).
+         */
+        aiHosting?: {};
+        contractItem?: {
+          /**
+           * Empty means any article.
+           */
+          articleIds?: string[];
+          /**
+           * Only items with a price above 0.
+           */
+          onlyPaid?: boolean;
+        };
+        /**
+         * Not implemented yet.
+         */
+        contributor?: {
+          states?: ("registered" | "unregistered")[];
+        };
+        customerIds?: {
+          /**
+           * @minItems 1
+           */
+          customerIds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * Matches organizations for which the condition does not hold.
+         */
+        negate?: boolean;
+        projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
+       */
+      export interface DeMittwaldCensusCustomerFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
+        }[];
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
+       */
+      export type DeMittwaldCensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
+
+      /**
+       * A project the project conditions of the filter hit (projectWith, not negated).
+       */
+      export interface DeMittwaldCensusMatchedProject {
+        /**
+         * The project's description in mStudio. Empty if it has none.
+         */
+        name: string;
+        projectId: string;
+        shortId: string;
+      }
+
+      /**
+       * A condition on a project. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusProjectCondition {
+        app?: {
+          appId: string;
+          /**
+           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
+           */
+          systemSoftware?: {
+            systemSoftwareId: string;
+            versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+          }[];
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+        cluster?: {
+          /**
+           * @minItems 1
+           */
+          clusterIds: [string, ...string[]];
+        };
+        database?: {
+          type: "mysql" | "redis";
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+        domain?: {
+          /**
+           * @minItems 1
+           */
+          tlds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension installed in this project.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * The project has at least `minCount` mail addresses (archived ones do not count).
+         */
+        mailAddress?: {
+          /**
+           * Count only mailboxes, not forwards.
+           */
+          mailboxesOnly?: boolean;
+          /**
+           * 0 counts as 1.
+           */
+          minCount?: number;
+        };
+        /**
+         * Matches projects for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * One of these projects, e.g. the projects affected by an incident.
+         */
+        projectIds?: {
+          /**
+           * @minItems 1
+           */
+          projectIds: [string, ...string[]];
+        };
+        /**
+         * One of these projects by short id, case does not matter.
+         */
+        projectShortIds?: {
+          /**
+           * @minItems 1
+           */
+          projectShortIds: [string, ...string[]];
+        };
+        server?: {
+          /**
+           * @minItems 1
+           */
+          serverIds: [string, ...string[]];
+        };
+        systemSoftware?: {
+          systemSoftwareId: string;
+          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
+        };
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface DeMittwaldCensusProjectMatch {
+        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
+       */
+      export type DeMittwaldCensusProjectRoles =
+        "notset" | "owner" | "emailadmin" | "external";
+
+      export interface DeMittwaldCensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface DeMittwaldCensusSelection {
+        authorId: string;
+        /**
+         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
+         */
+        automatic: boolean;
+        createdAt: string;
+        /**
+         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
+         */
+        deleted: boolean;
+        description: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
+         */
+        filter:
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
+        name: string;
+        recipientSelectionId: string;
+        recipientType: "customer" | "user";
+        /**
+         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
+         */
+        updatedAt: string;
+      }
+
+      export interface DeMittwaldCensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
+      export interface DeMittwaldCensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
+        userId: string;
+      }
+
+      /**
+       * A condition on a user. Exactly one of the conditions must be set.
+       */
+      export interface DeMittwaldCensusUserCondition {
+        /**
+         * The user is a member of an organization with one of the roles, for which all conditions hold.
+         */
+        customerWith?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles[];
+        };
+        /**
+         * Matches users for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * The user is a member of a project with one of the roles, for which all conditions hold.
+         */
+        projectWith?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectRoles[];
+        };
+        userIds?: {
+          /**
+           * @minItems 1
+           */
+          userIds: [string, ...string[]];
+        };
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface DeMittwaldCensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface DeMittwaldCensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
+      export interface DeMittwaldContainerAddTemplateComponent {
         /**
          * Projects the project conditions of the filter hit; empty if it has none.
          */
@@ -9024,6 +9344,9 @@ export declare namespace MittwaldAPIV3Next {
         email?: string;
         failedExecutionAlertThreshold: number;
         id: string;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         latestExecution?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobCronjobExecution;
         nextExecutionTime?: string;
@@ -9033,6 +9356,9 @@ export declare namespace MittwaldAPIV3Next {
         target?:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTargetResponse;
+        /**
+         * IANA time zone name used to evaluate `interval`. Returns `UTC` when no time zone was set.
+         */
         timeZone?: string;
         timeout: number;
         updatedAt: string;
@@ -9133,10 +9459,16 @@ export declare namespace MittwaldAPIV3Next {
          */
         email?: string;
         failedExecutionAlertThreshold?: number;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         target?:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTarget;
+        /**
+         * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. Defaults to `UTC` when omitted.
+         */
         timeZone?: string;
         timeout: number;
       }
@@ -10001,6 +10333,10 @@ export declare namespace MittwaldAPIV3Next {
         customerIsNotAllowedToOrder: boolean;
         legacyTokenNotAuthorized: boolean;
         noDomainsInSource: boolean;
+        /**
+         * The contract of the target project or its server is in termination. Cancelling the termination or choosing another project makes the migration possible again.
+         */
+        projectInTermination: boolean;
       }
 
       export interface DeMittwaldDomainmigrationNonMigratableDomain {
@@ -10412,6 +10748,20 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldMarketplaceContributorState =
         "enabled" | "disabled";
 
+      export interface DeMittwaldMarketplaceDetailedExtensionStatistics {
+        /**
+         * The exact amount of instances of this extension, regardless of their state.
+         */
+        amountOfInstances: number;
+        /**
+         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
+         */
+        variants: {
+          amountOfInstances: number;
+          variant: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionVariant;
+        }[];
+      }
+
       export interface DeMittwaldMarketplaceExtension {
         /**
          * The assets/media (images and videos) of the extension.
@@ -10660,6 +11010,25 @@ export declare namespace MittwaldAPIV3Next {
         amountOfInstances?: number;
       }
 
+      /**
+       * A variant of an extension's price plan.
+       */
+      export interface DeMittwaldMarketplaceExtensionVariant {
+        deletionDeadline?: string;
+        description?: string;
+        /**
+         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
+         */
+        isBookingStopped: boolean;
+        isDeletionScheduled: boolean;
+        key: string;
+        name?: string;
+        /**
+         * The monthly price in Euro Cents before tax.
+         */
+        priceInCents: number;
+      }
+
       export interface DeMittwaldMarketplaceWebhookUrl {
         url: string;
       }
@@ -10740,6 +11109,10 @@ export declare namespace MittwaldAPIV3Next {
         deletionDeadline?: string;
         deprecation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionDeprecation;
         description?: string;
+        /**
+         * English short description, when provided. Otherwise consumers can fall back to description.
+         */
+        descriptionEn?: string;
         detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
         /**
          * @deprecated
@@ -10763,6 +11136,10 @@ export declare namespace MittwaldAPIV3Next {
          */
         logoRefId?: string;
         name: string;
+        /**
+         * English name, when provided. Otherwise consumers can fall back to name.
+         */
+        nameEn?: string;
         pricing?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceMonthlyPricePlanStrategy;
         pricingDetails?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplacePricePlanDetails;
         published: boolean;
@@ -10814,21 +11191,8 @@ export declare namespace MittwaldAPIV3Next {
       /**
        * A price plan with (multiple) variants, including different prices for different included service descriptions
        */
-      export type DeMittwaldMarketplaceMonthlyPricePlanStrategy = {
-        deletionDeadline?: string;
-        description?: string;
-        /**
-         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
-         */
-        isBookingStopped: boolean;
-        isDeletionScheduled: boolean;
-        key: string;
-        name?: string;
-        /**
-         * The monthly price in Euro Cents before tax.
-         */
-        priceInCents: number;
-      }[];
+      export type DeMittwaldMarketplaceMonthlyPricePlanStrategy =
+        MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionVariant[];
 
       export interface DeMittwaldMarketplacePublicKey {
         algorithm: string;
@@ -11120,10 +11484,13 @@ export declare namespace MittwaldAPIV3Next {
           v6: string[];
         };
         /**
-         * Whether this ingress is the default ingress or not. A default ingress is automatically created, it cannot be deleted. There can be only one default ingress per project.
+         * Whether this is the automatically created project ingress. There is only one per project, and it cannot be deleted.
          */
         isDefault: boolean;
         isDomain?: boolean;
+        /**
+         * Whether this ingress is enabled for serving its hostname.
+         */
         isEnabled: boolean;
         ownership: MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressOwnership;
         /**
@@ -11194,13 +11561,19 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldIngressOwnership {
         txtRecord?: string;
         /**
-         * Whether the domain ownership is verified or not.
+         * Whether domain ownership has been verified for this ingress. Default project ingresses use a hostname owned by mittwald and therefore do not require verification.
          */
         verified: boolean;
       }
 
       export interface DeMittwaldIngressPath {
+        /**
+         * Configured URL path, normalized to lowercase with a leading slash and no trailing slash, except for `/`.
+         */
         path: string;
+        /**
+         * Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page.
+         */
         target:
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressTargetUrl
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressTargetInstallation
@@ -11218,6 +11591,9 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldIngressTargetContainer {
+        /**
+         * Container that serves this path, and the port it receives requests on.
+         */
         container: {
           id: string;
           /**
@@ -11228,14 +11604,23 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldIngressTargetInstallation {
+        /**
+         * ID of the AppInstallation that serves this path.
+         */
         installationId: string;
       }
 
       export interface DeMittwaldIngressTargetUrl {
+        /**
+         * URL that requests to this path are redirected to.
+         */
         url: string;
       }
 
       export interface DeMittwaldIngressTargetUseDefaultPage {
+        /**
+         * Whether the default page is served at this path.
+         */
         useDefaultPage: boolean;
       }
 
@@ -12034,6 +12419,44 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldMembershipProjectRoles =
         "notset" | "owner" | "emailadmin" | "external";
 
+      export type DeMittwaldMessagingArchivedMailDetail =
+        MittwaldAPIV3Next.Components.Schemas.DeMittwaldMessagingArchivedMail & {
+          /**
+           * The text part of the mail, or its HTML part as text with the link targets in brackets. The archive keeps neither HTML nor attachments. Empty if the mail has no text.
+           */
+          plainText: string;
+          recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMessagingArchivedMailRecipient[];
+        };
+
+      export interface DeMittwaldMessagingArchivedMailRecipient {
+        /**
+         * Lower case.
+         */
+        address: string;
+        header: "to" | "cc";
+      }
+
+      /**
+       * A mail mittwald sent, as Mailpit forwarded a copy of it to the mail archive.
+       */
+      export interface DeMittwaldMessagingArchivedMail {
+        archivedMailId: string;
+        fromAddress: string;
+        /**
+         * Only for mails of the messaging-service, e.g. `massmailing/default`.
+         */
+        messageType?: string;
+        /**
+         * When the archive received the copy, about when the mail was sent.
+         */
+        receivedAt: string;
+        /**
+         * The `Date` header of the mail; missing if the mail has none.
+         */
+        sentAt?: string;
+        subject: string;
+      }
+
       export interface DeMittwaldMessagingAggregateReference {
         aggregate: string;
         domain: string;
@@ -12148,7 +12571,7 @@ export declare namespace MittwaldAPIV3Next {
         customerId: string;
         dueDate?: string;
         /**
-         * Invoicing period in months
+         * Invoicing period in months. A value of 0 means no invoicing period is specified on the order, not a free order or a monthly invoicing period. Recurring prices are monthly amounts, not totals for this period.
          */
         invoicingPeriod: number;
         items: MittwaldAPIV3Next.Components.Schemas.DeMittwaldOrderOrderItem[];
@@ -12291,8 +12714,17 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldOrderMailArchiveOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR), including any additional storage.
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
@@ -12315,6 +12747,9 @@ export declare namespace MittwaldAPIV3Next {
         isInclusive: boolean;
         orderItemId: string;
         predefinedDomainAggregateId?: string;
+        /**
+         * Net unit price in euro cents (EUR), so 2100 means EUR 21.00. Recurring articles are priced per month, independently of invoicingPeriod; non-recurring articles are priced once.
+         */
         price: number;
         reference?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldOrderReference;
       }
@@ -12329,10 +12764,16 @@ export declare namespace MittwaldAPIV3Next {
         "NEW" | "CONFIRMED" | "REJECTED" | "ABORTED" | "EXECUTED";
 
       export interface DeMittwaldOrderOrderSummary {
+        /**
+         * Total non-recurring one-time net price in euro cents (EUR), including item quantities.
+         */
         nonRecurring: number;
+        /**
+         * Total recurring net price per month in euro cents (EUR), including item quantities, independently of invoicingPeriod.
+         */
         recurring: number;
         /**
-         * The total price of the order
+         * Total net price in euro cents (EUR), so 2100 means EUR 21.00. Sum of recurring monthly prices and non-recurring one-time prices, including item quantities, not an invoice total.
          */
         summary: number;
       }
@@ -12340,6 +12781,9 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldOrderOrderType = "NEW_ORDER" | "CONTRACT_CHANGE";
 
       export interface DeMittwaldOrderAIHostingOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12348,10 +12792,16 @@ export declare namespace MittwaldAPIV3Next {
        * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
        */
       export interface DeMittwaldOrderLeadFyndrOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
       export interface DeMittwaldOrderLicenseOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12360,21 +12810,48 @@ export declare namespace MittwaldAPIV3Next {
          * Contract duration in months.
          */
         domainContractDuration: number;
+        /**
+         * Net domain price in euro cents (EUR) for domainContractDuration months, not per month.
+         */
         domainPrice: number;
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Total net price in euro cents (EUR), including the domain price for domainContractDuration months and the one-time setup fee.
+         */
         totalPrice: number;
       }
 
       export interface DeMittwaldOrderExternalCertificateOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR).
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
       export interface DeMittwaldOrderHostingOrderPreviewResponse {
+        /**
+         * Net machine type price per month in euro cents (EUR).
+         */
         machineTypePrice: number;
         possibleFreeTrialDays?: number;
+        /**
+         * Net storage price per month in euro cents (EUR).
+         */
         storagePrice: number;
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12599,6 +13076,1755 @@ export declare namespace MittwaldAPIV3Next {
         }[];
       }
 
+      export interface DeMittwaldActivitylogAppInstallationDatabaseLinked {
+        changes: {
+          after: {
+            name: string;
+          };
+          before: {
+            name: string | null;
+          };
+        };
+        name: "app.database-linked";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationDatabaseUnlinked {
+        changes: {
+          after: {
+            name: string | null;
+          };
+          before: {
+            name: string;
+          };
+        };
+        name: "app.database-unlinked";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationDeleted {
+        changes: {};
+        name: "app.deleted";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationDescriptionSet {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "app.description-set";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationFailed {
+        changes: {};
+        name: "app.failed";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          error?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationMainDatabaseChanged {
+        changes: {
+          after: {
+            name: string | null;
+          };
+          before: {
+            name: string | null;
+          };
+        };
+        name: "app.main-database-changed";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationCopyRequested {
+        name: "app.copy-requested";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          sourceAppInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareDeleted {
+        changes: {
+          after?: {
+            softwareVersion?: string;
+          } | null;
+          before?: {
+            softwareVersion?: string;
+          } | null;
+        };
+        name: "app.systemsoftware-deleted";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          software: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareSet {
+        changes: {
+          after?: {
+            softwareVersion?: string;
+          } | null;
+          before?: {
+            softwareVersion?: string;
+          } | null;
+        };
+        name: "app.systemsoftware-set";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          software: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationRequested {
+        name: "app.installation-requested";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAppInstallationAppVersionSet {
+        changes: {
+          after?: {
+            version: string;
+          };
+          before?: {
+            version?: string | null;
+          };
+        };
+        name: "app.version-set" | "app.version-updated";
+        parameters: {
+          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupCreated {
+        changes: {
+          after?: {
+            description: string;
+            expiresAt: string | null;
+            ignoredDatabases: {
+              kind: string;
+              name: string;
+            }[];
+            ignoredFiles: boolean;
+          };
+          before?: {
+            description: string | null;
+            expiresAt: string | null;
+            ignoredDatabases:
+              | {
+                  kind: string;
+                  name: string;
+                }[]
+              | null;
+            ignoredFiles: boolean | null;
+          };
+        };
+        name: "backup.created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupDeleted {
+        changes: {};
+        name:
+          | "backup.deleted"
+          | "backup.export-deleted"
+          | "backup.schedule-deleted";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name:
+          "backup.description-updated" | "backup.schedule-description-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupExpirationUpdated {
+        changes: {
+          after?: {
+            expiresAt: string | null;
+          };
+          before?: {
+            expiresAt: string | null;
+          };
+        };
+        name: "backup.expiration-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupExportRequested {
+        changes: {
+          after?: {
+            format: string;
+            withPassword: boolean;
+          };
+        };
+        name: "backup.export-requested";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupRestoreRequested {
+        changes: {
+          after?: {
+            clearTargetPath: boolean | null;
+            databaseRestores: {
+              databaseBackupDump: string;
+              targetDatabaseId: string;
+            }[];
+            sourcePaths: string[];
+            targetRestorePath: string | null;
+          };
+        };
+        name: "backup.restore-requested";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          [
+            k: string
+          ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupScheduleCreated {
+        changes: {
+          after?: {
+            description: string;
+            ignoredDatabases: {
+              kind: string;
+              name: string;
+            }[];
+            ignoredFiles: boolean;
+            interval: string;
+            ttl: string;
+          };
+          before?: {
+            description: string | null;
+            ignoredDatabases:
+              | {
+                  kind: string;
+                  name: string;
+                }[]
+              | null;
+            ignoredFiles: boolean | null;
+            interval: string | null;
+            ttl: string | null;
+          };
+        };
+        name: "backup.schedule-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupScheduleIntervalUpdated {
+        changes: {
+          after?: {
+            interval: string;
+          };
+          before?: {
+            interval: string | null;
+          };
+        };
+        name: "backup.schedule-interval-updated";
+        parameters: {
+          description: {
+            aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
+            isSystemBackup?: boolean;
+            name: string;
+          };
+        };
+      }
+
+      export interface DeMittwaldActivitylogBackupScheduleTtlUpdated {
+        changes: {
+          after?: {
+            ttl: string;
+          };
+          before?: {
+            ttl: string | null;
+          };
+        };
+        name: "backup.schedule-ttl-updated";
+        parameters: {
+          description: {
+            aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
+            isSystemBackup?: boolean;
+            name: string;
+          };
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerCommandUpdated {
+        changes: {
+          after?: {
+            command: string[];
+          };
+          before?: {
+            command: string[] | null;
+          };
+        };
+        name: "container.command-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerCreated {
+        changes: {
+          after?: {
+            command: string[];
+            cpus: string | null;
+            description: string;
+            entrypoint: string[];
+            envs: string[];
+            image: string;
+            imageDigest: string;
+            memory: string | null;
+            ports: string[];
+            restartPolicy:
+              ("no" | "always" | "on-failure" | "unless-stopped") | null;
+            serviceName: string;
+            volumes: string[];
+          };
+          before?: {
+            command: string[] | null;
+            cpus: string | null;
+            description: string | null;
+            entrypoint: string[] | null;
+            envs: string[] | null;
+            image: string | null;
+            imageDigest: string | null;
+            memory: string | null;
+            ports: string[] | null;
+            restartPolicy:
+              ("no" | "always" | "on-failure" | "unless-stopped") | null;
+            serviceName: string | null;
+            volumes: string[] | null;
+          };
+        };
+        name: "container.created";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerDeleted {
+        changes: {};
+        name: "container.deleted";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "container.description-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerEntrypointUpdated {
+        changes: {
+          after?: {
+            entrypoint: string[];
+          };
+          before?: {
+            entrypoint: string[] | null;
+          };
+        };
+        name: "container.entrypoint-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerEnvsUpdated {
+        changes: {
+          after?: {
+            envs: string[];
+          };
+          before?: {
+            envs: string[] | null;
+          };
+        };
+        name: "container.envs-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerImageUpdated {
+        changes: {
+          after?: {
+            image?: string;
+            imageDigest?: string;
+          };
+          before?: {
+            image?: string | null;
+            imageDigest?: string | null;
+          };
+        };
+        name: "container.image-updated" | "container.image-pulled";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerLifecycle {
+        changes: {};
+        name:
+          | "container.started"
+          | "container.stopped"
+          | "container.restarted"
+          | "container.recreated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerPortsUpdated {
+        changes: {
+          after?: {
+            ports: string[];
+          };
+          before?: {
+            ports: string[] | null;
+          };
+        };
+        name: "container.ports-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRegistryCreated {
+        changes: {
+          after?: {
+            credentialsConfigured: boolean;
+            description: string;
+            uri: string;
+          };
+          before?: {
+            credentialsConfigured: boolean | null;
+            description: string | null;
+            uri: string | null;
+          };
+        };
+        name: "container.registry-created";
+        parameters: {
+          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRegistryCredentialsUpdated {
+        changes: {
+          after?: {
+            credentialsConfigured: boolean;
+          };
+          before?: {
+            credentialsConfigured: boolean | null;
+          };
+        };
+        name: "container.registry-credentials-updated";
+        parameters: {
+          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRegistryDeleted {
+        changes: {};
+        name: "container.registry-deleted";
+        parameters: {
+          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRegistryDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "container.registry-description-updated";
+        parameters: {
+          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRegistryUriUpdated {
+        changes: {
+          after?: {
+            uri: string;
+          };
+          before?: {
+            uri: string | null;
+          };
+        };
+        name: "container.registry-uri-updated";
+        parameters: {
+          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerResourcesUpdated {
+        changes: {
+          after?: {
+            cpus?: string | null;
+            memory?: string | null;
+          };
+          before?: {
+            cpus?: string | null;
+            memory?: string | null;
+          };
+        };
+        name: "container.resources-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerRestartPolicyUpdated {
+        changes: {
+          after?: {
+            restartPolicy:
+              ("no" | "always" | "on-failure" | "unless-stopped") | null;
+          };
+          before?: {
+            restartPolicy:
+              ("no" | "always" | "on-failure" | "unless-stopped") | null;
+          };
+        };
+        name: "container.restart-policy-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerStackCreated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "container.stack-created";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerStackDeleted {
+        changes: {};
+        name: "container.stack-deleted";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerStackDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "container.stack-description-updated";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      /**
+       * @deprecated
+       * No longer returned. The stack's storage is an internal detail.
+       */
+      export interface DeMittwaldActivitylogContainerStackStorageUpdated {
+        changes: {
+          after?: {
+            storage: string;
+          };
+          before?: {
+            storage: string | null;
+          };
+        };
+        name: "container.stack-storage-updated";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerStackUpdateScheduleUpdated {
+        changes: {
+          after?: {
+            updateSchedule: string | null;
+            updateScheduleTimeZone: string | null;
+          };
+          before?: {
+            updateSchedule: string | null;
+            updateScheduleTimeZone: string | null;
+          };
+        };
+        name: "container.stack-update-schedule-updated";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerVolumeCreated {
+        changes: {
+          after?: {
+            name: string;
+          };
+          before?: {
+            name: string | null;
+          };
+        };
+        name: "container.volume-created";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          volume: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerVolumeDeleted {
+        changes: {};
+        name: "container.volume-deleted";
+        parameters: {
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          volume: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogContainerVolumesUpdated {
+        changes: {
+          after?: {
+            volumes: string[];
+          };
+          before?: {
+            volumes: string[] | null;
+          };
+        };
+        name: "container.volumes-updated";
+        parameters: {
+          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobActiveUpdated {
+        changes: {
+          after?: {
+            active: boolean;
+          };
+          before?: {
+            active: boolean | null;
+          };
+        };
+        name: "cronjob.activated" | "cronjob.deactivated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobAlertThresholdUpdated {
+        changes: {
+          after?: {
+            failedExecutionAlertThreshold: number | null;
+          };
+          before?: {
+            failedExecutionAlertThreshold: number | null;
+          };
+        };
+        name: "cronjob.alert-threshold-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobCommandUpdated {
+        changes: {
+          after?: {
+            command: string;
+          };
+          before?: {
+            command: string | null;
+          };
+        };
+        name: "cronjob.command-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobConcurrencyPolicyUpdated {
+        changes: {
+          after?: {
+            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
+          };
+          before?: {
+            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
+          };
+        };
+        name: "cronjob.concurrency-policy-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobCreated {
+        changes: {
+          after?: {
+            active: boolean;
+            command?: string | null;
+            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
+            container?: string | null;
+            description: string;
+            failedExecutionAlertThreshold: number | null;
+            interpreter?: string | null;
+            interval: string;
+            notificationEmailConfigured: boolean;
+            parameters?: string | null;
+            path?: string | null;
+            shortId: string;
+            timeZone: string;
+            timeout: number;
+            url?: string | null;
+          };
+          before?: {
+            active: boolean | null;
+            command?: string | null;
+            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
+            container?: string | null;
+            description: string | null;
+            failedExecutionAlertThreshold: number | null;
+            interpreter?: string | null;
+            interval: string | null;
+            notificationEmailConfigured: boolean | null;
+            parameters?: string | null;
+            path?: string | null;
+            shortId: string | null;
+            timeZone: string | null;
+            timeout: number | null;
+            url?: string | null;
+          };
+        };
+        name: "cronjob.created";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobDeleted {
+        changes: {};
+        name: "cronjob.deleted";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "cronjob.description-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobExecution {
+        changes: {};
+        name: "cronjob.execution-triggered" | "cronjob.execution-aborted";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobIntervalUpdated {
+        changes: {
+          after?: {
+            interval: string;
+          };
+          before?: {
+            interval: string | null;
+          };
+        };
+        name: "cronjob.interval-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobNotificationEmailUpdated {
+        changes: {
+          after?: {
+            notificationEmailConfigured: boolean;
+            notificationEmailVerificationPending?: boolean;
+          };
+          before?: {
+            notificationEmailConfigured: boolean | null;
+            notificationEmailVerificationPending?: boolean | null;
+          };
+        };
+        name:
+          | "cronjob.notification-email-updated"
+          | "cronjob.notification-email-removed"
+          | "cronjob.notification-email-verified";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobNotificationEmailVerificationUpdated {
+        changes: {
+          after?: {
+            notificationEmailVerificationPending: boolean;
+          };
+          before?: {
+            notificationEmailVerificationPending: boolean | null;
+          };
+        };
+        name:
+          | "cronjob.notification-email-verification-requested"
+          | "cronjob.notification-email-verification-cancelled";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobServiceReferenceUpdated {
+        changes: {
+          after?: {
+            container: string | null;
+          };
+          before?: {
+            container: string | null;
+          };
+        };
+        name: "cronjob.service-reference-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobTargetUpdated {
+        changes: {
+          after?: {
+            interpreter?: string | null;
+            parameters?: string | null;
+            path?: string | null;
+            url?: string | null;
+          };
+          before?: {
+            interpreter?: string | null;
+            parameters?: string | null;
+            path?: string | null;
+            url?: string | null;
+          };
+        };
+        name: "cronjob.target-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobTimeZoneUpdated {
+        changes: {
+          after?: {
+            timeZone: string;
+          };
+          before?: {
+            timeZone: string | null;
+          };
+        };
+        name: "cronjob.time-zone-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogCronjobTimeoutUpdated {
+        changes: {
+          after?: {
+            timeout: number;
+          };
+          before?: {
+            timeout: number | null;
+          };
+        };
+        name: "cronjob.timeout-updated";
+        parameters: {
+          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseCreated {
+        changes: {
+          after?: {
+            description: string;
+            name: string;
+            version: string;
+          };
+          before?: {
+            description?: string | null;
+            name?: string | null;
+            version?: string | null;
+          };
+        };
+        name: "database.mysql-created" | "database.redis-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseDeleted {
+        changes: {};
+        name: "database.mysql-deleted" | "database.redis-deleted";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseDescriptionSet {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name:
+          "database.mysql-description-set" | "database.redis-description-set";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseMysqlUserCreated {
+        changes: {
+          after?: {
+            description: string;
+            externalAccess: boolean;
+            name: string;
+            permissionsRead: boolean;
+            permissionsWrite: boolean;
+          };
+          before?: {
+            description?: string | null;
+            externalAccess?: boolean | null;
+            name?: string | null;
+            permissionsRead?: boolean | null;
+            permissionsWrite?: boolean | null;
+          };
+        };
+        name: "database.mysql-user-created";
+        parameters: {
+          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseMysqlUserDeleted {
+        changes: {};
+        name: "database.mysql-user-deleted";
+        parameters: {
+          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseMysqlUserPasswordSet {
+        changes: {};
+        name: "database.mysql-user-password-set";
+        parameters: {
+          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseMysqlUserUpdated {
+        changes: {
+          after?: {
+            description: string;
+            externalAccess: boolean;
+            permissionsRead: boolean;
+            permissionsWrite: boolean;
+          };
+          before?: {
+            description: string | null;
+            externalAccess: boolean | null;
+            permissionsRead: boolean;
+            permissionsWrite: boolean;
+          };
+        };
+        name: "database.mysql-user-updated";
+        parameters: {
+          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDatabaseVersionSet {
+        changes: {
+          after?: {
+            version: string;
+          };
+          before?: {
+            version: string | null;
+          };
+        };
+        name: "database.mysql-version-set" | "database.redis-version-set";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsARecordSetManaged {
+        changes: {
+          after?: {
+            aRecords: "managed";
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            aRecords: string[] | null;
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.a-record-set-managed";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsARecordSet {
+        changes: {
+          after?: {
+            aRecords?: string[];
+            aaaaRecords?: string[];
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            aRecords?: string[];
+            aaaaRecords?: string[];
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.a-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsCaaRecordSet {
+        changes: {
+          after?: {
+            caa: {}[];
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            caa: {}[];
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.caa-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsCnameRecordSet {
+        changes: {
+          after?: {
+            cname: string;
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            cname: string;
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.cname-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsDomainDeleted {
+        changes: {};
+        name: "dns.domain-deleted";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsIngressDeleted {
+        changes: {};
+        name: "dns.ingress-deleted";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsMxRecordSetManaged {
+        changes: {
+          after?: {
+            mx: "managed";
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            mx: {}[] | null;
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.mx-record-set-managed";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsMxRecordSet {
+        changes: {
+          after?: {
+            mx: {}[];
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            mx: {}[];
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.mx-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsSrvRecordSet {
+        changes: {
+          after?: {
+            srv: {}[];
+            ttl?: (number | "auto") | null;
+          };
+          before?: {
+            srv: {}[];
+            ttl?: (number | "auto") | null;
+          };
+        };
+        name: "dns.srv-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsTxtRecordSet {
+        changes: {
+          after?: {
+            ttl?: (number | "auto") | null;
+            txt: string[];
+          };
+          before?: {
+            ttl?: (number | "auto") | null;
+            txt: string[];
+          };
+        };
+        name: "dns.txt-record-set";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsZoneCreated {
+        changes: {};
+        name: "dns.zone-created";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogDnsZoneDeleted {
+        changes: {};
+        name: "dns.zone-deleted";
+        parameters: {
+          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      /**
+       * Fallback when no matching action is found
+       */
+      export interface DeMittwaldActivitylogGenericAction {
+        changes: {
+          [k: string]: {
+            after?: {
+              [k: string]: unknown;
+            };
+            before?: {
+              [k: string]: unknown;
+            };
+          };
+        };
+        name: string;
+        parameters: {
+          [
+            k: string
+          ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipInviteCreated {
+        changes: {
+          after?: {
+            expiresAt: string | null;
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+          before?: {
+            expiresAt: string | null;
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+        };
+        name: "membership.invite-created";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipInviteStatusChanged {
+        changes: {};
+        name:
+          | "membership.invite-resent"
+          | "membership.invite-accepted"
+          | "membership.invite-declined"
+          | "membership.invite-revoked"
+          | "membership.invite-expired";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipMemberAdded {
+        changes: {
+          after?: {
+            expiresAt: string | null;
+            inherited: boolean;
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+          before?: {
+            expiresAt: string | null;
+            inherited: boolean | null;
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+        };
+        name: "membership.member-added" | "membership.member-inherited";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipMemberExpiryUpdated {
+        changes: {
+          after?: {
+            expiresAt: string | null;
+          };
+          before?: {
+            expiresAt: string | null;
+          };
+        };
+        name: "membership.member-expiry-updated";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipMemberRemoved {
+        changes: {};
+        name:
+          | "membership.member-removed"
+          | "membership.member-left"
+          | "membership.member-expired";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogMembershipMemberRoleUpdated {
+        changes: {
+          after?: {
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+          before?: {
+            role: ("owner" | "emailadmin" | "external") | null;
+          };
+        };
+        name: "membership.member-role-updated";
+        parameters: {
+          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogProjectCreated {
+        changes: {
+          after?: {
+            description: string;
+            server: string | null;
+            shortId: string;
+          };
+          before?: {
+            description: string | null;
+            server: string | null;
+            shortId: string | null;
+          };
+        };
+        name: "project.created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          server?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogProjectDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "project.description-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          server?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSftpUserAccessLevelUpdated {
+        changes: {
+          after?: {
+            accessLevel: ("read" | "full") | null;
+          };
+          before?: {
+            accessLevel: ("read" | "full") | null;
+          };
+        };
+        name: "sshuser.sftp-user-access-level-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSftpUserCreated {
+        changes: {
+          after?: {
+            accessLevel?: ("read" | "full") | null;
+            active?: boolean;
+            description: string;
+            directories?: string[];
+            expiresAt?: string | null;
+            passwordConfigured?: boolean;
+            publicKeys?: {
+              comment: string;
+              fingerprint: string;
+            }[];
+            username: string;
+          };
+          before?: {
+            accessLevel?: ("read" | "full") | null;
+            active?: boolean | null;
+            description: string | null;
+            directories?: string[] | null;
+            expiresAt?: string | null;
+            passwordConfigured?: boolean | null;
+            publicKeys?:
+              | {
+                  comment: string;
+                  fingerprint: string;
+                }[]
+              | null;
+            username: string | null;
+          };
+        };
+        name: "sshuser.sftp-user-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSftpUserDirectoriesUpdated {
+        changes: {
+          after?: {
+            directories: string[];
+          };
+          before?: {
+            directories: string[] | null;
+          };
+        };
+        name: "sshuser.sftp-user-directories-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenCreated {
+        changes: {
+          after?: {
+            description: string;
+            expiresAt: string | null;
+            scopes: string[];
+          };
+          before?: {
+            description: string | null;
+            expiresAt: string | null;
+            scopes: string[] | null;
+          };
+        };
+        name: "signup.scoped-token-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "signup.scoped-token-description-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSignupScopedTokenRevoked {
+        changes: {};
+        name: "signup.scoped-token-revoked" | "signup.scoped-token-expired";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserActiveUpdated {
+        changes: {
+          after?: {
+            active: boolean;
+          };
+          before?: {
+            active: boolean | null;
+          };
+        };
+        name:
+          | "sshuser.ssh-user-activated"
+          | "sshuser.sftp-user-activated"
+          | "sshuser.ssh-user-deactivated"
+          | "sshuser.sftp-user-deactivated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserCreated {
+        changes: {
+          after?: {
+            active?: boolean;
+            description: string;
+            expiresAt?: string | null;
+            passwordConfigured?: boolean;
+            publicKeys?: {
+              comment: string;
+              fingerprint: string;
+            }[];
+            username: string;
+          };
+          before?: {
+            active?: boolean | null;
+            description: string | null;
+            expiresAt?: string | null;
+            passwordConfigured?: boolean | null;
+            publicKeys?:
+              | {
+                  comment: string;
+                  fingerprint: string;
+                }[]
+              | null;
+            username: string | null;
+          };
+        };
+        name: "sshuser.ssh-user-created";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserDeleted {
+        changes: {};
+        name:
+          | "sshuser.ssh-user-deleted"
+          | "sshuser.sftp-user-deleted"
+          | "sshuser.ssh-user-expired"
+          | "sshuser.sftp-user-expired";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name:
+          | "sshuser.ssh-user-description-updated"
+          | "sshuser.sftp-user-description-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserExpiryUpdated {
+        changes: {
+          after?: {
+            expiresAt: string | null;
+          };
+          before?: {
+            expiresAt: string | null;
+          };
+        };
+        name:
+          | "sshuser.ssh-user-expiry-updated"
+          | "sshuser.sftp-user-expiry-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserPasswordUpdated {
+        changes: {
+          after?: {
+            passwordConfigured: boolean;
+          };
+          before?: {
+            passwordConfigured: boolean | null;
+          };
+        };
+        name:
+          | "sshuser.ssh-user-password-updated"
+          | "sshuser.sftp-user-password-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogSshUserPublicKeysUpdated {
+        changes: {
+          after?: {
+            publicKeys: {
+              comment: string;
+              fingerprint: string;
+            }[];
+          };
+          before?: {
+            publicKeys:
+              | {
+                  comment: string;
+                  fingerprint: string;
+                }[]
+              | null;
+          };
+        };
+        name:
+          | "sshuser.ssh-user-public-keys-updated"
+          | "sshuser.sftp-user-public-keys-updated";
+        parameters: {
+          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
+        };
+      }
+
+      export interface DeMittwaldActivitylogAggregateReference {
+        aggregate: string;
+        domain: string;
+        id: string;
+      }
+
       export interface DeMittwaldProjectAvatarRules {
         maxSizeInKB: number;
         mimeTypes: string[];
@@ -12632,11 +14858,19 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldProjectFilesystemDirectoryListing {
         absolutePath: string;
+        /**
+         * The last status change of the entry's inode (ctime), in UTC. Not set when the file system cannot report it.
+         */
+        changedAt?: string;
         isDirectory?: boolean;
         isExecutable?: boolean;
         isFile?: boolean;
         isSymlink?: boolean;
         items?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldProjectFilesystemDirectoryListing[];
+        /**
+         * The last modification time of the entry's content (mtime), in UTC.
+         */
+        modifiedAt?: string;
         name: string;
         size: number;
         target?: string;
@@ -13188,7 +15422,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         apps: MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsSeries[];
         /**
-         * Usage per container relative to the applicable limit, labelled with `stack` and `container`.
+         * Usage per container relative to the applicable limit, labeled with `stack` and `container`.
          */
         containers: MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsSeries[];
         /**
@@ -13199,7 +15433,7 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldUsagemetricsGetServerUsageBreakdownResponse {
         /**
-         * Absolute database usage (CPU seconds per second or memory bytes), labelled with `database_type` and `database_version`.
+         * Absolute database usage (CPU seconds per second or memory bytes), labeled with `database_type` and `database_version`.
          */
         databases: MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsSeries[];
         /**
@@ -13207,12 +15441,16 @@ export declare namespace MittwaldAPIV3Next {
          */
         limit: number;
         /**
-         * Usage per project relative to the server limit, labelled with `project`.
+         * Usage per project relative to the server limit, labeled with `project`.
          */
         projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsSeries[];
       }
 
       export interface DeMittwaldUsagemetricsGetUsageResponse {
+        /**
+         * Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes). Only returned for server usage; absent for project usage and when the server has no limit at that time.
+         */
+        limit?: number;
         /**
          * Usage relative to the applicable limit (1 = 100 %).
          */
@@ -13226,7 +15464,7 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldUsagemetricsSeries {
         /**
-         * Prometheus labels identifying the series, e.g. `project`, `stack`, `container`, `database_type` or `database_version`; empty for an aggregated series.
+         * Labels identifying the series within its group, for example `stack` and `container`; empty for an aggregated series.
          */
         labels: {
           [k: string]: string;
@@ -13816,1920 +16054,6 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      /**
-       * A project the project conditions of the filter hit (projectWith, not negated).
-       */
-      export interface DeMittwaldCensusMatchedProject {
-        /**
-         * The project's description in mStudio. Empty if it has none.
-         */
-        name: string;
-        projectId: string;
-        shortId: string;
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDescriptionSet {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "app.description-set";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationAppVersionSet {
-        changes: {
-          after?: {
-            version: string;
-          };
-          before?: {
-            version?: string | null;
-          };
-        };
-        name: "app.version-set" | "app.version-updated";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDatabaseLinked {
-        changes: {
-          after: {
-            name: string;
-          };
-          before: {
-            name: string | null;
-          };
-        };
-        name: "app.database-linked";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDeleted {
-        changes: {};
-        name: "app.deleted";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogParameterProperty {
-        aggregate?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
-        name: string;
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDatabaseUnlinked {
-        changes: {
-          after: {
-            name: string | null;
-          };
-          before: {
-            name: string;
-          };
-        };
-        name: "app.database-unlinked";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationFailed {
-        changes: {};
-        name: "app.failed";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          error?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationMainDatabaseChanged {
-        changes: {
-          after: {
-            name: string | null;
-          };
-          before: {
-            name: string | null;
-          };
-        };
-        name: "app.main-database-changed";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          database: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareDeleted {
-        changes: {
-          after?: {
-            softwareVersion?: string;
-          } | null;
-          before?: {
-            softwareVersion?: string;
-          } | null;
-        };
-        name: "app.systemsoftware-deleted";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          software: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareSet {
-        changes: {
-          after?: {
-            softwareVersion?: string;
-          } | null;
-          before?: {
-            softwareVersion?: string;
-          } | null;
-        };
-        name: "app.systemsoftware-set";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          software: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRegistryUriUpdated {
-        changes: {
-          after?: {
-            uri: string;
-          };
-          before?: {
-            uri: string | null;
-          };
-        };
-        name: "container.registry-uri-updated";
-        parameters: {
-          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRegistryDeleted {
-        changes: {};
-        name: "container.registry-deleted";
-        parameters: {
-          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationCopyRequested {
-        name: "app.copy-requested";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          sourceAppInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerDeleted {
-        changes: {};
-        name: "container.deleted";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipMemberRemoved {
-        changes: {};
-        name:
-          | "membership.member-removed"
-          | "membership.member-left"
-          | "membership.member-expired";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAppInstallationRequested {
-        name: "app.installation-requested";
-        parameters: {
-          appInstallation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerStackCreated {
-        changes: {
-          after?: {
-            description: string;
-            storage: string;
-          };
-          before?: {
-            description: string | null;
-            storage: string | null;
-          };
-        };
-        name: "container.stack-created";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupDeleted {
-        changes: {};
-        name:
-          | "backup.deleted"
-          | "backup.export-deleted"
-          | "backup.schedule-deleted";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRegistryCreated {
-        changes: {
-          after?: {
-            credentialsConfigured: boolean;
-            description: string;
-            uri: string;
-          };
-          before?: {
-            credentialsConfigured: boolean | null;
-            description: string | null;
-            uri: string | null;
-          };
-        };
-        name: "container.registry-created";
-        parameters: {
-          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name:
-          "backup.description-updated" | "backup.schedule-description-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipMemberRoleUpdated {
-        changes: {
-          after?: {
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-          before?: {
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-        };
-        name: "membership.member-role-updated";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupScheduleIntervalUpdated {
-        changes: {
-          after?: {
-            interval: string;
-          };
-          before?: {
-            interval: string | null;
-          };
-        };
-        name: "backup.schedule-interval-updated";
-        parameters: {
-          description: {
-            aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
-            isSystemBackup?: boolean;
-            name: string;
-          };
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "container.description-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRestartPolicyUpdated {
-        changes: {
-          after?: {
-            restartPolicy:
-              ("no" | "always" | "on-failure" | "unless-stopped") | null;
-          };
-          before?: {
-            restartPolicy:
-              ("no" | "always" | "on-failure" | "unless-stopped") | null;
-          };
-        };
-        name: "container.restart-policy-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobDeleted {
-        changes: {};
-        name: "cronjob.deleted";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRegistryDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "container.registry-description-updated";
-        parameters: {
-          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerCommandUpdated {
-        changes: {
-          after?: {
-            command: string[];
-          };
-          before?: {
-            command: string[] | null;
-          };
-        };
-        name: "container.command-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerPortsUpdated {
-        changes: {
-          after?: {
-            ports: string[];
-          };
-          before?: {
-            ports: string[] | null;
-          };
-        };
-        name: "container.ports-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerLifecycle {
-        changes: {};
-        name:
-          | "container.started"
-          | "container.stopped"
-          | "container.restarted"
-          | "container.recreated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupExportRequested {
-        changes: {
-          after?: {
-            format: string;
-            withPassword: boolean;
-          };
-        };
-        name: "backup.export-requested";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupExpirationUpdated {
-        changes: {
-          after?: {
-            expiresAt: string | null;
-          };
-          before?: {
-            expiresAt: string | null;
-          };
-        };
-        name: "backup.expiration-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "cronjob.description-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobTimeZoneUpdated {
-        changes: {
-          after?: {
-            timeZone: string;
-          };
-          before?: {
-            timeZone: string | null;
-          };
-        };
-        name: "cronjob.time-zone-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerResourcesUpdated {
-        changes: {
-          after?: {
-            cpus?: string | null;
-            memory?: string | null;
-          };
-          before?: {
-            cpus?: string | null;
-            memory?: string | null;
-          };
-        };
-        name: "container.resources-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerEnvsUpdated {
-        changes: {
-          after?: {
-            envs: string[];
-          };
-          before?: {
-            envs: string[] | null;
-          };
-        };
-        name: "container.envs-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseDeleted {
-        changes: {};
-        name: "database.mysql-deleted" | "database.redis-deleted";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerVolumeDeleted {
-        changes: {};
-        name: "container.volume-deleted";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          volume: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupScheduleTtlUpdated {
-        changes: {
-          after?: {
-            ttl: string;
-          };
-          before?: {
-            ttl: string | null;
-          };
-        };
-        name: "backup.schedule-ttl-updated";
-        parameters: {
-          description: {
-            aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
-            isSystemBackup?: boolean;
-            name: string;
-          };
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerImageUpdated {
-        changes: {
-          after?: {
-            image?: string;
-            imageDigest?: string;
-          };
-          before?: {
-            image?: string | null;
-            imageDigest?: string | null;
-          };
-        };
-        name: "container.image-updated" | "container.image-pulled";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupRestoreRequested {
-        changes: {
-          after?: {
-            clearTargetPath: boolean | null;
-            databaseRestores: {
-              databaseBackupDump: string;
-              targetDatabaseId: string;
-            }[];
-            sourcePaths: string[];
-            targetRestorePath: string | null;
-          };
-        };
-        name: "backup.restore-requested";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          [
-            k: string
-          ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsMxRecordSetManaged {
-        changes: {
-          after?: {
-            mx: "managed";
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            mx: {}[] | null;
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.mx-record-set-managed";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      /**
-       * Fallback when no matching action is found
-       */
-      export interface DeMittwaldActivitylogGenericAction {
-        changes: {
-          [k: string]: {
-            after?: {
-              [k: string]: unknown;
-            };
-            before?: {
-              [k: string]: unknown;
-            };
-          };
-        };
-        name: string;
-        parameters: {
-          [
-            k: string
-          ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerCreated {
-        changes: {
-          after?: {
-            command: string[];
-            cpus: string | null;
-            description: string;
-            entrypoint: string[];
-            envs: string[];
-            image: string;
-            imageDigest: string;
-            memory: string | null;
-            ports: string[];
-            restartPolicy:
-              ("no" | "always" | "on-failure" | "unless-stopped") | null;
-            serviceName: string;
-            volumes: string[];
-          };
-          before?: {
-            command: string[] | null;
-            cpus: string | null;
-            description: string | null;
-            entrypoint: string[] | null;
-            envs: string[] | null;
-            image: string | null;
-            imageDigest: string | null;
-            memory: string | null;
-            ports: string[] | null;
-            restartPolicy:
-              ("no" | "always" | "on-failure" | "unless-stopped") | null;
-            serviceName: string | null;
-            volumes: string[] | null;
-          };
-        };
-        name: "container.created";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsSrvRecordSet {
-        changes: {
-          after?: {
-            srv: {}[];
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            srv: {}[];
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.srv-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsZoneCreated {
-        changes: {};
-        name: "dns.zone-created";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobCommandUpdated {
-        changes: {
-          after?: {
-            command: string;
-          };
-          before?: {
-            command: string | null;
-          };
-        };
-        name: "cronjob.command-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupCreated {
-        changes: {
-          after?: {
-            description: string;
-            expiresAt: string | null;
-            ignoredDatabases: {
-              kind: string;
-              name: string;
-            }[];
-            ignoredFiles: boolean;
-          };
-          before?: {
-            description: string | null;
-            expiresAt: string | null;
-            ignoredDatabases:
-              | {
-                  kind: string;
-                  name: string;
-                }[]
-              | null;
-            ignoredFiles: boolean | null;
-          };
-        };
-        name: "backup.created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseMysqlUserPasswordSet {
-        changes: {};
-        name: "database.mysql-user-password-set";
-        parameters: {
-          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerRegistryCredentialsUpdated {
-        changes: {
-          after?: {
-            credentialsConfigured: boolean;
-          };
-          before?: {
-            credentialsConfigured: boolean | null;
-          };
-        };
-        name: "container.registry-credentials-updated";
-        parameters: {
-          registry: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          uri: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseMysqlUserCreated {
-        changes: {
-          after?: {
-            description: string;
-            externalAccess: boolean;
-            name: string;
-            permissionsRead: boolean;
-            permissionsWrite: boolean;
-          };
-          before?: {
-            description?: string | null;
-            externalAccess?: boolean | null;
-            name?: string | null;
-            permissionsRead?: boolean | null;
-            permissionsWrite?: boolean | null;
-          };
-        };
-        name: "database.mysql-user-created";
-        parameters: {
-          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipInviteCreated {
-        changes: {
-          after?: {
-            expiresAt: string | null;
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-          before?: {
-            expiresAt: string | null;
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-        };
-        name: "membership.invite-created";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogBackupScheduleCreated {
-        changes: {
-          after?: {
-            description: string;
-            ignoredDatabases: {
-              kind: string;
-              name: string;
-            }[];
-            ignoredFiles: boolean;
-            interval: string;
-            ttl: string;
-          };
-          before?: {
-            description: string | null;
-            ignoredDatabases:
-              | {
-                  kind: string;
-                  name: string;
-                }[]
-              | null;
-            ignoredFiles: boolean | null;
-            interval: string | null;
-            ttl: string | null;
-          };
-        };
-        name: "backup.schedule-created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobIntervalUpdated {
-        changes: {
-          after?: {
-            interval: string;
-          };
-          before?: {
-            interval: string | null;
-          };
-        };
-        name: "cronjob.interval-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobActiveUpdated {
-        changes: {
-          after?: {
-            active: boolean;
-          };
-          before?: {
-            active: boolean | null;
-          };
-        };
-        name: "cronjob.activated" | "cronjob.deactivated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerStackStorageUpdated {
-        changes: {
-          after?: {
-            storage: string;
-          };
-          before?: {
-            storage: string | null;
-          };
-        };
-        name: "container.stack-storage-updated";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobNotificationEmailVerificationUpdated {
-        changes: {
-          after?: {
-            notificationEmailVerificationPending: boolean;
-          };
-          before?: {
-            notificationEmailVerificationPending: boolean | null;
-          };
-        };
-        name:
-          | "cronjob.notification-email-verification-requested"
-          | "cronjob.notification-email-verification-cancelled";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsZoneDeleted {
-        changes: {};
-        name: "dns.zone-deleted";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserCreated {
-        changes: {
-          after?: {
-            active?: boolean;
-            description: string;
-            expiresAt?: string | null;
-            passwordConfigured?: boolean;
-            publicKeys?: {
-              comment: string;
-              fingerprint: string;
-            }[];
-            username: string;
-          };
-          before?: {
-            active?: boolean | null;
-            description: string | null;
-            expiresAt?: string | null;
-            passwordConfigured?: boolean | null;
-            publicKeys?:
-              | {
-                  comment: string;
-                  fingerprint: string;
-                }[]
-              | null;
-            username: string | null;
-          };
-        };
-        name: "sshuser.ssh-user-created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseDescriptionSet {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name:
-          "database.mysql-description-set" | "database.redis-description-set";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsTxtRecordSet {
-        changes: {
-          after?: {
-            ttl?: (number | "auto") | null;
-            txt: string[];
-          };
-          before?: {
-            ttl?: (number | "auto") | null;
-            txt: string[];
-          };
-        };
-        name: "dns.txt-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogProjectCreated {
-        changes: {
-          after?: {
-            description: string;
-            server: string | null;
-            shortId: string;
-          };
-          before?: {
-            description: string | null;
-            server: string | null;
-            shortId: string | null;
-          };
-        };
-        name: "project.created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          server?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsIngressDeleted {
-        changes: {};
-        name: "dns.ingress-deleted";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerVolumesUpdated {
-        changes: {
-          after?: {
-            volumes: string[];
-          };
-          before?: {
-            volumes: string[] | null;
-          };
-        };
-        name: "container.volumes-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobAlertThresholdUpdated {
-        changes: {
-          after?: {
-            failedExecutionAlertThreshold: number | null;
-          };
-          before?: {
-            failedExecutionAlertThreshold: number | null;
-          };
-        };
-        name: "cronjob.alert-threshold-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsCaaRecordSet {
-        changes: {
-          after?: {
-            caa: {}[];
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            caa: {}[];
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.caa-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobNotificationEmailUpdated {
-        changes: {
-          after?: {
-            notificationEmailConfigured: boolean;
-            notificationEmailVerificationPending?: boolean;
-          };
-          before?: {
-            notificationEmailConfigured: boolean | null;
-            notificationEmailVerificationPending?: boolean | null;
-          };
-        };
-        name:
-          | "cronjob.notification-email-updated"
-          | "cronjob.notification-email-removed"
-          | "cronjob.notification-email-verified";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseMysqlUserDeleted {
-        changes: {};
-        name: "database.mysql-user-deleted";
-        parameters: {
-          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerStackDeleted {
-        changes: {};
-        name: "container.stack-deleted";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipMemberExpiryUpdated {
-        changes: {
-          after?: {
-            expiresAt: string | null;
-          };
-          before?: {
-            expiresAt: string | null;
-          };
-        };
-        name: "membership.member-expiry-updated";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipInviteStatusChanged {
-        changes: {};
-        name:
-          | "membership.invite-resent"
-          | "membership.invite-accepted"
-          | "membership.invite-declined"
-          | "membership.invite-revoked"
-          | "membership.invite-expired";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerVolumeCreated {
-        changes: {
-          after?: {
-            name: string;
-          };
-          before?: {
-            name: string | null;
-          };
-        };
-        name: "container.volume-created";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          volume: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogMembershipMemberAdded {
-        changes: {
-          after?: {
-            expiresAt: string | null;
-            inherited: boolean;
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-          before?: {
-            expiresAt: string | null;
-            inherited: boolean | null;
-            role: ("owner" | "emailadmin" | "external") | null;
-          };
-        };
-        name: "membership.member-added" | "membership.member-inherited";
-        parameters: {
-          member?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSignupScopedTokenRevoked {
-        changes: {};
-        name: "signup.scoped-token-revoked" | "signup.scoped-token-expired";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerStackUpdateScheduleUpdated {
-        changes: {
-          after?: {
-            updateSchedule: string | null;
-            updateScheduleTimeZone: string | null;
-          };
-          before?: {
-            updateSchedule: string | null;
-            updateScheduleTimeZone: string | null;
-          };
-        };
-        name: "container.stack-update-schedule-updated";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsCnameRecordSet {
-        changes: {
-          after?: {
-            cname: string;
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            cname: string;
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.cname-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobTimeoutUpdated {
-        changes: {
-          after?: {
-            timeout: number;
-          };
-          before?: {
-            timeout: number | null;
-          };
-        };
-        name: "cronjob.timeout-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseCreated {
-        changes: {
-          after?: {
-            description: string;
-            name: string;
-            version: string;
-          };
-          before?: {
-            description?: string | null;
-            name?: string | null;
-            version?: string | null;
-          };
-        };
-        name: "database.mysql-created" | "database.redis-created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseVersionSet {
-        changes: {
-          after?: {
-            version: string;
-          };
-          before?: {
-            version: string | null;
-          };
-        };
-        name: "database.mysql-version-set" | "database.redis-version-set";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          version: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSftpUserDirectoriesUpdated {
-        changes: {
-          after?: {
-            directories: string[];
-          };
-          before?: {
-            directories: string[] | null;
-          };
-        };
-        name: "sshuser.sftp-user-directories-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerEntrypointUpdated {
-        changes: {
-          after?: {
-            entrypoint: string[];
-          };
-          before?: {
-            entrypoint: string[] | null;
-          };
-        };
-        name: "container.entrypoint-updated";
-        parameters: {
-          container: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          serviceName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          shortId: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSignupScopedTokenCreated {
-        changes: {
-          after?: {
-            description: string;
-            expiresAt: string | null;
-            scopes: string[];
-          };
-          before?: {
-            description: string | null;
-            expiresAt: string | null;
-            scopes: string[] | null;
-          };
-        };
-        name: "signup.scoped-token-created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogContainerStackDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "container.stack-description-updated";
-        parameters: {
-          stack: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsARecordSet {
-        changes: {
-          after?: {
-            aRecords?: string[];
-            aaaaRecords?: string[];
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            aRecords?: string[];
-            aaaaRecords?: string[];
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.a-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsMxRecordSet {
-        changes: {
-          after?: {
-            mx: {}[];
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            mx: {}[];
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.mx-record-set";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsARecordSetManaged {
-        changes: {
-          after?: {
-            aRecords: "managed";
-            ttl?: (number | "auto") | null;
-          };
-          before?: {
-            aRecords: string[] | null;
-            ttl?: (number | "auto") | null;
-          };
-        };
-        name: "dns.a-record-set-managed";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserDeleted {
-        changes: {};
-        name:
-          | "sshuser.ssh-user-deleted"
-          | "sshuser.sftp-user-deleted"
-          | "sshuser.ssh-user-expired"
-          | "sshuser.sftp-user-expired";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "signup.scoped-token-description-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogAggregateReference {
-        aggregate: string;
-        domain: string;
-        id: string;
-      }
-
-      export interface DeMittwaldActivitylogCronjobConcurrencyPolicyUpdated {
-        changes: {
-          after?: {
-            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
-          };
-          before?: {
-            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
-          };
-        };
-        name: "cronjob.concurrency-policy-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserPasswordUpdated {
-        changes: {
-          after?: {
-            passwordConfigured: boolean;
-          };
-          before?: {
-            passwordConfigured: boolean | null;
-          };
-        };
-        name:
-          | "sshuser.ssh-user-password-updated"
-          | "sshuser.sftp-user-password-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserPublicKeysUpdated {
-        changes: {
-          after?: {
-            publicKeys: {
-              comment: string;
-              fingerprint: string;
-            }[];
-          };
-          before?: {
-            publicKeys:
-              | {
-                  comment: string;
-                  fingerprint: string;
-                }[]
-              | null;
-          };
-        };
-        name:
-          | "sshuser.ssh-user-public-keys-updated"
-          | "sshuser.sftp-user-public-keys-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobTargetUpdated {
-        changes: {
-          after?: {
-            interpreter?: string | null;
-            parameters?: string | null;
-            path?: string | null;
-            url?: string | null;
-          };
-          before?: {
-            interpreter?: string | null;
-            parameters?: string | null;
-            path?: string | null;
-            url?: string | null;
-          };
-        };
-        name: "cronjob.target-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogDnsDomainDeleted {
-        changes: {};
-        name: "dns.domain-deleted";
-        parameters: {
-          domain: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogLinkedParameterProperty {
-        aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
-        name: string;
-      }
-
-      export interface DeMittwaldActivitylogCronjobServiceReferenceUpdated {
-        changes: {
-          after?: {
-            container: string | null;
-          };
-          before?: {
-            container: string | null;
-          };
-        };
-        name: "cronjob.service-reference-updated";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserExpiryUpdated {
-        changes: {
-          after?: {
-            expiresAt: string | null;
-          };
-          before?: {
-            expiresAt: string | null;
-          };
-        };
-        name:
-          | "sshuser.ssh-user-expiry-updated"
-          | "sshuser.sftp-user-expiry-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSftpUserAccessLevelUpdated {
-        changes: {
-          after?: {
-            accessLevel: ("read" | "full") | null;
-          };
-          before?: {
-            accessLevel: ("read" | "full") | null;
-          };
-        };
-        name: "sshuser.sftp-user-access-level-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobExecution {
-        changes: {};
-        name: "cronjob.execution-triggered" | "cronjob.execution-aborted";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogLogEntry {
-        action:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsDomainDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsIngressDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsZoneCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsZoneDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsCnameRecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsSrvRecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsCaaRecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsTxtRecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsARecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsARecordSetManaged
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsMxRecordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsMxRecordSetManaged
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseDescriptionSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseVersionSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserPasswordSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationRequested
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationCopyRequested
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDescriptionSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationFailed
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDatabaseLinked
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDatabaseUnlinked
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationMainDatabaseChanged
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationAppVersionSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareSet
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobIntervalUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTimeZoneUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTargetUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobCommandUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobServiceReferenceUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTimeoutUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobConcurrencyPolicyUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobAlertThresholdUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobNotificationEmailUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobNotificationEmailVerificationUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobActiveUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobExecution
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackStorageUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackUpdateScheduleUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerImageUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerEntrypointUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerCommandUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerPortsUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumesUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerEnvsUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerResourcesUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRestartPolicyUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerLifecycle
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumeCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumeDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryUriUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryCredentialsUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogProjectCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogProjectDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipInviteCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipInviteStatusChanged
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberAdded
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberRoleUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberExpiryUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberRemoved
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserPasswordUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserPublicKeysUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserActiveUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserExpiryUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserAccessLevelUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserDirectoriesUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupExpirationUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupExportRequested
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupRestoreRequested
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleIntervalUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleTtlUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupDeleted
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenCreated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenRevoked
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogGenericAction;
-        aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
-        credential?: {
-          /**
-           * Last known name of the API token, including removed or expired tokens.
-           */
-          apiTokenName?: string;
-          id: string;
-          kind:
-            | "unknown"
-            | "userSession"
-            | "apiToken"
-            | "scopedToken"
-            | "extensionInstance"
-            | "extensionSession"
-            | "serviceToken"
-            | "atrek"
-            | "classicIdentity";
-        } | null;
-        dateTime: string;
-        /**
-         * Null or empty object. If set, the action was executed by an mittwald employee.
-         */
-        impersonator?: {};
-        user?: {
-          id: string;
-          /**
-           * Description of the project API token. Only set for `scopedToken`.
-           */
-          name?: string;
-          /**
-           * `scopedToken` is a project API token acting as itself; its `id` is the token's ID.
-           *
-           */
-          type: "user" | "extension" | "scopedToken";
-        };
-      }
-
-      export interface DeMittwaldActivitylogDatabaseMysqlUserUpdated {
-        changes: {
-          after?: {
-            description: string;
-            externalAccess: boolean;
-            permissionsRead: boolean;
-            permissionsWrite: boolean;
-          };
-          before?: {
-            description: string | null;
-            externalAccess: boolean | null;
-            permissionsRead: boolean;
-            permissionsWrite: boolean;
-          };
-        };
-        name: "database.mysql-user-updated";
-        parameters: {
-          databaseDescription: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          databaseName: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserActiveUpdated {
-        changes: {
-          after?: {
-            active: boolean;
-          };
-          before?: {
-            active: boolean | null;
-          };
-        };
-        name:
-          | "sshuser.ssh-user-activated"
-          | "sshuser.sftp-user-activated"
-          | "sshuser.ssh-user-deactivated"
-          | "sshuser.sftp-user-deactivated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSshUserDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name:
-          | "sshuser.ssh-user-description-updated"
-          | "sshuser.sftp-user-description-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogProjectDescriptionUpdated {
-        changes: {
-          after?: {
-            description: string;
-          };
-          before?: {
-            description: string | null;
-          };
-        };
-        name: "project.description-updated";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          server?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogSftpUserCreated {
-        changes: {
-          after?: {
-            accessLevel?: ("read" | "full") | null;
-            active?: boolean;
-            description: string;
-            directories?: string[];
-            expiresAt?: string | null;
-            passwordConfigured?: boolean;
-            publicKeys?: {
-              comment: string;
-              fingerprint: string;
-            }[];
-            username: string;
-          };
-          before?: {
-            accessLevel?: ("read" | "full") | null;
-            active?: boolean | null;
-            description: string | null;
-            directories?: string[] | null;
-            expiresAt?: string | null;
-            passwordConfigured?: boolean | null;
-            publicKeys?:
-              | {
-                  comment: string;
-                  fingerprint: string;
-                }[]
-              | null;
-            username: string | null;
-          };
-        };
-        name: "sshuser.sftp-user-created";
-        parameters: {
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      export interface DeMittwaldActivitylogCronjobCreated {
-        changes: {
-          after?: {
-            active: boolean;
-            command?: string | null;
-            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
-            container?: string | null;
-            description: string;
-            failedExecutionAlertThreshold: number | null;
-            interpreter?: string | null;
-            interval: string;
-            notificationEmailConfigured: boolean;
-            parameters?: string | null;
-            path?: string | null;
-            shortId: string;
-            timeZone: string;
-            timeout: number;
-            url?: string | null;
-          };
-          before?: {
-            active: boolean | null;
-            command?: string | null;
-            concurrencyPolicy: ("allow" | "forbid" | "replace") | null;
-            container?: string | null;
-            description: string | null;
-            failedExecutionAlertThreshold: number | null;
-            interpreter?: string | null;
-            interval: string | null;
-            notificationEmailConfigured: boolean | null;
-            parameters?: string | null;
-            path?: string | null;
-            shortId: string | null;
-            timeZone: string | null;
-            timeout: number | null;
-            url?: string | null;
-          };
-        };
-        name: "cronjob.created";
-        parameters: {
-          appInstallation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          container?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLinkedParameterProperty;
-          description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-          name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogParameterProperty;
-        };
-      }
-
-      /**
-       * Lifecycle of a model: deprecated models carry a removalAt date.
-       */
-      export type DeMittwaldAihostingModelStatus = "active" | "deprecated";
 
       export interface DeMittwaldCommonsAddress {
         street: string;
@@ -18523,6 +18847,10 @@ export declare namespace MittwaldAPIV3Next {
              * Enabling automatic updates may first update the AppInstallation to the newest permitted app version.
              */
             autoUpdatesActivated?: boolean;
+            /**
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             *
+             */
             customDocumentRoot?: string;
             /**
              * Desired changes to the databases linked to this AppInstallation, keyed by
@@ -18896,7 +19224,10 @@ export declare namespace MittwaldAPIV3Next {
                 k: string
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppDesiredSystemSoftware;
             };
-            updatePolicy: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppAppUpdatePolicy;
+            updatePolicy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppAppUpdatePolicy;
+            /**
+             * Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme.
+             */
             userInputs: MittwaldAPIV3Next.Components.Schemas.DeMittwaldAppSavedUserInput[];
           }
 
@@ -23582,8 +23913,6 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextCustomersCustomerIdLeadFyndrProfileContract {}
-
     namespace V3NextLicensesLicenseIdContract {
       namespace Get {
         namespace Parameters {
@@ -26220,10 +26549,16 @@ export declare namespace MittwaldAPIV3Next {
              */
             email?: string;
             failedExecutionAlertThreshold?: number;
+            /**
+             * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+             */
             interval?: string;
             target?:
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobAppInstallationTarget
               | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCronjobServiceTarget;
+            /**
+             * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. When omitted, the cronjob keeps its current time zone. Cronjobs created without a time zone use `UTC`.
+             */
             timeZone?: string;
             timeout?: number;
           }
@@ -27996,6 +28331,14 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -28952,6 +29295,14 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export interface ApplicationJson {
@@ -29162,6 +29513,8 @@ export declare namespace MittwaldAPIV3Next {
     namespace V3NextRegistriesRegistryIdActionsValidateCredentials {}
 
     namespace V3NextCustomersCustomerIdAiHostingContract {}
+
+    namespace V3NextCustomersCustomerIdLeadFyndrProfileContract {}
 
     namespace V3NextContractsContractIdItemsContractItemIdNextTerminationDates {}
 
@@ -30034,6 +30387,10 @@ export declare namespace MittwaldAPIV3Next {
         }
       }
     }
+
+    namespace V3NextServersServerIdUsageMetricsBreakdown {}
+
+    namespace V3NextProjectsProjectIdUsageMetricsBreakdown {}
 
     namespace V3NextProjectsProjectIdLeave {}
 
@@ -33004,6 +33361,10 @@ export declare namespace MittwaldAPIV3Next {
             assets?: string[];
             deprecation?: MittwaldAPIV3Next.Components.RequestSchemas.DeMittwaldMarketplaceExtensionDeprecation;
             description?: string;
+            /**
+             * Set to null to remove the English short description.
+             */
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
             externalFrontends?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExternalComponent[];
             frontendFragments?: {
@@ -33012,6 +33373,10 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceFrontendFragment;
             };
             name?: string;
+            /**
+             * Set to null to remove the English name.
+             */
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSubTitle;
             support?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
@@ -33573,7 +33938,9 @@ export declare namespace MittwaldAPIV3Next {
             extensionId: string;
           };
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {};
         }
@@ -33583,6 +33950,54 @@ export declare namespace MittwaldAPIV3Next {
               export type ApplicationJson =
                 | MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtension
                 | MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceUnpublishedExtension;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextContributorsContributorIdExtensionsExtensionIdStatistics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            contributorId: string;
+            extensionId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedExtensionStatistics;
             }
           }
 
@@ -33879,7 +34294,9 @@ export declare namespace MittwaldAPIV3Next {
         namespace Parameters {
           export type Path = {};
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
@@ -33972,6 +34389,7 @@ export declare namespace MittwaldAPIV3Next {
           export interface RequestBody {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             description?: string;
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
             /**
              * @deprecated
@@ -33984,6 +34402,7 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceFrontendFragment;
             };
             name: string;
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSubTitle;
             support?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
@@ -39050,8 +39469,17 @@ export declare namespace MittwaldAPIV3Next {
           namespace $200 {
             namespace Content {
               export interface ApplicationJson {
+                /**
+                 * Net machine type price per month in euro cents (EUR).
+                 */
                 machineTypePrice: number;
+                /**
+                 * Net storage price per month in euro cents (EUR).
+                 */
                 storagePrice: number;
+                /**
+                 * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+                 */
                 totalPrice: number;
               }
             }
@@ -40396,6 +40824,13 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -40466,6 +40901,13 @@ export declare namespace MittwaldAPIV3Next {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
             }
           }
 
@@ -40547,6 +40989,13 @@ export declare namespace MittwaldAPIV3Next {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
             }
           }
 
@@ -40702,6 +41151,13 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -40838,97 +41294,6 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextServersServerIdUsageMetricsBreakdown {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            serverId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {
-            metric: "cpu" | "memory";
-            from?: string | Date;
-            to?: string | Date;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsGetServerUsageBreakdownResponse;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $500 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $503 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V3NextServersServerIdUsageMetrics {
       namespace Get {
         namespace Parameters {
@@ -40943,6 +41308,7 @@ export declare namespace MittwaldAPIV3Next {
             metric: "cpu" | "memory";
             from?: string | Date;
             to?: string | Date;
+            groupBy?: "project" | "database";
           };
         }
         namespace Responses {
@@ -41131,97 +41497,6 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextProjectsProjectIdUsageMetricsBreakdown {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {
-            metric: "cpu" | "memory";
-            from?: string | Date;
-            to?: string | Date;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldUsagemetricsGetProjectUsageBreakdownResponse;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $500 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $503 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V3NextProjectsProjectIdUsageMetrics {
       namespace Get {
         namespace Parameters {
@@ -41236,6 +41511,7 @@ export declare namespace MittwaldAPIV3Next {
             metric: "cpu" | "memory";
             from?: string | Date;
             to?: string | Date;
+            groupBy?: "container" | "kind";
           };
         }
         namespace Responses {
@@ -43202,6 +43478,10 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
+            /**
+             * How the verification code is delivered. Request `call` again for a pending verification to receive the same code by phone call.
+             */
+            channel?: "sms" | "call";
             phoneNumber: string;
           }
 
@@ -46116,12 +46396,13 @@ export declare namespace MittwaldAPIV3Next {
 
           export type Query = {
             grant_consent?: boolean;
+            consent_challenge?: string;
             grant_type?: "authorization_code";
             response_type: "code";
             client_id: string;
             redirect_uri?: string;
             scope?: string;
-            state?: string;
+            state: string;
             code_challenge?: string;
             code_challenge_method?: "S256";
           };
@@ -46136,7 +46417,7 @@ export declare namespace MittwaldAPIV3Next {
           namespace $400 {
             namespace Content {
               export interface ApplicationJson {
-                error: "invalid_request";
+                error: "invalid_request" | "invalid_grant";
                 error_description?: string;
               }
             }

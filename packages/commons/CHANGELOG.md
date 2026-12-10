@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.551.0](https://github.com/mittwald/api-client-js/compare/4.550.0...4.551.0) (2026-12-09)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.550.0](https://github.com/mittwald/api-client-js/compare/4.549.0...4.550.0) (2026-12-09)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.549.0](https://github.com/mittwald/api-client-js/compare/4.548.0...4.549.0) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.548.0](https://github.com/mittwald/api-client-js/compare/4.547.0...4.548.0) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.547.0](https://github.com/mittwald/api-client-js/compare/4.546.0...4.547.0) (2026-12-06)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.546.0](https://github.com/mittwald/api-client-js/compare/4.545.0...4.546.0) (2026-12-05)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.545.0](https://github.com/mittwald/api-client-js/compare/4.544.0...4.545.0) (2026-12-04)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.544.0](https://github.com/mittwald/api-client-js/compare/4.543.0...4.544.0) (2026-12-03)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
+# [4.543.0](https://github.com/mittwald/api-client-js/compare/4.542.0...4.543.0) (2026-12-03)
+
+**Note:** Version bump only for package @mittwald/api-client-commons
+
 # [4.542.0](https://github.com/mittwald/api-client-js/compare/4.541.0...4.542.0) (2026-12-02)
 
 **Note:** Version bump only for package @mittwald/api-client-commons
