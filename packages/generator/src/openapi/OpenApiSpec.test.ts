@@ -249,3 +249,59 @@ describe("malformed input", () => {
     );
   });
 });
+
+describe("OpenAPI 3.1 and 3.2 documents", () => {
+  const document32 = {
+    openapi: "3.2.0",
+    info: { title: "Test", version: "1.0.0" },
+    paths: {
+      "/search": {
+        query: {
+          operationId: "search",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: { type: ["string", "null"] },
+              },
+            },
+          },
+          responses: { "200": { description: "ok" } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Nullable: { anyOf: [{ type: "string" }, { type: "null" }] },
+      },
+    },
+  };
+
+  test.each(["3.1.0", "3.2.0"])(
+    "a %s document with type lists and null types validates",
+    async (version) => {
+      const spec = await OpenApiSpec.parse({ ...document32, openapi: version });
+
+      expect(spec.document.openapi).toBe(version);
+    },
+  );
+
+  test("the document is not modified by the validation", async () => {
+    const input = structuredClone(document32);
+
+    const spec = await OpenApiSpec.parse(input);
+
+    expect(spec.document).toEqual(document32);
+  });
+
+  test("an invalid 3.2 document is rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...document32, info: { title: "Test" } }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
+
+  test("a 3.0 document using a type list is still rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...document32, openapi: "3.0.3" }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
+});
