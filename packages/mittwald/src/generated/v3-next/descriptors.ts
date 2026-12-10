@@ -16613,6 +16613,50 @@ export const projectListMembershipsForProject: OpenAPIOperation<
   operationId: "project-list-memberships-for-project",
 };
 
+/** Get the activities of a project. */
+export const projectListProjectActivities: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/v3-next/projects/{projectId}/activities",
+  method: "GET",
+  operationId: "project-list-project-activities",
+};
+
 /** List ProjectInvites belonging to the executing user. */
 export const projectListProjectInvites: OpenAPIOperation<
   RequestType<
@@ -20117,46 +20161,46 @@ export const verificationVerifyCompany: OpenAPIOperation<
   operationId: "verification-verify-company",
 };
 
-/** Get the activities of a project. */
-export const projectListProjectActivities: OpenAPIOperation<
+/** Get the invoice balance of a Customer. */
+export const invoiceGetCustomerInvoiceBalance: OpenAPIOperation<
   RequestType<
     Simplify<null>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Parameters.Header>
+    Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Parameters.Header>
   >,
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$200.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.$200.Content.ApplicationJson>,
       200,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$400.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.$400.Content.ApplicationJson>,
       400,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$403.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.$403.Content.ApplicationJson>,
       403,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$404.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.$404.Content.ApplicationJson>,
       404,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.$429.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.$429.Content.ApplicationJson>,
       429,
       "application/json"
     >
   | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextProjectsProjectIdActivities.Get.Responses.Default.Content.ApplicationJson>,
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCustomersCustomerIdInvoiceBalance.Get.Responses.Default.Content.ApplicationJson>,
       "default",
       "application/json"
     >
 > = {
-  path: "/v3-next/projects/{projectId}/activities",
+  path: "/v3-next/customers/{customerId}/invoice-balance",
   method: "GET",
-  operationId: "project-list-project-activities",
+  operationId: "invoice-get-customer-invoice-balance",
 };

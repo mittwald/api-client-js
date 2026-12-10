@@ -4175,6 +4175,17 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
+    namespace ProjectListProjectActivities {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListProjectActivities
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListProjectActivities,
+          TStatus
+        >;
+    }
+
     namespace ProjectListProjectInvites {
       type RequestData = InferredRequestData<
         typeof descriptors.projectListProjectInvites
@@ -5040,13 +5051,13 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
-    namespace ProjectListProjectActivities {
+    namespace InvoiceGetCustomerInvoiceBalance {
       type RequestData = InferredRequestData<
-        typeof descriptors.projectListProjectActivities
+        typeof descriptors.invoiceGetCustomerInvoiceBalance
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
-          typeof descriptors.projectListProjectActivities,
+          typeof descriptors.invoiceGetCustomerInvoiceBalance,
           TStatus
         >;
     }
@@ -7950,303 +7961,17 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerAddTemplateComponent {
         /**
-         * Projects the project conditions of the filter hit; empty if it has none.
+         * The Template's Services and Volumes are added to the Stack and its domains are configured afterwards. A Service whose name already exists in the Stack is added with the suffix `_` and six random characters; the response does not report the new name, but the added Services carry the Template's ID as `templateId`. A Service name that differs from an existing one only in case results in `400`. For Templates with `deliveryBoxes`, the Services are added asynchronously while the Stack's `status` is `templateInstalling`.
+         *
          */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
-      }
-
-      /**
-       * A condition on an organization. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusCustomerCondition {
-        /**
-         * Not implemented yet.
-         */
-        agency?: {};
-        /**
-         * The organization has an active AI hosting key (not blocked, not deleted).
-         */
-        aiHosting?: {};
-        contractItem?: {
-          /**
-           * Empty means any article.
-           */
-          articleIds?: string[];
-          /**
-           * Only items with a price above 0.
-           */
-          onlyPaid?: boolean;
-        };
-        /**
-         * Not implemented yet.
-         */
-        contributor?: {
-          states?: ("registered" | "unregistered")[];
-        };
-        customerIds?: {
-          /**
-           * @minItems 1
-           */
-          customerIds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * Matches organizations for which the condition does not hold.
-         */
-        negate?: boolean;
-        projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
-       */
-      export interface DeMittwaldCensusCustomerFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-        }[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type DeMittwaldCensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
-
-      /**
-       * A condition on a project. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusProjectCondition {
-        app?: {
-          appId: string;
-          /**
-           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
-           */
-          systemSoftware?: {
-            systemSoftwareId: string;
-            versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-          }[];
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        cluster?: {
-          /**
-           * @minItems 1
-           */
-          clusterIds: [string, ...string[]];
-        };
-        database?: {
-          type: "mysql" | "redis";
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        domain?: {
-          /**
-           * @minItems 1
-           */
-          tlds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension installed in this project.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * The project has at least `minCount` mail addresses (archived ones do not count).
-         */
-        mailAddress?: {
-          /**
-           * Count only mailboxes, not forwards.
-           */
-          mailboxesOnly?: boolean;
-          /**
-           * 0 counts as 1.
-           */
-          minCount?: number;
-        };
-        /**
-         * Matches projects for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * One of these projects, e.g. the projects affected by an incident.
-         */
-        projectIds?: {
-          /**
-           * @minItems 1
-           */
-          projectIds: [string, ...string[]];
-        };
-        /**
-         * One of these projects by short id, case does not matter.
-         */
-        projectShortIds?: {
-          /**
-           * @minItems 1
-           */
-          projectShortIds: [string, ...string[]];
-        };
-        server?: {
-          /**
-           * @minItems 1
-           */
-          serverIds: [string, ...string[]];
-        };
-        systemSoftware?: {
-          systemSoftwareId: string;
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
-       */
-      export type DeMittwaldCensusProjectRoles =
-        "notset" | "owner" | "emailadmin" | "external";
-
-      export interface DeMittwaldCensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface DeMittwaldCensusSelection {
-        authorId: string;
-        /**
-         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
-         */
-        automatic: boolean;
-        createdAt: string;
-        /**
-         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
-         */
-        deleted: boolean;
-        description: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
-         */
-        filter:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
-        name: string;
-        recipientType: "customer" | "user";
-        selectionId: string;
-        /**
-         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
-         */
-        updatedAt: string;
-      }
-
-      export interface DeMittwaldCensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
-        name: string;
-        /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
-         */
-        recipientType: "customer" | "user";
-      }
-
-      export interface DeMittwaldCensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        userId: string;
-      }
-
-      /**
-       * A condition on a user. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusUserCondition {
-        /**
-         * The user is a member of an organization with one of the roles, for which all conditions hold.
-         */
-        customerWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles[];
-        };
-        /**
-         * Matches users for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * The user is a member of a project with one of the roles, for which all conditions hold.
-         */
-        projectWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectRoles[];
-        };
-        userIds?: {
-          /**
-           * @minItems 1
-           */
-          userIds: [string, ...string[]];
-        };
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
-      export interface DeMittwaldContainerAddTemplateComponent {
         templateConfig: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -8258,15 +7983,27 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerCreateRegistry {
         credentials?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerSetRegistryCredentials;
         description: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri: string;
       }
 
       export interface DeMittwaldContainerCreateStack {
         description: string;
+        /**
+         * Installs a Container Template into the new Stack: its Services and Volumes are created, its domains are configured afterwards, and the Stack receives a random daily image update schedule between 02:00 and 05:59 (Europe/Berlin). Templates of type `standalone` are meant for this; `component` Templates are added to existing Stacks using `POST /v2/stacks/{stackId}/actions/add-template-component`. For Templates with `deliveryBoxes`, the Services are created asynchronously: the Stack's `status` is `templateInstalling` and the Services are missing from the response until the installation is finished.
+         *
+         */
         templateConfig?: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -8385,6 +8122,10 @@ export declare namespace MittwaldAPIV3Next {
         description: string;
         id: string;
         projectId: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`.
+         *
+         */
         uri: string;
       }
 
@@ -8394,7 +8135,8 @@ export declare namespace MittwaldAPIV3Next {
          */
         username: string;
         /**
-         * Status of the credentials.
+         * Whether the registry accepted the stored credentials at the last check. Credentials are checked when they are set and re-checked once a day.
+         *
          */
         valid: boolean;
       }
@@ -8568,6 +8310,10 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerServiceResponse {
         deploy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerDeploy;
         deployedState: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceState;
+        /**
+         * Human-readable description of the Service (`x-description` in requests); defaults to the service name.
+         *
+         */
         description: string;
         id: string;
         /**
@@ -8577,9 +8323,13 @@ export declare namespace MittwaldAPIV3Next {
         message?: string;
         pendingState: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceState;
         projectId: string;
+        /**
+         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.
+         *
+         */
         requiresRecreate: boolean;
         /**
-         * Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.
+         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
          *
          */
         restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
@@ -8610,7 +8360,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         entrypoint?: string[];
         /**
-         * Key-value map of environment variables that should be passed into the container.
+         * Key-value map of environment variables that are passed into the container (`environment` in requests).
          *
          */
         envs?: {
@@ -8653,7 +8403,7 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerSetRegistryCredentials {
         /**
-         * Your registry password or access token.
+         * Your registry password or access token. It is stored encrypted and never returned.
          */
         password: string;
         /**
@@ -8667,6 +8417,10 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerStackResponse {
         description: string;
+        /**
+         * Whether the Stack is disabled or suspended, which happens when its Project is disabled or suspended. While a Stack is disabled, the lifecycle actions of its Services (start, stop, restart, recreate, and pull unless `skipRecreate` is set) return `412`.
+         *
+         */
         disabled: boolean;
         id: string;
         /**
@@ -8675,7 +8429,12 @@ export declare namespace MittwaldAPIV3Next {
          */
         prefix: string;
         projectId: string;
-        services?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceResponse[];
+        services: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceResponse[];
+        /**
+         * `templateInstalling` while the Services of a Container Template are still being created in the background (templates with delivery boxes are installed asynchronously after their mailboxes have been created); the Services appear in `services` once the installation is finished. While the status is `templateInstalling`, `PUT`/`PATCH /v2/stacks/{stackId}` and adding template components return `412`. `ready` otherwise.
+         *
+         */
+        status: "ready" | "templateInstalling";
         /**
          * Id of the Template used to create this stack, if one was used.
          */
@@ -8684,17 +8443,49 @@ export declare namespace MittwaldAPIV3Next {
           cron: string;
           timezone?: string;
         } | null;
-        volumes?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerVolumeResponse[];
+        volumes: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerVolumeResponse[];
       }
 
       export interface DeMittwaldContainerTemplate {
+        /**
+         * Free-form category names; the `category` filter of `GET /v2/container-templates` matches them exactly.
+         *
+         */
         categories: string[];
+        /**
+         * Outbound mailboxes the Template needs. When a Template with delivery boxes is installed, one mailbox per purpose is created first and its credentials are passed to the Services, so the Services are created asynchronously; the Stack's `status` is `templateInstalling` until then.
+         *
+         */
+        deliveryBoxes?: {
+          purpose: string;
+        }[];
         description: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         developer: string;
+        /**
+         * Docker Compose file of the Template as stored in its repository. Placeholders such as `${HOST}` are replaced with the values of `userInputs` (or of inputs provided by the platform) when the Template is installed. Only returned by `GET /v2/container-templates/{templateId}`.
+         *
+         */
+        dockerCompose?: string;
+        /**
+         * Domains that are configured when the Template is installed.
+         *
+         */
         domains?: {
+          /**
+           * Container port of that Service the domain is routed to.
+           */
           port: string;
+          /**
+           * Identifier of the domain within the Template.
+           */
           purpose?: string;
+          /**
+           * Name of the Service in `dockerCompose` the domain is routed to.
+           */
           service: string;
+          /**
+           * Name of the user input (see `userInputs`) whose value is the domain.
+           */
           userInput: string;
         }[];
         help?: {
@@ -8703,6 +8494,9 @@ export declare namespace MittwaldAPIV3Next {
             heading: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             link?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             linkText?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+            /**
+             * Severity of the alert as defined by the Template (free-form).
+             */
             status: string;
           }[];
           technicalDetails?: {
@@ -8710,7 +8504,15 @@ export declare namespace MittwaldAPIV3Next {
             value: string;
           }[];
         };
+        /**
+         * URL of the Template's icon. Usually a path relative to the API base URL that is served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`; may also be an absolute URL.
+         *
+         */
         iconUrl: string;
+        /**
+         * Identifier of the Template, used as `templateConfig.templateId` when installing it.
+         *
+         */
         id: string;
         license?: {
           link?: string;
@@ -8723,19 +8525,37 @@ export declare namespace MittwaldAPIV3Next {
         name: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         repository?: string;
         screenshots?: {
+          /**
+           * Path of the background image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           bg: string;
+          /**
+           * Path of the screenshot image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           screenshot: string;
           text: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
         }[];
         supportLink?: string;
         tagline: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+        /**
+         * `standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.
+         *
+         */
         type: "component" | "standalone";
         userInputs?: {
+          /**
+           * Hint for clients where to source suggested values from; not evaluated by the API.
+           */
           dataSource?: string;
           /**
            * How the installer renders the input. Missing means text.
            */
           dataType?: "text" | "boolean" | "consent" | "select";
+          /**
+           * Value that is used when no value is provided for this input.
+           */
           defaultValue?: string;
           description?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
           errorMessage?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
@@ -8744,6 +8564,10 @@ export declare namespace MittwaldAPIV3Next {
            */
           format?: "email" | "password" | "url" | "textarea";
           label?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
+          /**
+           * Name of the input, used as `templateConfig.userInputs[].name` when installing the Template and as `${name}` placeholder in `dockerCompose`.
+           *
+           */
           name: string;
           /**
            * Options of a select input; their values match the enum of the validation schema.
@@ -8752,14 +8576,23 @@ export declare namespace MittwaldAPIV3Next {
             label: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerTemplateTranslatedString;
             value: string;
           }[];
+          /**
+           * Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.
+           *
+           */
           positionMeta?: {
             index?: number;
             section?: string;
             step?: string;
           };
+          /**
+           * Whether a value must be provided when installing the Template. An input with a `defaultValue` never has to be provided.
+           *
+           */
           required: boolean;
           /**
-           * JSON schema the value is validated against; values are always strings.
+           * JSON Schema, encoded as a JSON string, that the input's value (always a string) must satisfy when installing the Template.
+           *
            */
           validationSchema?: string;
         }[];
@@ -8789,14 +8622,24 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContainerUpdateRegistry {
         credentials?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerSetRegistryCredentials | null;
         description?: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri?: string;
       }
 
       export interface DeMittwaldContainerVolumeDeclareRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name: string;
       }
 
       export interface DeMittwaldContainerVolumeRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name?: string;
       }
 
@@ -8811,6 +8654,10 @@ export declare namespace MittwaldAPIV3Next {
         orphaned: boolean;
         stackId: string;
         storageUsageInBytes: number;
+        /**
+         * Time at which `storageUsageInBytes` was last updated. The usage is only updated when it changed by at least 100 KB, or at least every 12 days; until the first measurement, this is the creation time of the Volume.
+         *
+         */
         storageUsageInBytesSetAt: string;
       }
 
@@ -14897,9 +14744,159 @@ export declare namespace MittwaldAPIV3Next {
         storage: string;
       }
 
+      export interface DeMittwaldActivitylogLinkedParameterProperty {
+        aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
+        name: string;
+      }
+
+      export interface DeMittwaldActivitylogLogEntry {
+        action:
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsDomainDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsIngressDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsZoneCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsZoneDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsCnameRecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsSrvRecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsCaaRecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsTxtRecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsARecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsARecordSetManaged
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsMxRecordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDnsMxRecordSetManaged
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseDescriptionSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseVersionSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserPasswordSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogDatabaseMysqlUserDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationRequested
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationCopyRequested
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDescriptionSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationFailed
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDatabaseLinked
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDatabaseUnlinked
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationMainDatabaseChanged
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationAppVersionSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareSet
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAppInstallationDesiredSystemSoftwareDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobIntervalUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTimeZoneUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTargetUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobCommandUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobServiceReferenceUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobTimeoutUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobConcurrencyPolicyUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobAlertThresholdUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobNotificationEmailUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobNotificationEmailVerificationUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobActiveUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogCronjobExecution
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackStorageUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackUpdateScheduleUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerStackDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerImageUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerEntrypointUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerCommandUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerPortsUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumesUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerEnvsUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerResourcesUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRestartPolicyUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerLifecycle
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumeCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerVolumeDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryUriUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryCredentialsUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogContainerRegistryDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogProjectCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogProjectDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipInviteCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipInviteStatusChanged
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberAdded
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberRoleUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberExpiryUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogMembershipMemberRemoved
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserPasswordUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserPublicKeysUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserActiveUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserExpiryUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserAccessLevelUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSftpUserDirectoriesUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSshUserDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupExpirationUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupExportRequested
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupRestoreRequested
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleIntervalUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupScheduleTtlUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogBackupDeleted
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenCreated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenDescriptionUpdated
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenRevoked
+          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogGenericAction;
+        aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
+        credential?: {
+          /**
+           * Last known name of the API token, including removed or expired tokens.
+           */
+          apiTokenName?: string;
+          id: string;
+          kind:
+            | "unknown"
+            | "userSession"
+            | "apiToken"
+            | "scopedToken"
+            | "extensionInstance"
+            | "extensionSession"
+            | "serviceToken"
+            | "atrek"
+            | "classicIdentity";
+        } | null;
+        dateTime: string;
+        /**
+         * Null or empty object. If set, the action was executed by an mittwald employee.
+         */
+        impersonator?: {};
+        user?: {
+          id: string;
+          /**
+           * Description of the project API token. Only set for `scopedToken`.
+           */
+          name?: string;
+          /**
+           * `scopedToken` is a project API token acting as itself; its `id` is the token's ID.
+           *
+           */
+          type: "user" | "extension" | "scopedToken";
+        };
+      }
+
       export interface DeMittwaldProjectMachineType {
         cpu: string;
         memory: string;
+        name: string;
+      }
+
+      export interface DeMittwaldActivitylogParameterProperty {
+        aggregate?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
         name: string;
       }
 
@@ -21318,7 +21315,9 @@ export declare namespace MittwaldAPIV3Next {
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -21327,7 +21326,8 @@ export declare namespace MittwaldAPIV3Next {
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceDeclareRequest;
             };
             /**
-             * A set of named volumes that should exist in this stack, keyed by volume name. Missing
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
              * volumes are created. Volumes are never removed by this request (for safety): a volume that is
              * left out stays part of the stack and keeps its data. To delete a volume, use the
              * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
@@ -21493,7 +21493,9 @@ export declare namespace MittwaldAPIV3Next {
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -21508,14 +21510,18 @@ export declare namespace MittwaldAPIV3Next {
              *
              */
             updateSchedule?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
             /**
-             * A set of named volumes that should exist in this stack, keyed by volume name. Missing
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
              * volumes are created. Volumes are never removed by this request (for safety): a volume that is
              * left out stays part of the stack and keeps its data. To delete a volume, use the
              * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
@@ -21531,14 +21537,19 @@ export declare namespace MittwaldAPIV3Next {
              */
             "x-description"?: string;
             /**
-             * Schedule for automatic image updates of this stack. Set to `null` to remove the
-             * schedule; omit the property to leave it unchanged.
+             * Schedule for automatic image updates of this stack. At each scheduled time, the image of
+             * every Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,
+             * so Services with a new image digest are recreated. Set to `null` to remove the schedule; omit
+             * the property to leave it unchanged.
              *
              */
             "x-update-schedule"?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
@@ -41707,6 +41718,80 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
+    namespace V3NextProjectsProjectIdActivities {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header = {};
+
+          export type Query = {
+            aggregateName?: string;
+            aggregateDomain?: string;
+            aggregateId?: string;
+            startTime?: string | Date;
+            endTime?: string | Date;
+            fulltextSearch?: string;
+            limit?: number;
+            skip?: number;
+            page?: number;
+            sort?: "dateTime";
+            order?: "asc" | "desc";
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLogEntry[];
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V3NextProjectInvites {
       namespace Get {
         namespace Parameters {
@@ -47227,34 +47312,32 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextProjectsProjectIdActivities {
+    namespace V3NextCustomersCustomerIdInvoiceBalance {
       namespace Get {
         namespace Parameters {
           export type Path = {
-            projectId: string;
+            customerId: string;
           };
 
-          export type Header = {};
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
 
-          export type Query = {
-            aggregateName?: string;
-            aggregateDomain?: string;
-            aggregateId?: string;
-            startTime?: string | Date;
-            endTime?: string | Date;
-            fulltextSearch?: string;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "dateTime";
-            order?: "asc" | "desc";
-          };
+          export type Query = {};
         }
         namespace Responses {
           namespace $200 {
             namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogLogEntry[];
+              export interface ApplicationJson {
+                currency: string;
+                /**
+                 * Balance in euro cents (-1190 means EUR -11.90). Negative: the
+                 * customer still owes this amount. Positive: credit in the
+                 * customer's favour. 0: the account is settled or the
+                 * customer has no documents yet.
+                 *
+                 */
+                paymentBalance: number;
+              }
             }
           }
 

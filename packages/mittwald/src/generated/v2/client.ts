@@ -513,6 +513,10 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     orderPreviewTariffChange: this.requestFunctionFactory(
       descriptors.orderPreviewTariffChange,
     ),
+    /** Get the invoice balance of a Customer. */
+    invoiceGetCustomerInvoiceBalance: this.requestFunctionFactory(
+      descriptors.invoiceGetCustomerInvoiceBalance,
+    ),
   };
 
   /** The marketplace API allows you to manage extensions and more information regaring the marketplace. */
@@ -1817,6 +1821,10 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     listMembershipsForProject: this.requestFunctionFactory(
       descriptors.projectListMembershipsForProject,
     ),
+    /** Get the activities of a project. */
+    listProjectActivities: this.requestFunctionFactory(
+      descriptors.projectListProjectActivities,
+    ),
     /** List ProjectInvites belonging to the executing user. */
     listProjectInvites: this.requestFunctionFactory(
       descriptors.projectListProjectInvites,
@@ -1848,10 +1856,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
-    ),
-    /** Get the activities of a project. */
-    listProjectActivities: this.requestFunctionFactory(
-      descriptors.projectListProjectActivities,
     ),
   };
 
