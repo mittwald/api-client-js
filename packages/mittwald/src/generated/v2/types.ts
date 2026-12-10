@@ -5044,17 +5044,6 @@ export declare namespace MittwaldAPIV2 {
           TStatus
         >;
     }
-
-    namespace InvoiceGetCustomerInvoiceBalance {
-      type RequestData = InferredRequestData<
-        typeof descriptors.invoiceGetCustomerInvoiceBalance
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.invoiceGetCustomerInvoiceBalance,
-          TStatus
-        >;
-    }
   }
 
   namespace Components {
@@ -8715,6 +8704,7 @@ export declare namespace MittwaldAPIV2 {
         nextPossibleUpgradeDate?: string;
         orderDate?: string;
         orderId?: string;
+        pendingPriceChange?: MittwaldAPIV2.Components.Schemas.ContractPendingPriceChange;
         replacedByItem?: string;
         tariffChange?: MittwaldAPIV2.Components.Schemas.ContractTariffChange;
         termination?: MittwaldAPIV2.Components.Schemas.ContractTermination;
@@ -16024,6 +16014,14 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       */
+      export interface ContractPendingPriceChange {
+        newArticles: MittwaldAPIV2.Components.Schemas.ContractArticle[];
+        targetDate: string;
+      }
 
       export interface CommonsAddress {
         street: string;
@@ -47254,78 +47252,6 @@ export declare namespace MittwaldAPIV2 {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdInvoiceBalance {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                currency: string;
-                /**
-                 * Balance in euro cents (-1190 means EUR -11.90). Negative: the
-                 * customer still owes this amount. Positive: credit in the
-                 * customer's favour. 0: the account is settled or the
-                 * customer has no documents yet.
-                 *
-                 */
-                paymentBalance: number;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
             }
           }
 

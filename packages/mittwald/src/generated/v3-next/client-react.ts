@@ -415,11 +415,6 @@ const buildContractApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.orderListProjectOrders,
     baseClient.contract.orderListProjectOrders,
   ).getApiResource,
-  /** Get the invoice balance of a Customer. */
-  invoiceGetCustomerInvoiceBalance: new ApiCallAsyncResourceFactory(
-    descriptors.invoiceGetCustomerInvoiceBalance,
-    baseClient.contract.invoiceGetCustomerInvoiceBalance,
-  ).getApiResource,
 });
 
 const buildMarketplaceApi = (baseClient: MittwaldAPIV3NextClient) => ({

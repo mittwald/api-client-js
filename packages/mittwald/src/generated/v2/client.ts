@@ -513,10 +513,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     orderPreviewTariffChange: this.requestFunctionFactory(
       descriptors.orderPreviewTariffChange,
     ),
-    /** Get the invoice balance of a Customer. */
-    invoiceGetCustomerInvoiceBalance: this.requestFunctionFactory(
-      descriptors.invoiceGetCustomerInvoiceBalance,
-    ),
   };
 
   /** The marketplace API allows you to manage extensions and more information regaring the marketplace. */
