@@ -2499,17 +2499,6 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
-    namespace DomainGetLatestScreenshot {
-      type RequestData = InferredRequestData<
-        typeof descriptors.domainGetLatestScreenshot
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.domainGetLatestScreenshot,
-          TStatus
-        >;
-    }
-
     namespace DomainListContactVerifications {
       type RequestData = InferredRequestData<
         typeof descriptors.domainListContactVerifications
@@ -8127,6 +8116,57 @@ export declare namespace MittwaldAPIV3Next {
         resources?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerResources;
       }
 
+      /**
+       * Health check of the container, using the [Docker Compose `healthcheck` field](https://docs.docker.com/reference/compose-file/services/#healthcheck). The check runs inside the container. As with Docker, a failing check only marks the container as unhealthy and never restarts it: while the check fails, the container counts as not ready and is not reachable through its service name or connected ingress resources. A check defined in the image (`HEALTHCHECK` instruction) is not used.
+       *
+       */
+      export interface DeMittwaldContainerHealthcheck {
+        /**
+         * Disables the check; equivalent to `test: ["NONE"]`.
+         *
+         */
+        disable?: boolean;
+        /**
+         * Time between two checks, as a duration like `30s` or `1m30s`, between `1s` and `1h`. `0s` or omitted means `30s`.
+         *
+         */
+        interval?: string;
+        /**
+         * Number of consecutive failed checks after which the container counts as unhealthy. `0` or omitted means `3`.
+         */
+        retries?: number;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied.
+         */
+        start_interval?: string;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied. Until the check succeeds for the first time, the container counts as not ready anyway; it is not restarted, whether or not a start period is set.
+         *
+         */
+        start_period?: string;
+        /**
+         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` (or just the command as a string) runs it with `/bin/sh -c`, and `["NONE"]` disables the check. Required unless `disable` is `true`. At most 64 elements (including `CMD`/`CMD-SHELL`) with a total length of at most 4096 bytes.
+         *
+         */
+        test?: string | string[];
+        /**
+         * Time after which a single check counts as failed, between `1s` and `5m`. `0s` or omitted means `30s`.
+         *
+         */
+        timeout?: string;
+      }
+
+      export interface DeMittwaldContainerLifecycleHook {
+        /**
+         * The command to run inside the container, as executable and arguments. It is not run in a shell; use `["/bin/sh", "-c", "<command>"]` for shell syntax. The Compose string form (`command: nginx -s quit`) is not supported. At most 64 elements with a total length of at most 4096 bytes.
+         *
+         *
+         * @minItems 1
+         * @maxItems 64
+         */
+        command: [string, ...string[]];
+      }
+
       export interface DeMittwaldContainerServiceLogsAnalysis {
         recommendation?: string;
         summary: string;
@@ -8707,6 +8747,14 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContractError {
         message: string;
         type: string;
+      }
+
+      /**
+       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       */
+      export interface DeMittwaldContractPendingPriceChange {
+        newArticles: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContractArticle[];
+        targetDate: string;
       }
 
       export interface DeMittwaldContractPrice {
@@ -14772,34 +14820,6 @@ export declare namespace MittwaldAPIV3Next {
         password: string;
       }
 
-      export interface DeMittwaldScreenshotTarget {
-        domain: string;
-        path?: string;
-        scheme: "http" | "https";
-      }
-
-      export interface DeMittwaldScreenshotTask {
-        executedAt?: string;
-        fileReference?: string;
-        id: string;
-        priority: number;
-        settings: MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotScreenshotSettings;
-        target: MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotTarget;
-        taskState?:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotLifecycleState
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      export type DeMittwaldScreenshotLifecycleState = string;
-
-      export interface DeMittwaldScreenshotScreenshotSettings {
-        dataType: "jpeg" | "png" | "webp";
-        delay: number;
-        height: number;
-        quality: number;
-        width: number;
-      }
-
       export type DeMittwaldSshuserEntityTypes = "ssh" | "sftp";
 
       /**
@@ -15762,65 +15782,6 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      /**
-       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
-       */
-      export interface DeMittwaldContractPendingPriceChange {
-        newArticles: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContractArticle[];
-        targetDate: string;
-      }
-
-      /**
-       * Health check of the container, using the [Docker Compose `healthcheck` field](https://docs.docker.com/reference/compose-file/services/#healthcheck). The check runs inside the container. As with Docker, a failing check only marks the container as unhealthy and never restarts it: while the check fails, the container counts as not ready and is not reachable through its service name or connected ingress resources. A check defined in the image (`HEALTHCHECK` instruction) is not used.
-       *
-       */
-      export interface DeMittwaldContainerHealthcheck {
-        /**
-         * Disables the check; equivalent to `test: ["NONE"]`.
-         *
-         */
-        disable?: boolean;
-        /**
-         * Time between two checks, as a duration like `30s` or `1m30s`, between `1s` and `1h`. `0s` or omitted means `30s`.
-         *
-         */
-        interval?: string;
-        /**
-         * Number of consecutive failed checks after which the container counts as unhealthy. `0` or omitted means `3`.
-         */
-        retries?: number;
-        /**
-         * Accepted for compatibility with Docker Compose files, but currently not applied.
-         */
-        start_interval?: string;
-        /**
-         * Accepted for compatibility with Docker Compose files, but currently not applied. Until the check succeeds for the first time, the container counts as not ready anyway; it is not restarted, whether or not a start period is set.
-         *
-         */
-        start_period?: string;
-        /**
-         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` (or just the command as a string) runs it with `/bin/sh -c`, and `["NONE"]` disables the check. Required unless `disable` is `true`. At most 64 elements (including `CMD`/`CMD-SHELL`) with a total length of at most 4096 bytes.
-         *
-         */
-        test?: string | string[];
-        /**
-         * Time after which a single check counts as failed, between `1s` and `5m`. `0s` or omitted means `30s`.
-         *
-         */
-        timeout?: string;
-      }
-
-      export interface DeMittwaldContainerLifecycleHook {
-        /**
-         * The command to run inside the container, as executable and arguments. It is not run in a shell; use `["/bin/sh", "-c", "<command>"]` for shell syntax. The Compose string form (`command: nginx -s quit`) is not supported. At most 64 elements with a total length of at most 4096 bytes.
-         *
-         *
-         * @minItems 1
-         * @maxItems 64
-         */
-        command: [string, ...string[]];
-      }
 
       export interface DeMittwaldCommonsAddress {
         street: string;
@@ -29450,8 +29411,6 @@ export declare namespace MittwaldAPIV3Next {
 
     namespace V3NextDomainsHandleSchemaDomainName {}
 
-    namespace V3NextDomainsDomainIdScreenshotsNewest {}
-
     namespace V3NextProjectsProjectIdDomains {}
 
     namespace V3NextContributorsContributorIdExtensionsExtensionIdExtensionInstancesExtensionInstanceIdActionsDryRunWebhookKind {}
@@ -31400,54 +31359,6 @@ export declare namespace MittwaldAPIV3Next {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V3NextDomainsLatestScreenshot {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {};
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {
-            domainName: string;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                reference?: string;
               }
             }
           }

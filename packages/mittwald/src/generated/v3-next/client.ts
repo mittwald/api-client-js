@@ -1158,10 +1158,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getContactVerification: this.requestFunctionFactory(
       descriptors.domainGetContactVerification,
     ),
-    /** Get the latest screenshot's FileReference belonging to a Domain. */
-    getLatestScreenshot: this.requestFunctionFactory(
-      descriptors.domainGetLatestScreenshot,
-    ),
     /** List Contact-Verifications belonging to the executing user. */
     listContactVerifications: this.requestFunctionFactory(
       descriptors.domainListContactVerifications,

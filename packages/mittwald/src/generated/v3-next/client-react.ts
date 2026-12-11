@@ -774,11 +774,6 @@ const buildDomainApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.domainGetContactVerification,
     baseClient.domain.getContactVerification,
   ).getApiResource,
-  /** Get the latest screenshot's FileReference belonging to a Domain. */
-  getLatestScreenshot: new ApiCallAsyncResourceFactory(
-    descriptors.domainGetLatestScreenshot,
-    baseClient.domain.getLatestScreenshot,
-  ).getApiResource,
   /** List Contact-Verifications belonging to the executing user. */
   listContactVerifications: new ApiCallAsyncResourceFactory(
     descriptors.domainListContactVerifications,

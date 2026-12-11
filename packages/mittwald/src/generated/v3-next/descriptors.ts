@@ -10065,40 +10065,6 @@ export const domainGetContactVerification: OpenAPIOperation<
   operationId: "domain-get-contact-verification",
 };
 
-/** Get the latest screenshot's FileReference belonging to a Domain. */
-export const domainGetLatestScreenshot: OpenAPIOperation<
-  RequestType<
-    Simplify<null>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Parameters.Path>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Parameters.Query>,
-    Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Parameters.Header>
-  >,
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Responses.$200.Content.ApplicationJson>,
-      200,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Responses.$404.Content.ApplicationJson>,
-      404,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Responses.$429.Content.ApplicationJson>,
-      429,
-      "application/json"
-    >
-  | Response<
-      Simplify<MittwaldAPIV3Next.Paths.V3NextDomainsLatestScreenshot.Get.Responses.Default.Content.ApplicationJson>,
-      "default",
-      "application/json"
-    >
-> = {
-  path: "/v3-next/domains/latest-screenshot",
-  method: "GET",
-  operationId: "domain-get-latest-screenshot",
-};
-
 /** List Contact-Verifications belonging to the executing user. */
 export const domainListContactVerifications: OpenAPIOperation<
   RequestType<
