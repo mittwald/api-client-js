@@ -3,6 +3,194 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.552.0](https://github.com/mittwald/api-client-js/compare/4.551.0...4.552.0) (2026-12-10)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.551.0](https://github.com/mittwald/api-client-js/compare/4.550.0...4.551.0) (2026-12-09)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.550.0](https://github.com/mittwald/api-client-js/compare/4.549.0...4.550.0) (2026-12-09)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.549.0](https://github.com/mittwald/api-client-js/compare/4.548.0...4.549.0) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.548.0](https://github.com/mittwald/api-client-js/compare/4.547.0...4.548.0) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.547.0](https://github.com/mittwald/api-client-js/compare/4.546.0...4.547.0) (2026-12-06)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.546.0](https://github.com/mittwald/api-client-js/compare/4.545.0...4.546.0) (2026-12-05)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.545.0](https://github.com/mittwald/api-client-js/compare/4.544.0...4.545.0) (2026-12-04)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.544.0](https://github.com/mittwald/api-client-js/compare/4.543.0...4.544.0) (2026-12-03)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.543.0](https://github.com/mittwald/api-client-js/compare/4.542.0...4.543.0) (2026-12-03)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.542.0](https://github.com/mittwald/api-client-js/compare/4.541.0...4.542.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.541.0](https://github.com/mittwald/api-client-js/compare/4.540.0...4.541.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.540.0](https://github.com/mittwald/api-client-js/compare/4.539.0...4.540.0) (2026-12-02)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.539.0](https://github.com/mittwald/api-client-js/compare/4.538.0...4.539.0) (2026-12-01)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.538.0](https://github.com/mittwald/api-client-js/compare/4.537.0...4.538.0) (2026-12-01)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.537.0](https://github.com/mittwald/api-client-js/compare/4.536.0...4.537.0) (2026-11-30)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.536.0](https://github.com/mittwald/api-client-js/compare/4.535.0...4.536.0) (2026-11-27)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.535.0](https://github.com/mittwald/api-client-js/compare/4.534.0...4.535.0) (2026-11-26)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.534.0](https://github.com/mittwald/api-client-js/compare/4.533.0...4.534.0) (2026-11-24)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.533.0](https://github.com/mittwald/api-client-js/compare/4.532.0...4.533.0) (2026-11-24)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.532.0](https://github.com/mittwald/api-client-js/compare/4.531.0...4.532.0) (2026-11-23)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.531.0](https://github.com/mittwald/api-client-js/compare/4.530.0...4.531.0) (2026-11-22)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.530.0](https://github.com/mittwald/api-client-js/compare/4.529.0...4.530.0) (2026-11-20)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.529.0](https://github.com/mittwald/api-client-js/compare/4.528.0...4.529.0) (2026-11-20)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.528.0](https://github.com/mittwald/api-client-js/compare/4.527.0...4.528.0) (2026-11-19)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.527.0](https://github.com/mittwald/api-client-js/compare/4.526.0...4.527.0) (2026-11-18)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.526.0](https://github.com/mittwald/api-client-js/compare/4.525.0...4.526.0) (2026-11-17)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.525.0](https://github.com/mittwald/api-client-js/compare/4.524.0...4.525.0) (2026-11-16)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.524.0](https://github.com/mittwald/api-client-js/compare/4.523.0...4.524.0) (2026-11-13)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.523.0](https://github.com/mittwald/api-client-js/compare/4.522.0...4.523.0) (2026-11-13)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.522.0](https://github.com/mittwald/api-client-js/compare/4.521.0...4.522.0) (2026-11-13)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.521.0](https://github.com/mittwald/api-client-js/compare/4.520.0...4.521.0) (2026-11-11)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.520.0](https://github.com/mittwald/api-client-js/compare/4.519.0...4.520.0) (2026-11-11)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.519.0](https://github.com/mittwald/api-client-js/compare/4.518.0...4.519.0) (2026-11-10)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.518.0](https://github.com/mittwald/api-client-js/compare/4.517.0...4.518.0) (2026-11-09)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.517.0](https://github.com/mittwald/api-client-js/compare/4.516.0...4.517.0) (2026-11-06)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.516.0](https://github.com/mittwald/api-client-js/compare/4.515.0...4.516.0) (2026-11-05)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.515.0](https://github.com/mittwald/api-client-js/compare/4.514.0...4.515.0) (2026-11-05)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.514.0](https://github.com/mittwald/api-client-js/compare/4.513.0...4.514.0) (2026-11-04)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.513.0](https://github.com/mittwald/api-client-js/compare/4.512.0...4.513.0) (2026-11-03)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.512.0](https://github.com/mittwald/api-client-js/compare/4.511.0...4.512.0) (2026-11-03)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.511.0](https://github.com/mittwald/api-client-js/compare/4.510.0...4.511.0) (2026-11-03)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.510.0](https://github.com/mittwald/api-client-js/compare/4.509.0...4.510.0) (2026-11-02)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.509.0](https://github.com/mittwald/api-client-js/compare/4.508.0...4.509.0) (2026-11-01)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.508.0](https://github.com/mittwald/api-client-js/compare/4.507.0...4.508.0) (2026-10-31)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.507.0](https://github.com/mittwald/api-client-js/compare/4.506.0...4.507.0) (2026-10-30)
+
+**Note:** Version bump only for package @mittwald/api-models
+
+# [4.506.0](https://github.com/mittwald/api-client-js/compare/4.505.0...4.506.0) (2026-10-28)
+
+**Note:** Version bump only for package @mittwald/api-models
+
 # [4.505.0](https://github.com/mittwald/api-client-js/compare/4.504.0...4.505.0) (2026-10-26)
 
 **Note:** Version bump only for package @mittwald/api-models

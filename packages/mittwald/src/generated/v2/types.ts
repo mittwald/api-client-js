@@ -322,6 +322,46 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.aiHostingUserGetPlans, TStatus>;
     }
 
+    namespace AissistantGetChat {
+      type RequestData = InferredRequestData<
+        typeof descriptors.aissistantGetChat
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.aissistantGetChat, TStatus>;
+    }
+
+    namespace AissistantSaveChat {
+      type RequestData = InferredRequestData<
+        typeof descriptors.aissistantSaveChat
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.aissistantSaveChat, TStatus>;
+    }
+
+    namespace AissistantDeleteChat {
+      type RequestData = InferredRequestData<
+        typeof descriptors.aissistantDeleteChat
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.aissistantDeleteChat, TStatus>;
+    }
+
+    namespace AissistantListChats {
+      type RequestData = InferredRequestData<
+        typeof descriptors.aissistantListChats
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.aissistantListChats, TStatus>;
+    }
+
+    namespace AissistantRunChat {
+      type RequestData = InferredRequestData<
+        typeof descriptors.aissistantRunChat
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.aissistantRunChat, TStatus>;
+    }
+
     namespace AppDetachAppinstallationStaging {
       type RequestData = InferredRequestData<
         typeof descriptors.appDetachAppinstallationStaging
@@ -1411,17 +1451,6 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
-    namespace ContractGetDetailOfContractByLeadFyndr {
-      type RequestData = InferredRequestData<
-        typeof descriptors.contractGetDetailOfContractByLeadFyndr
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.contractGetDetailOfContractByLeadFyndr,
-          TStatus
-        >;
-    }
-
     namespace ContractGetDetailOfContractByLicense {
       type RequestData = InferredRequestData<
         typeof descriptors.contractGetDetailOfContractByLicense
@@ -1926,6 +1955,28 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.cronjobGetExecution, TStatus>;
     }
 
+    namespace CronjobResendNotificationEmailVerification {
+      type RequestData = InferredRequestData<
+        typeof descriptors.cronjobResendNotificationEmailVerification
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.cronjobResendNotificationEmailVerification,
+          TStatus
+        >;
+    }
+
+    namespace CronjobVerifyNotificationEmail {
+      type RequestData = InferredRequestData<
+        typeof descriptors.cronjobVerifyNotificationEmail
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.cronjobVerifyNotificationEmail,
+          TStatus
+        >;
+    }
+
     namespace CustomerAcceptCustomerInvite {
       type RequestData = InferredRequestData<
         typeof descriptors.customerAcceptCustomerInvite
@@ -1988,33 +2039,6 @@ export declare namespace MittwaldAPIV2 {
           typeof descriptors.customerCreateCustomer,
           TStatus
         >;
-    }
-
-    namespace CustomerCreateRecommendationSuggestion {
-      type RequestData = InferredRequestData<
-        typeof descriptors.customerCreateRecommendationSuggestion
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.customerCreateRecommendationSuggestion,
-          TStatus
-        >;
-    }
-
-    namespace CustomerGetWallet {
-      type RequestData = InferredRequestData<
-        typeof descriptors.customerGetWallet
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.customerGetWallet, TStatus>;
-    }
-
-    namespace CustomerCreateWallet {
-      type RequestData = InferredRequestData<
-        typeof descriptors.customerCreateWallet
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.customerCreateWallet, TStatus>;
     }
 
     namespace CustomerDeclineCustomerInvite {
@@ -2593,6 +2617,18 @@ export declare namespace MittwaldAPIV2 {
     }
 
     /** @deprecated */
+    namespace DeprecatedContractGetDetailOfContractByLeadFyndr {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deprecatedContractGetDetailOfContractByLeadFyndr
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deprecatedContractGetDetailOfContractByLeadFyndr,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
     namespace DeprecatedContractGetNextTerminationDateForItem {
       type RequestData = InferredRequestData<
         typeof descriptors.deprecatedContractGetNextTerminationDateForItem
@@ -2931,6 +2967,18 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.deprecatedDomainListDomains,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace DeprecatedExtensionDryRunWebhook {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deprecatedExtensionDryRunWebhook
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deprecatedExtensionDryRunWebhook,
           TStatus
         >;
     }
@@ -3320,6 +3368,30 @@ export declare namespace MittwaldAPIV2 {
     }
 
     /** @deprecated */
+    namespace DeprecatedProjectGetServerUsageMetricsBreakdown {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deprecatedProjectGetServerUsageMetricsBreakdown
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deprecatedProjectGetServerUsageMetricsBreakdown,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace DeprecatedProjectGetUsageMetricsBreakdown {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deprecatedProjectGetUsageMetricsBreakdown
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deprecatedProjectGetUsageMetricsBreakdown,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
     namespace DeprecatedProjectLeaveProject {
       type RequestData = InferredRequestData<
         typeof descriptors.deprecatedProjectLeaveProject
@@ -3327,6 +3399,18 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.deprecatedProjectLeaveProject,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace DeprecatedProjectMetricsPassthrough {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deprecatedProjectMetricsPassthrough
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deprecatedProjectMetricsPassthrough,
           TStatus
         >;
     }
@@ -4032,6 +4116,14 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
+    namespace DomainCheckAuthinfo2 {
+      type RequestData = InferredRequestData<
+        typeof descriptors.domainCheckAuthinfo2
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.domainCheckAuthinfo2, TStatus>;
+    }
+
     namespace DomainCheckDomainRegistrability {
       type RequestData = InferredRequestData<
         typeof descriptors.domainCheckDomainRegistrability
@@ -4449,17 +4541,6 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
-    namespace ExtensionDryRunWebhook {
-      type RequestData = InferredRequestData<
-        typeof descriptors.extensionDryRunWebhook
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.extensionDryRunWebhook,
-          TStatus
-        >;
-    }
-
     namespace ExtensionEnableExtensionInstance {
       type RequestData = InferredRequestData<
         typeof descriptors.extensionEnableExtensionInstance
@@ -4554,6 +4635,17 @@ export declare namespace MittwaldAPIV2 {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.extensionGetExtension, TStatus>;
+    }
+
+    namespace ExtensionGetOwnExtensionStatistics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.extensionGetOwnExtensionStatistics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.extensionGetOwnExtensionStatistics,
+          TStatus
+        >;
     }
 
     namespace ExtensionGetProjectExtensionInstanceOrders {
@@ -4804,6 +4896,17 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.fileGetFileWithName, TStatus>;
     }
 
+    namespace HibpGetCompromisedPasswordHashRange {
+      type RequestData = InferredRequestData<
+        typeof descriptors.hibpGetCompromisedPasswordHashRange
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.hibpGetCompromisedPasswordHashRange,
+          TStatus
+        >;
+    }
+
     namespace IngressListIngresses {
       type RequestData = InferredRequestData<
         typeof descriptors.ingressListIngresses
@@ -4915,484 +5018,6 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.invoiceListCustomerInvoices,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetLeadFyndrProfileRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetLeadFyndrProfileRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrGetLeadFyndrProfileRequest,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrCreateLeadFyndrAccessRequest {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrCreateLeadFyndrAccessRequest
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrCreateLeadFyndrAccessRequest,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostExperimentalV2CustomersCustomerIdUnlockedLeadsExport {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsExport
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsExport,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostV2ExperimentalCustomersCustomerIdUnlockedLeadsExport {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsExport
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsExport,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrCreateLeadsExport {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrCreateLeadsExport
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrCreateLeadsExport,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2Cities {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2Cities
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2Cities,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCities {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCities
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCities,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetCities {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetCities
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.leadfyndrGetCities, TStatus>;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetLeadFyndrProfileTariffOptions {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetLeadFyndrProfileTariffOptions
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrGetLeadFyndrProfileTariffOptions,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdLeadFyndrProfile {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfile
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfile,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdLeadFyndrProfile {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfile
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfile,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetLeadFyndrProfile {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetLeadFyndrProfile
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrGetLeadFyndrProfile,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetLead {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetLead
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.leadfyndrGetLead, TStatus>;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdUnlockedLeadsExports {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsExports
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsExports,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdUnlockedLeadsExports {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsExports
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsExports,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetLeadsExportHistory {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetLeadsExportHistory
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrGetLeadsExportHistory,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrGetUnlockedLead {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrGetUnlockedLead
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrGetUnlockedLead,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrUnlockLead {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrUnlockLead
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.leadfyndrUnlockLead, TStatus>;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdLeads,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdLeads,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrListLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrListLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.leadfyndrListLeads, TStatus>;
-    }
-
-    /** @deprecated */
-    namespace GetExperimentalV2CustomersCustomerIdUnlockedLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeads,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace GetV2ExperimentalCustomersCustomerIdUnlockedLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeads,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrListUnlockedLeads {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrListUnlockedLeads
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrListUnlockedLeads,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace DeleteExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      type RequestData = InferredRequestData<
-        typeof descriptors.deleteExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.deleteExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace PostV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      type RequestData = InferredRequestData<
-        typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.postV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation,
-          TStatus
-        >;
-    }
-
-    /** @deprecated */
-    namespace DeleteV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      type RequestData = InferredRequestData<
-        typeof descriptors.deleteV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.deleteV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrReserveUnlockedLead {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrReserveUnlockedLead
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrReserveUnlockedLead,
-          TStatus
-        >;
-    }
-
-    namespace LeadfyndrRemoveUnlockedLeadReservation {
-      type RequestData = InferredRequestData<
-        typeof descriptors.leadfyndrRemoveUnlockedLeadReservation
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.leadfyndrRemoveUnlockedLeadReservation,
           TStatus
         >;
     }
@@ -5791,17 +5416,6 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
-    namespace NotificationsAdjustNotificationMessageTypeSettings {
-      type RequestData = InferredRequestData<
-        typeof descriptors.notificationsAdjustNotificationMessageTypeSettings
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.notificationsAdjustNotificationMessageTypeSettings,
-          TStatus
-        >;
-    }
-
     /** @deprecated */
     namespace GetV2NotificationsUnreadCounts {
       type RequestData = InferredRequestData<
@@ -5821,6 +5435,28 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.notificationsCountUnreadNotifications,
+          TStatus
+        >;
+    }
+
+    namespace NotificationsGetNotificationSettingsOverrides {
+      type RequestData = InferredRequestData<
+        typeof descriptors.notificationsGetNotificationSettingsOverrides
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.notificationsGetNotificationSettingsOverrides,
+          TStatus
+        >;
+    }
+
+    namespace NotificationsDeleteNotificationSettingsOverrides {
+      type RequestData = InferredRequestData<
+        typeof descriptors.notificationsDeleteNotificationSettingsOverrides
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.notificationsDeleteNotificationSettingsOverrides,
           TStatus
         >;
     }
@@ -5854,6 +5490,17 @@ export declare namespace MittwaldAPIV2 {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.notificationsReadAllNotifications,
+          TStatus
+        >;
+    }
+
+    namespace NotificationsUpdateNotificationSettingsOverrideForMessageType {
+      type RequestData = InferredRequestData<
+        typeof descriptors.notificationsUpdateNotificationSettingsOverrideForMessageType
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.notificationsUpdateNotificationSettingsOverrideForMessageType,
           TStatus
         >;
     }
@@ -6343,6 +5990,17 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
+    namespace ProjectGetServerUsageMetrics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetServerUsageMetrics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectGetServerUsageMetrics,
+          TStatus
+        >;
+    }
+
     namespace ProjectGetServer {
       type RequestData = InferredRequestData<
         typeof descriptors.projectGetServer
@@ -6357,6 +6015,17 @@ export declare namespace MittwaldAPIV2 {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.projectUpdateServer, TStatus>;
+    }
+
+    namespace ProjectGetUsageMetrics {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetUsageMetrics
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectGetUsageMetrics,
+          TStatus
+        >;
     }
 
     namespace ProjectListCustomerProjects {
@@ -6732,6 +6401,17 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.userAuthenticateMfa, TStatus>;
     }
 
+    namespace UserAuthenticatePasskey {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userAuthenticatePasskey
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.userAuthenticatePasskey,
+          TStatus
+        >;
+    }
+
     /** @deprecated */
     namespace PostV2SignupAuthentication {
       type RequestData = InferredRequestData<
@@ -6901,6 +6581,55 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.userCreateFeedback, TStatus>;
     }
 
+    namespace UserCreatePasskeyChallenge {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userCreatePasskeyChallenge
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.userCreatePasskeyChallenge,
+          TStatus
+        >;
+    }
+
+    namespace UserCreatePasskeyConfirmationChallenge {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userCreatePasskeyConfirmationChallenge
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.userCreatePasskeyConfirmationChallenge,
+          TStatus
+        >;
+    }
+
+    namespace UserCreatePasskeyRegistrationChallenge {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userCreatePasskeyRegistrationChallenge
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.userCreatePasskeyRegistrationChallenge,
+          TStatus
+        >;
+    }
+
+    namespace UserListPasskeys {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userListPasskeys
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.userListPasskeys, TStatus>;
+    }
+
+    namespace UserCreatePasskey {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userCreatePasskey
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.userCreatePasskey, TStatus>;
+    }
+
     /** @deprecated */
     namespace GetV2SignupSsh {
       type RequestData = InferredRequestData<typeof descriptors.getV2SignupSsh>;
@@ -6955,6 +6684,22 @@ export declare namespace MittwaldAPIV2 {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.userDeleteApiToken, TStatus>;
+    }
+
+    namespace UserDeletePasskey {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userDeletePasskey
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.userDeletePasskey, TStatus>;
+    }
+
+    namespace UserUpdatePasskey {
+      type RequestData = InferredRequestData<
+        typeof descriptors.userUpdatePasskey
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.userUpdatePasskey, TStatus>;
     }
 
     namespace UserGetSshKey {
@@ -7227,6 +6972,7 @@ export declare namespace MittwaldAPIV2 {
         >;
     }
 
+    /** @deprecated */
     namespace UserSearchedLeakedPasswordsByRange {
       type RequestData = InferredRequestData<
         typeof descriptors.userSearchedLeakedPasswordsByRange
@@ -7465,13 +7211,32 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface AihostingModel {
+        activeAt: string;
         displayName: string;
         docLink: string;
         label?: "lts" | "stable" | "experimental" | "legacy stable" | "preview";
         name: string;
+        /**
+         * The model is switched off at this date.
+         */
+        removalAt?: string;
+        /**
+         * This model was replaced by this value.
+         */
+        replacedBy?: string;
+        /**
+         * List of models which were replaced by this model.
+         */
+        replacesModelNames: string[];
+        status: MittwaldAPIV2.Components.Schemas.AihostingModelStatus;
         termsOfServiceLink: string;
         tokenFactor: number;
       }
+
+      /**
+       * Lifecycle of a model: deprecated models carry a removalAt date.
+       */
+      export type AihostingModelStatus = "active" | "deprecated";
 
       export interface AihostingPlanBillingPeriods {
         customerId: string;
@@ -7597,6 +7362,14 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface AihostingTokenUsage {
+        /**
+         * What is left of the key's own limit. Only present together with keyLimit.
+         */
+        keyAvailable?: number;
+        /**
+         * The key's own token limit for the billing period. Absent when the key has no limit of its own and is bounded only by the plan's limit.
+         */
+        keyLimit?: number;
         planLimit: number;
         used: number;
       }
@@ -7663,6 +7436,1614 @@ export declare namespace MittwaldAPIV2 {
         tokens: MittwaldAPIV2.Components.Schemas.AihostingPlanUsageBig;
       }
 
+      export interface AissistantChatListItem {
+        id: string;
+        /**
+         * At most 200 UTF-16 code units on save. Some titles were stored before that limit existed and can be longer; they are still returned.
+         */
+        title: string;
+        updatedAt: string;
+      }
+
+      /**
+       * @maxItems 50
+       */
+      export type AissistantChatList =
+        MittwaldAPIV2.Components.Schemas.AissistantChatListItem[];
+
+      /**
+       * An AG-UI message. The full shape follows the AG-UI message schema; this schema names only the fields every message has. A message may nest at most 64 levels, the message object counting as level 1.
+       */
+      export interface AissistantChatMessage {
+        id: string;
+        role: string;
+        [k: string]: unknown;
+      }
+
+      export interface AissistantChat {
+        id: string;
+        messages: MittwaldAPIV2.Components.Schemas.AissistantChatMessage[];
+        revision: number;
+        /**
+         * At most 200 UTF-16 code units on save. Some titles were stored before that limit existed and can be longer; they are still returned.
+         */
+        title: string;
+        turnMarks: MittwaldAPIV2.Components.Schemas.AissistantTurnMarks;
+        updatedAt: string;
+      }
+
+      export type AissistantRunEvent =
+        | {
+            messageId: string;
+            metadata?: unknown;
+            name?: string;
+            rawEvent?: unknown;
+            role?: "developer" | "system" | "assistant" | "user";
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "TEXT_MESSAGE_START";
+            [k: string]: unknown;
+          }
+        | {
+            delta: string;
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "TEXT_MESSAGE_CONTENT";
+            [k: string]: unknown;
+          }
+        | {
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "TEXT_MESSAGE_END";
+            [k: string]: unknown;
+          }
+        | {
+            delta?: string;
+            messageId?: string;
+            metadata?: unknown;
+            name?: string;
+            rawEvent?: unknown;
+            role?: "developer" | "system" | "assistant" | "user";
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "TEXT_MESSAGE_CHUNK";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            parentMessageId?: string;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            toolCallId: string;
+            toolCallName: string;
+            type: "TOOL_CALL_START";
+            [k: string]: unknown;
+          }
+        | {
+            delta: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            toolCallId: string;
+            type: "TOOL_CALL_ARGS";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            toolCallId: string;
+            type: "TOOL_CALL_END";
+            [k: string]: unknown;
+          }
+        | {
+            delta?: string;
+            metadata?: unknown;
+            parentMessageId?: string;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            toolCallId?: string;
+            toolCallName?: string;
+            type: "TOOL_CALL_CHUNK";
+            [k: string]: unknown;
+          }
+        | {
+            content:
+              | string
+              | (
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      text: string;
+                      type: "text";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "image";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "audio";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "video";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "document";
+                      [k: string]: unknown;
+                    }
+                )[];
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            role?: "tool";
+            subagentRunId?: string;
+            timestamp?: number;
+            toolCallId: string;
+            type: "TOOL_CALL_RESULT";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            rawEvent?: unknown;
+            snapshot: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "STATE_SNAPSHOT";
+            [k: string]: unknown;
+          }
+        | {
+            delta: (
+              | {
+                  op: "add";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "remove";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "replace";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+              | {
+                  from: string;
+                  op: "move";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  from: string;
+                  op: "copy";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "test";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+            )[];
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "STATE_DELTA";
+            [k: string]: unknown;
+          }
+        | {
+            messages: (
+              | {
+                  content: string;
+                  encryptedValue?: string;
+                  id: string;
+                  metadata?: unknown;
+                  name?: string;
+                  role: "developer";
+                  subagentRunId?: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  content: string;
+                  encryptedValue?: string;
+                  id: string;
+                  metadata?: unknown;
+                  name?: string;
+                  role: "system";
+                  subagentRunId?: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  content?: string;
+                  encryptedValue?: string;
+                  id: string;
+                  metadata?: unknown;
+                  name?: string;
+                  role: "assistant";
+                  subagentRunId?: string;
+                  toolCalls?: {
+                    encryptedValue?: string;
+                    function: {
+                      arguments: string;
+                      name: string;
+                      [k: string]: unknown;
+                    };
+                    id: string;
+                    metadata?: unknown;
+                    type: "function";
+                    [k: string]: unknown;
+                  }[];
+                  [k: string]: unknown;
+                }
+              | {
+                  content:
+                    | string
+                    | (
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            text: string;
+                            type: "text";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "image";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "audio";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "video";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "document";
+                            [k: string]: unknown;
+                          }
+                      )[];
+                  encryptedValue?: string;
+                  id: string;
+                  metadata?: unknown;
+                  name?: string;
+                  role: "user";
+                  subagentRunId?: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  content:
+                    | string
+                    | (
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            text: string;
+                            type: "text";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "image";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "audio";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "video";
+                            [k: string]: unknown;
+                          }
+                        | {
+                            id?: string;
+                            metadata?: unknown;
+                            source:
+                              | {
+                                  mimeType: string;
+                                  type: "data";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  type: "url";
+                                  value: string;
+                                  [k: string]: unknown;
+                                }
+                              | {
+                                  mimeType?: string;
+                                  provider?: string;
+                                  type: "file";
+                                  value: string;
+                                  [k: string]: unknown;
+                                };
+                            type: "document";
+                            [k: string]: unknown;
+                          }
+                      )[];
+                  encryptedValue?: string;
+                  error?: string;
+                  id: string;
+                  metadata?: unknown;
+                  role: "tool";
+                  subagentRunId?: string;
+                  toolCallId: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  activityType: string;
+                  content: unknown;
+                  id: string;
+                  metadata?: unknown;
+                  role: "activity";
+                  subagentRunId?: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  content: string;
+                  encryptedValue?: string;
+                  id: string;
+                  metadata?: unknown;
+                  role: "reasoning";
+                  subagentRunId?: string;
+                  [k: string]: unknown;
+                }
+            )[];
+            metadata?: unknown;
+            rawEvent?: unknown;
+            timestamp?: number;
+            type: "MESSAGES_SNAPSHOT";
+            [k: string]: unknown;
+          }
+        | {
+            activityType: string;
+            content: unknown;
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            replace?: boolean;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "ACTIVITY_SNAPSHOT";
+            [k: string]: unknown;
+          }
+        | {
+            activityType: string;
+            messageId: string;
+            metadata?: unknown;
+            patch: (
+              | {
+                  op: "add";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "remove";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "replace";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+              | {
+                  from: string;
+                  op: "move";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  from: string;
+                  op: "copy";
+                  path: string;
+                  [k: string]: unknown;
+                }
+              | {
+                  op: "test";
+                  path: string;
+                  value: unknown;
+                  [k: string]: unknown;
+                }
+            )[];
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "ACTIVITY_DELTA";
+            [k: string]: unknown;
+          }
+        | {
+            event: unknown;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            source?: string;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "RAW";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            name: string;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "CUSTOM";
+            value: unknown;
+            [k: string]: unknown;
+          }
+        | {
+            input?: {
+              context: {
+                description: string;
+                value: string;
+                [k: string]: unknown;
+              }[];
+              forwardedProps?: unknown;
+              messages: (
+                | {
+                    content: string;
+                    encryptedValue?: string;
+                    id: string;
+                    metadata?: unknown;
+                    name?: string;
+                    role: "developer";
+                    subagentRunId?: string;
+                    [k: string]: unknown;
+                  }
+                | {
+                    content: string;
+                    encryptedValue?: string;
+                    id: string;
+                    metadata?: unknown;
+                    name?: string;
+                    role: "system";
+                    subagentRunId?: string;
+                    [k: string]: unknown;
+                  }
+                | {
+                    content?: string;
+                    encryptedValue?: string;
+                    id: string;
+                    metadata?: unknown;
+                    name?: string;
+                    role: "assistant";
+                    subagentRunId?: string;
+                    toolCalls?: {
+                      encryptedValue?: string;
+                      function: {
+                        arguments: string;
+                        name: string;
+                        [k: string]: unknown;
+                      };
+                      id: string;
+                      metadata?: unknown;
+                      type: "function";
+                      [k: string]: unknown;
+                    }[];
+                    [k: string]: unknown;
+                  }
+                | {
+                    content:
+                      | string
+                      | (
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              text: string;
+                              type: "text";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "image";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "audio";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "video";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "document";
+                              [k: string]: unknown;
+                            }
+                        )[];
+                    encryptedValue?: string;
+                    id: string;
+                    metadata?: unknown;
+                    name?: string;
+                    role: "user";
+                    subagentRunId?: string;
+                    [k: string]: unknown;
+                  }
+                | {
+                    content:
+                      | string
+                      | (
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              text: string;
+                              type: "text";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "image";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "audio";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "video";
+                              [k: string]: unknown;
+                            }
+                          | {
+                              id?: string;
+                              metadata?: unknown;
+                              source:
+                                | {
+                                    mimeType: string;
+                                    type: "data";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    type: "url";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  }
+                                | {
+                                    mimeType?: string;
+                                    provider?: string;
+                                    type: "file";
+                                    value: string;
+                                    [k: string]: unknown;
+                                  };
+                              type: "document";
+                              [k: string]: unknown;
+                            }
+                        )[];
+                    encryptedValue?: string;
+                    error?: string;
+                    id: string;
+                    metadata?: unknown;
+                    role: "tool";
+                    subagentRunId?: string;
+                    toolCallId: string;
+                    [k: string]: unknown;
+                  }
+                | {
+                    activityType: string;
+                    content: unknown;
+                    id: string;
+                    metadata?: unknown;
+                    role: "activity";
+                    subagentRunId?: string;
+                    [k: string]: unknown;
+                  }
+                | {
+                    content: string;
+                    encryptedValue?: string;
+                    id: string;
+                    metadata?: unknown;
+                    role: "reasoning";
+                    subagentRunId?: string;
+                    [k: string]: unknown;
+                  }
+              )[];
+              parentRunId?: string;
+              protocolVersion?: string;
+              resume?: {
+                interruptId: string;
+                metadata?: unknown;
+                payload?: unknown;
+                status: "resolved" | "cancelled";
+                [k: string]: unknown;
+              }[];
+              runId: string;
+              state?: unknown;
+              threadId: string;
+              tools: {
+                description: string;
+                metadata?: unknown;
+                name: string;
+                parameters?: unknown;
+                [k: string]: unknown;
+              }[];
+              [k: string]: unknown;
+            };
+            metadata?: unknown;
+            parentRunId?: string;
+            protocolVersion?: string;
+            rawEvent?: unknown;
+            runId: string;
+            threadId: string;
+            timestamp?: number;
+            type: "RUN_STARTED";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            outcome?:
+              | {
+                  pendingToolCallIds?: string[];
+                  type: "success";
+                  [k: string]: unknown;
+                }
+              | {
+                  /**
+                   * @minItems 1
+                   */
+                  interrupts: [
+                    {
+                      expiresAt?: string;
+                      id: string;
+                      message?: string;
+                      metadata?: unknown;
+                      reason: string;
+                      responseSchema?: unknown;
+                      subagentRunId?: string;
+                      toolCallId?: string;
+                      [k: string]: unknown;
+                    },
+                    ...{
+                      expiresAt?: string;
+                      id: string;
+                      message?: string;
+                      metadata?: unknown;
+                      reason: string;
+                      responseSchema?: unknown;
+                      subagentRunId?: string;
+                      toolCallId?: string;
+                      [k: string]: unknown;
+                    }[],
+                  ];
+                  type: "interrupt";
+                  [k: string]: unknown;
+                }
+              | {
+                  type: "cancelled";
+                  [k: string]: unknown;
+                };
+            rawEvent?: unknown;
+            result?: unknown;
+            runId: string;
+            threadId: string;
+            timestamp?: number;
+            type: "RUN_FINISHED";
+            usage?: {
+              cacheWriteInputTokens?: number;
+              cachedInputTokens?: number;
+              inputTokens?: number;
+              model?: string;
+              outputTokens?: number;
+              provider?: string;
+              reasoningTokens?: number;
+              totalTokens?: number;
+              [k: string]: unknown;
+            }[];
+            [k: string]: unknown;
+          }
+        | {
+            code?: string;
+            message: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            timestamp?: number;
+            type: "RUN_ERROR";
+            usage?: {
+              cacheWriteInputTokens?: number;
+              cachedInputTokens?: number;
+              inputTokens?: number;
+              model?: string;
+              outputTokens?: number;
+              provider?: string;
+              reasoningTokens?: number;
+              totalTokens?: number;
+              [k: string]: unknown;
+            }[];
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            rawEvent?: unknown;
+            stepName: string;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "STEP_STARTED";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            rawEvent?: unknown;
+            stepName: string;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "STEP_FINISHED";
+            [k: string]: unknown;
+          }
+        | {
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_START";
+            [k: string]: unknown;
+          }
+        | {
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            role: "reasoning";
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_MESSAGE_START";
+            [k: string]: unknown;
+          }
+        | {
+            delta: string;
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_MESSAGE_CONTENT";
+            [k: string]: unknown;
+          }
+        | {
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_MESSAGE_END";
+            [k: string]: unknown;
+          }
+        | {
+            delta?: string;
+            messageId?: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_MESSAGE_CHUNK";
+            [k: string]: unknown;
+          }
+        | {
+            messageId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            timestamp?: number;
+            type: "REASONING_END";
+            [k: string]: unknown;
+          }
+        | {
+            encryptedValue: string;
+            entityId: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId?: string;
+            subtype: "tool-call" | "message";
+            timestamp?: number;
+            type: "REASONING_ENCRYPTED_VALUE";
+            [k: string]: unknown;
+          }
+        | {
+            description?: string;
+            metadata?: unknown;
+            name: string;
+            parentMessageId?: string;
+            parentSubagentRunId?: string;
+            parentToolCallId?: string;
+            rawEvent?: unknown;
+            subagentRunId: string;
+            timestamp?: number;
+            type: "SUBAGENT_STARTED";
+            [k: string]: unknown;
+          }
+        | {
+            metadata?: unknown;
+            outcome?:
+              | {
+                  type: "success";
+                  [k: string]: unknown;
+                }
+              | {
+                  interruptIds?: string[];
+                  type: "suspended";
+                  [k: string]: unknown;
+                };
+            rawEvent?: unknown;
+            result?: unknown;
+            subagentRunId: string;
+            timestamp?: number;
+            type: "SUBAGENT_FINISHED";
+            [k: string]: unknown;
+          }
+        | {
+            code?: string;
+            message: string;
+            metadata?: unknown;
+            rawEvent?: unknown;
+            subagentRunId: string;
+            timestamp?: number;
+            type: "SUBAGENT_ERROR";
+            [k: string]: unknown;
+          };
+
+      export interface AissistantRunInput {
+        context?: {
+          description: string;
+          value: string;
+          [k: string]: unknown;
+        }[];
+        forwardedProps: {
+          context: {
+            appInstallationId?: string;
+            customerId?: string;
+            projectId?: string;
+            route: string;
+          };
+          contractVersion?: 3;
+          model: "default";
+        };
+        messages: MittwaldAPIV2.Components.Schemas.AissistantRunMessage[];
+        parentRunId?: string;
+        protocolVersion?: string;
+        resume?: {
+          interruptId: string;
+          metadata?: unknown;
+          payload?: unknown;
+          status: "resolved" | "cancelled";
+          [k: string]: unknown;
+        }[];
+        runId: string;
+        state?: unknown;
+        threadId: string;
+        tools?: {
+          description: string;
+          metadata?: unknown;
+          name: string;
+          parameters?: unknown;
+          [k: string]: unknown;
+        }[];
+      }
+
+      export type AissistantRunMessage =
+        | {
+            content:
+              | string
+              | (
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      text: string;
+                      type: "text";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "image";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "audio";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "video";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "document";
+                      [k: string]: unknown;
+                    }
+                )[];
+            encryptedValue?: string;
+            id: string;
+            metadata?: unknown;
+            name?: string;
+            role: "user";
+            subagentRunId?: string;
+            [k: string]: unknown;
+          }
+        | {
+            content?: string;
+            encryptedValue?: string;
+            id: string;
+            metadata?: unknown;
+            name?: string;
+            role: "assistant";
+            subagentRunId?: string;
+            toolCalls?: {
+              encryptedValue?: string;
+              function: {
+                arguments: string;
+                name: string;
+                [k: string]: unknown;
+              };
+              id: string;
+              metadata?: unknown;
+              type: "function";
+              [k: string]: unknown;
+            }[];
+            [k: string]: unknown;
+          }
+        | {
+            content:
+              | string
+              | (
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      text: string;
+                      type: "text";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "image";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "audio";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "video";
+                      [k: string]: unknown;
+                    }
+                  | {
+                      id?: string;
+                      metadata?: unknown;
+                      source:
+                        | {
+                            mimeType: string;
+                            type: "data";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            type: "url";
+                            value: string;
+                            [k: string]: unknown;
+                          }
+                        | {
+                            mimeType?: string;
+                            provider?: string;
+                            type: "file";
+                            value: string;
+                            [k: string]: unknown;
+                          };
+                      type: "document";
+                      [k: string]: unknown;
+                    }
+                )[];
+            encryptedValue?: string;
+            error?: string;
+            id: string;
+            metadata?: unknown;
+            role: "tool";
+            subagentRunId?: string;
+            toolCallId: string;
+            [k: string]: unknown;
+          }
+        | {
+            content: string;
+            encryptedValue?: string;
+            id: string;
+            metadata?: unknown;
+            role: "reasoning";
+            subagentRunId?: string;
+            [k: string]: unknown;
+          };
+
+      export interface AissistantSaveChatRequest {
+        messages: MittwaldAPIV2.Components.Schemas.AissistantChatMessage[];
+        /**
+         * The revision the chat was loaded with; 0 for a new chat.
+         */
+        revision: number;
+        /**
+         * At most 200 UTF-16 code units, so at most 100 astral characters, and well-formed UTF-16: a lone surrogate is refused. A title that breaks either rule answers 400.
+         */
+        title: string;
+        turnMarks?: MittwaldAPIV2.Components.Schemas.AissistantTurnMarks;
+      }
+
+      export interface AissistantSaveChatResponse {
+        revision: number;
+      }
+
+      /**
+       * How a turn ended when it did not finish: `stopped` when the user stopped it, `incomplete` when the run failed or ended without answer text.
+       */
+      export type AissistantTurnMark = "stopped" | "incomplete";
+
+      /**
+       * The marks of the turns that did not finish, keyed by the `id` of the message that shows the mark. Every key is the id of a message of the same chat; `{}` when every turn finished.
+       */
+      export interface AissistantTurnMarks {
+        [k: string]: MittwaldAPIV2.Components.Schemas.AissistantTurnMark;
+      }
+
       export type AppAppInstallationSortOrder =
         | "newestFirst"
         | "oldestFirst"
@@ -7698,6 +9079,10 @@ export declare namespace MittwaldAPIV2 {
         description?: MittwaldAPIV2.Components.Schemas.AppTranslatedString;
         id: string;
         name: string;
+        /**
+         * Whether a staging AppInstallation can be created from an AppInstallation of this App.
+         */
+        stagingAllowed: boolean;
         tags: string[];
       }
 
@@ -7739,7 +9124,8 @@ export declare namespace MittwaldAPIV2 {
         | "reconfiguring";
 
       /**
-       * AppUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect. Whether an AppInstallation is updated automatically is controlled by `autoUpdatesActivated`, the range of automatic updates by the `updateConstraint` of its AppVersion.
        */
       export type AppAppUpdatePolicy = "none" | "patchLevel" | "all";
 
@@ -7755,16 +9141,26 @@ export declare namespace MittwaldAPIV2 {
          * Whether automatic updates are activated.
          */
         autoUpdatesActivated?: boolean;
+        /**
+         * Whether automatic updates were deactivated because an automatic update failed. Reset when automatic updates are activated again and not set by a manual deactivation, so it distinguishes a failure-induced stop from a deliberate deactivation.
+         */
+        autoUpdatesStoppedAfterFailure?: boolean;
         createdAt: string;
+        /**
+         * Document root of the AppInstallation, relative to its `installationPath` (for example `/public` for `/html/my-app/public`). Unset if the default `docRoot` of the AppVersion is used.
+         */
         customDocumentRoot?: string;
         deletionRequested?: boolean;
         description: string;
         disabled: boolean;
         hostname?: string;
         id: string;
+        /**
+         * Directory of the AppInstallation, relative to the project's web directory `/html` (for example `/my-app` for `/html/my-app`).
+         */
         installationPath: string;
         /**
-         * When the last automatic update failed. Automatic updates are deactivated after a failure. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; combine it with `autoUpdatesActivated` (e.g. only warn while that is false).
+         * When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure.
          */
         lastAutoUpdateFailedAt?: string;
         /**
@@ -7816,7 +9212,13 @@ export declare namespace MittwaldAPIV2 {
         breakingNote?: MittwaldAPIV2.Components.Schemas.AppBreakingNote;
         databases?: MittwaldAPIV2.Components.Schemas.AppDatabaseDependency[];
         defaultCronjobs?: MittwaldAPIV2.Components.Schemas.AppDefaultCronjob[];
+        /**
+         * Default document root, relative to the installation path of an AppInstallation.
+         */
         docRoot: string;
+        /**
+         * Whether the document root of an AppInstallation in this version can be changed via `customDocumentRoot`.
+         */
         docRootUserEditable: boolean;
         externalVersion: string;
         id: string;
@@ -7945,7 +9347,8 @@ export declare namespace MittwaldAPIV2 {
       }
 
       /**
-       * SystemSoftwareUpdatePolicy describes which updates should be applied automatically by our systems.
+       * @deprecated
+       * Deprecated: has no effect, the value is stored but not evaluated. Which SystemSoftware updates are applied automatically does not depend on it.
        */
       export type AppSystemSoftwareUpdatePolicy =
         "none" | "inheritedFromApp" | "patchLevel" | "all";
@@ -7966,11 +9369,17 @@ export declare namespace MittwaldAPIV2 {
        * A SystemSoftwareVersion is an officially  supported version of a SystemSoftware, containing the necessary and recommended configuration und dependencies.
        */
       export interface AppSystemSoftwareVersion {
+        /**
+         * Timestamp after which this version is expired. The SystemSoftware version list does not automatically exclude versions past this date, even with `recommended=true`. Compare this timestamp with the current time before describing a version as unexpired.
+         */
         expiryDate?: string;
         externalVersion: string;
         fee?: MittwaldAPIV2.Components.Schemas.FeeFeeStrategy;
         id: string;
         internalVersion: string;
+        /**
+         * In the SystemSoftware version list, `true` identifies the version with the highest `internalVersion` among the returned versions. Other versions returned with the query parameter `recommended=true` can have this field set to `false`.
+         */
         recommended?: boolean;
         systemSoftwareDependencies?: MittwaldAPIV2.Components.Schemas.AppSystemSoftwareDependency[];
         userInputs?: MittwaldAPIV2.Components.Schemas.AppUserInput[];
@@ -8119,9 +9528,12 @@ export declare namespace MittwaldAPIV2 {
          * Whether to clear the target path before restoring. If true, existing files in the target path will be deleted before the restore. If false, existing files will be kept and may be overwritten if they exist in the backup.
          */
         clearTargetPath?: boolean;
+        /**
+         * Absolute path inside the backup that should be restored. If targetPath is not set, the source path is also the target and may have at most 32 path segments.
+         */
         sourcePath: string;
         /**
-         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetPath?: string;
       }
@@ -8132,11 +9544,13 @@ export declare namespace MittwaldAPIV2 {
          */
         clearTargetPath?: boolean;
         /**
+         * Absolute paths inside the backup that should be restored. If targetRestorePath is not set, each source path is also the target and may have at most 32 path segments.
+         *
          * @minItems 1
          */
         sourcePaths: [string, ...string[]];
         /**
-         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here.
+         * Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments.
          */
         targetRestorePath?: string;
       }
@@ -8278,11 +9692,328 @@ export declare namespace MittwaldAPIV2 {
         priceInCents: number;
       }
 
+      export interface CensusCustomer {
+        customerId: string;
+        customerNumber: string;
+        name: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        /**
+         * Members with one of the requested roles.
+         */
+        recipients: MittwaldAPIV2.Components.Schemas.CensusRecipient[];
+      }
+
+      /**
+       * A condition on an organization. Exactly one of the conditions must be set.
+       */
+      export interface CensusCustomerCondition {
+        /**
+         * Not implemented yet.
+         */
+        agency?: {};
+        /**
+         * The organization has an active AI hosting key (not blocked, not deleted).
+         */
+        aiHosting?: {};
+        contractItem?: {
+          /**
+           * Empty means any article.
+           */
+          articleIds?: string[];
+          /**
+           * Only items with a price above 0.
+           */
+          onlyPaid?: boolean;
+        };
+        /**
+         * Not implemented yet.
+         */
+        contributor?: {
+          states?: ("registered" | "unregistered")[];
+        };
+        customerIds?: {
+          /**
+           * @minItems 1
+           */
+          customerIds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * Matches organizations for which the condition does not hold.
+         */
+        negate?: boolean;
+        projectWith?: MittwaldAPIV2.Components.Schemas.CensusProjectMatch;
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
+       */
+      export interface CensusCustomerFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusCustomerCondition[];
+        }[];
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
+       */
+      export type CensusCustomerRoles =
+        "notset" | "owner" | "member" | "accountant";
+
+      /**
+       * A project the project conditions of the filter hit (projectWith, not negated).
+       */
+      export interface CensusMatchedProject {
+        /**
+         * The project's description in mStudio. Empty if it has none.
+         */
+        name: string;
+        projectId: string;
+        shortId: string;
+      }
+
+      /**
+       * A condition on a project. Exactly one of the conditions must be set.
+       */
+      export interface CensusProjectCondition {
+        app?: {
+          appId: string;
+          /**
+           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
+           */
+          systemSoftware?: {
+            systemSoftwareId: string;
+            versions?: MittwaldAPIV2.Components.Schemas.CensusVersionRange;
+          }[];
+          versions?: MittwaldAPIV2.Components.Schemas.CensusVersionRange;
+        };
+        cluster?: {
+          /**
+           * @minItems 1
+           */
+          clusterIds: [string, ...string[]];
+        };
+        database?: {
+          type: "mysql" | "redis";
+          versions?: MittwaldAPIV2.Components.Schemas.CensusVersionRange;
+        };
+        domain?: {
+          /**
+           * @minItems 1
+           */
+          tlds: [string, ...string[]];
+        };
+        /**
+         * A marketplace extension installed in this project.
+         */
+        extension?: {
+          /**
+           * Empty means any extension.
+           */
+          extensionIds?: string[];
+        };
+        /**
+         * The project has at least `minCount` mail addresses (archived ones do not count).
+         */
+        mailAddress?: {
+          /**
+           * Count only mailboxes, not forwards.
+           */
+          mailboxesOnly?: boolean;
+          /**
+           * 0 counts as 1.
+           */
+          minCount?: number;
+        };
+        /**
+         * Matches projects for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * One of these projects, e.g. the projects affected by an incident.
+         */
+        projectIds?: {
+          /**
+           * @minItems 1
+           */
+          projectIds: [string, ...string[]];
+        };
+        /**
+         * One of these projects by short id, case does not matter.
+         */
+        projectShortIds?: {
+          /**
+           * @minItems 1
+           */
+          projectShortIds: [string, ...string[]];
+        };
+        server?: {
+          /**
+           * @minItems 1
+           */
+          serverIds: [string, ...string[]];
+        };
+        systemSoftware?: {
+          systemSoftwareId: string;
+          versions?: MittwaldAPIV2.Components.Schemas.CensusVersionRange;
+        };
+      }
+
+      /**
+       * All conditions hold for the same project.
+       */
+      export interface CensusProjectMatch {
+        allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
+      }
+
+      /**
+       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
+       */
+      export type CensusProjectRoles =
+        "notset" | "owner" | "emailadmin" | "external";
+
+      export interface CensusRecipient {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        role: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles;
+        userId: string;
+      }
+
+      export interface CensusSelection {
+        authorId: string;
+        /**
+         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
+         */
+        automatic: boolean;
+        createdAt: string;
+        /**
+         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
+         */
+        deleted: boolean;
+        description: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
+         */
+        filter:
+          | MittwaldAPIV2.Components.Schemas.CensusCustomerFilter
+          | MittwaldAPIV2.Components.Schemas.CensusUserFilter;
+        name: string;
+        recipientSelectionId: string;
+        recipientType: "customer" | "user";
+        /**
+         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
+         */
+        updatedAt: string;
+      }
+
+      export interface CensusSelectionInput {
+        description?: string;
+        /**
+         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
+         */
+        filter?: {};
+        name: string;
+        /**
+         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
+         */
+        recipientType: "customer" | "user";
+      }
+
+      export interface CensusUser {
+        /**
+         * Primary e-mail address, lower-cased. Empty if the user has none.
+         */
+        email: string;
+        firstName: string;
+        lastName: string;
+        /**
+         * Projects the project conditions of the filter hit; empty if it has none.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.CensusMatchedProject[];
+        userId: string;
+      }
+
+      /**
+       * A condition on a user. Exactly one of the conditions must be set.
+       */
+      export interface CensusUserCondition {
+        /**
+         * The user is a member of an organization with one of the roles, for which all conditions hold.
+         */
+        customerWith?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusCustomerCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV2.Components.Schemas.CensusCustomerRoles[];
+        };
+        /**
+         * Matches users for which the condition does not hold.
+         */
+        negate?: boolean;
+        /**
+         * The user is a member of a project with one of the roles, for which all conditions hold.
+         */
+        projectWith?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusProjectCondition[];
+          /**
+           * Empty means any role.
+           */
+          roles?: MittwaldAPIV2.Components.Schemas.CensusProjectRoles[];
+        };
+        userIds?: {
+          /**
+           * @minItems 1
+           */
+          userIds: [string, ...string[]];
+        };
+      }
+
+      /**
+       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
+       */
+      export interface CensusUserFilter {
+        anyOf?: {
+          allOf?: MittwaldAPIV2.Components.Schemas.CensusUserCondition[];
+        }[];
+      }
+
+      /**
+       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
+       */
+      export interface CensusVersionRange {
+        max?: string;
+        min?: string;
+      }
+
       export interface ContainerAddTemplateComponent {
+        /**
+         * The Template's Services and Volumes are added to the Stack and its domains are configured afterwards. A Service whose name already exists in the Stack is added with the suffix `_` and six random characters; the response does not report the new name, but the added Services carry the Template's ID as `templateId`. A Service name that differs from an existing one only in case results in `400`. For Templates with `deliveryBoxes`, the Services are added asynchronously while the Stack's `status` is `templateInstalling`.
+         *
+         */
         templateConfig: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -8294,15 +10025,27 @@ export declare namespace MittwaldAPIV2 {
       export interface ContainerCreateRegistry {
         credentials?: MittwaldAPIV2.Components.Schemas.ContainerSetRegistryCredentials;
         description: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri: string;
       }
 
       export interface ContainerCreateStack {
         description: string;
+        /**
+         * Installs a Container Template into the new Stack: its Services and Volumes are created, its domains are configured afterwards, and the Stack receives a random daily image update schedule between 02:00 and 05:59 (Europe/Berlin). Templates of type `standalone` are meant for this; `component` Templates are added to existing Stacks using `POST /v2/stacks/{stackId}/actions/add-template-component`. For Templates with `deliveryBoxes`, the Services are created asynchronously: the Stack's `status` is `templateInstalling` and the Services are missing from the response until the installation is finished.
+         *
+         */
         templateConfig?: {
+          /**
+           * ID of a Container Template (`GET /v2/container-templates`).
+           */
           templateId: string;
           /**
-           * Values for template user inputs. Missing optional values are filled from template defaults.
+           * Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.
+           *
            */
           userInputs?: {
             name: string;
@@ -8421,6 +10164,10 @@ export declare namespace MittwaldAPIV2 {
         description: string;
         id: string;
         projectId: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`.
+         *
+         */
         uri: string;
       }
 
@@ -8430,7 +10177,8 @@ export declare namespace MittwaldAPIV2 {
          */
         username: string;
         /**
-         * Status of the credentials.
+         * Whether the registry accepted the stored credentials at the last check. Credentials are checked when they are set and re-checked once a day.
+         *
          */
         valid: boolean;
       }
@@ -8467,24 +10215,19 @@ export declare namespace MittwaldAPIV2 {
           [k: string]: string;
         };
         /**
-         * The image to run, in the usual format also used by `docker run` and `docker compose`. When
-         * the image is pulled from a private registry, make sure to create the registry first
-         * using the `container-create-registry` endpoint (you can push the image later, although
-         * the container will remain in a pending state until the image is actually available).
-         *
-         * The appropriate registry is matched by hostname.
+         * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
          */
         image: string;
         /**
-         * Exposed ports. Follows the format `<public-port>:<container-port>/<protocol>`. Exposed ports can be accessed from other containers (or managed apps) within the same project. To expose a port publicly, connect it with an ingress resource. A service may expose at most 200 port entries, and a port range may span at most 800 ports.
+         * Ports exposed by this container. Each item has the format `<port>[/<protocol>]` or `<port>:<port>[/<protocol>]`, where `<port>` is a single port or a range such as `8000-8010`. When both sides are given, they must be identical; mapping a port to a different number is not supported. `<protocol>` is `tcp` (default), `udp` or `sctp`. Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource. A service may expose at most 200 port entries, and a port range may span at most 800 ports.
          *
          *
          * @maxItems 200
          */
         ports?: string[];
         /**
-         * Restart policy for the container, matching the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` (optionally `on-failure:<max-retries>`) or `unless-stopped`.
+         * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. Defaults to `on-failure`, so omitting it resets the restart policy of an existing service to `on-failure`.
          *
          */
         restart?: string;
@@ -8494,7 +10237,7 @@ export declare namespace MittwaldAPIV2 {
          */
         restartPolicy?: string;
         /**
-         * Volume mounts for this container. These items always follow the format `<volume>:<mountpoint>`. The `<volume>` may either be a named volume, or a file path in the (always present) project file system (which is shared among containers and managed apps within a project).
+         * Volume mounts for this container. Each item has the format `<source>:<target>`; access-mode suffixes such as `:ro` are not supported. `<target>` is an absolute path inside the container. `<source>` is either the name of a Volume of this Stack (declared in the same request or already existing), or an absolute path in the (always present) project file system, which is shared among containers and managed apps within a project. Mounting the root of the project file system (`/`) is not supported.
          *
          */
         volumes?: string[];
@@ -8556,24 +10299,19 @@ export declare namespace MittwaldAPIV2 {
           [k: string]: string;
         };
         /**
-         * The image to run, in the usual format also used by `docker run` and `docker compose`. When
-         * the image is pulled from a private registry, make sure to create the registry first
-         * using the `container-create-registry` endpoint (you can push the image later, although
-         * the container will remain in a pending state until the image is actually available).
-         *
-         * The appropriate registry is matched by hostname.
+         * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
          */
         image?: string;
         /**
-         * Exposed ports. Follows the format `<public-port>:<container-port>/<protocol>`. Exposed ports can be accessed from other containers (or managed apps) within the same project. To expose a port publicly, connect it with an ingress resource. A service may expose at most 200 port entries, and a port range may span at most 800 ports.
+         * Ports exposed by this container. Each item has the format `<port>[/<protocol>]` or `<port>:<port>[/<protocol>]`, where `<port>` is a single port or a range such as `8000-8010`. When both sides are given, they must be identical; mapping a port to a different number is not supported. `<protocol>` is `tcp` (default), `udp` or `sctp`. Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource. A service may expose at most 200 port entries, and a port range may span at most 800 ports.
          *
          *
          * @maxItems 200
          */
         ports?: string[];
         /**
-         * Restart policy for the container, matching the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` (optionally `on-failure:<max-retries>`) or `unless-stopped`.
+         * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. When creating a new service, it defaults to `on-failure`; when omitted for an existing service, it is left unchanged.
          *
          */
         restart?: string;
@@ -8583,7 +10321,7 @@ export declare namespace MittwaldAPIV2 {
          */
         restartPolicy?: string;
         /**
-         * Volume mounts for this container. These items always follow the format `<volume>:<mountpoint>`. The `<volume>` may either be a named volume, or a file path in the (always present) project file system (which is shared among containers and managed apps within a project).
+         * Volume mounts for this container. Each item has the format `<source>:<target>`; access-mode suffixes such as `:ro` are not supported. `<target>` is an absolute path inside the container. `<source>` is either the name of a Volume of this Stack (declared in the same request or already existing), or an absolute path in the (always present) project file system, which is shared among containers and managed apps within a project. Mounting the root of the project file system (`/`) is not supported.
          *
          */
         volumes?: string[];
@@ -8601,13 +10339,7 @@ export declare namespace MittwaldAPIV2 {
          */
         cpus?: string;
         /**
-         * Memory limit for the container. The value can be specified in bytes or using a suffix to indicate
-         * the unit.
-         *
-         * The format matches the one [used by Docker Compose](https://docs.docker.com/reference/compose-file/extension/#specifying-byte-values):
-         *
-         * > Values express a byte value as a string in `{amount}{byte unit}` format: The supported units are
-         * `b` (bytes), `k` or `kb` (kilo bytes), `m` or `mb` (mega bytes) and `g` or `gb` (giga bytes).
+         * Memory limit for the container, as an integer followed by a unit, similar to the [byte values used by Docker Compose](https://docs.docker.com/reference/compose-file/extension/#specifying-byte-values): `b` (bytes), `k` or `kb` (kilobytes), `m` or `mb` (megabytes) and `g` or `gb` (gigabytes). Units must be lowercase and are decimal (`1g` = 1,000,000,000 bytes). A number without a unit is not accepted.
          *
          */
         memory?: string;
@@ -8620,6 +10352,10 @@ export declare namespace MittwaldAPIV2 {
       export interface ContainerServiceResponse {
         deploy?: MittwaldAPIV2.Components.Schemas.ContainerDeploy;
         deployedState: MittwaldAPIV2.Components.Schemas.ContainerServiceState;
+        /**
+         * Human-readable description of the Service (`x-description` in requests); defaults to the service name.
+         *
+         */
         description: string;
         id: string;
         /**
@@ -8629,11 +10365,19 @@ export declare namespace MittwaldAPIV2 {
         message?: string;
         pendingState: MittwaldAPIV2.Components.Schemas.ContainerServiceState;
         projectId: string;
+        /**
+         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.
+         *
+         */
         requiresRecreate: boolean;
+        /**
+         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
+         *
+         */
         restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
         serviceName: string;
         /**
-         * A short ID of the container. This is a unique identifier for the container within the project, and can be used to reference it in other API calls, or for SSH connections.
+         * A short ID of the container, unique within the project. It can be used for SSH connections. API routes address services by `id`, not by `shortId`.
          *
          */
         shortId: string;
@@ -8658,19 +10402,14 @@ export declare namespace MittwaldAPIV2 {
          */
         entrypoint?: string[];
         /**
-         * Key-value map of environment variables that should be passed into the container.
+         * Key-value map of environment variables that are passed into the container (`environment` in requests).
          *
          */
         envs?: {
           [k: string]: string;
         };
         /**
-         * The image to run, in the usual format also used by `docker run` and `docker compose`. When
-         * the image is pulled from a private registry, make sure to create the registry first
-         * using the `container-create-registry` endpoint (you can push the image later, although
-         * the container will remain in a pending state until the image is actually available).
-         *
-         * The appropriate registry is matched by hostname.
+         * The image, in the usual format also used by `docker run` and `docker compose`.
          *
          */
         image: string;
@@ -8680,23 +10419,33 @@ export declare namespace MittwaldAPIV2 {
          */
         imageDigest?: string;
         /**
-         * Exposed ports. Follows the format `<public-port>:<container-port>/<protocol>`. Exposed ports can be accessed from other containers (or managed apps) within the same project. To expose a port publicly, connect it with an ingress resource.
+         * Ports exposed by this container, in the format `<port>/<protocol>` (`<port>` may be a range such as `8000-8010`). Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource.
          *
          */
         ports?: string[];
         /**
-         * Volume mounts for this container. These items always follow the format `<volume>:<mountpoint>`. The `<volume>` may either be a named volume, or a file path in the (always present) project file system (which is shared among containers and managed apps within a project).
+         * Volume mounts of this container in the format `<source>:<target>[:ro]`, where `<source>` is either the name of a Volume of this Stack or an absolute path in the project file system, and `<target>` is an absolute path inside the container. Read-only mounts are shown with an `:ro` suffix; requests currently cannot create them, but existing Services may contain them.
          *
          */
         volumes?: string[];
       }
 
+      /**
+       * Status of a Service. `creating`: the Service was declared and has not reported a status yet. `starting`: the container is being started. `running`: the container is ready. `stopping`: the container is being stopped or terminated. `stopped`: the container was stopped or has exited. `error`: the container or its image is in an error state; see the Service's `message` for details. `unspecified`: the cluster currently reports no decisive condition for the container.
+       *
+       */
       export type ContainerServiceStatus =
-        "running" | "stopped" | "error" | "creating" | "starting" | "stopping";
+        | "running"
+        | "stopped"
+        | "error"
+        | "creating"
+        | "starting"
+        | "stopping"
+        | "unspecified";
 
       export interface ContainerSetRegistryCredentials {
         /**
-         * Your registry password or access token.
+         * Your registry password or access token. It is stored encrypted and never returned.
          */
         password: string;
         /**
@@ -8710,14 +10459,24 @@ export declare namespace MittwaldAPIV2 {
 
       export interface ContainerStackResponse {
         description: string;
+        /**
+         * Whether the Stack is disabled or suspended, which happens when its Project is disabled or suspended. While a Stack is disabled, the lifecycle actions of its Services (start, stop, restart, recreate, and pull unless `skipRecreate` is set) return `412`.
+         *
+         */
         disabled: boolean;
         id: string;
         /**
-         * Prefix for all service-names in this stack.
+         * Generated, immutable identifier of the Stack (e.g. `st-XXXXXX`). Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
+         *
          */
         prefix: string;
         projectId: string;
-        services?: MittwaldAPIV2.Components.Schemas.ContainerServiceResponse[];
+        services: MittwaldAPIV2.Components.Schemas.ContainerServiceResponse[];
+        /**
+         * `templateInstalling` while the Services of a Container Template are still being created in the background (templates with delivery boxes are installed asynchronously after their mailboxes have been created); the Services appear in `services` once the installation is finished. While the status is `templateInstalling`, `PUT`/`PATCH /v2/stacks/{stackId}` and adding template components return `412`. `ready` otherwise.
+         *
+         */
+        status: "ready" | "templateInstalling";
         /**
          * Id of the Template used to create this stack, if one was used.
          */
@@ -8726,17 +10485,49 @@ export declare namespace MittwaldAPIV2 {
           cron: string;
           timezone?: string;
         } | null;
-        volumes?: MittwaldAPIV2.Components.Schemas.ContainerVolumeResponse[];
+        volumes: MittwaldAPIV2.Components.Schemas.ContainerVolumeResponse[];
       }
 
       export interface ContainerTemplate {
+        /**
+         * Free-form category names; the `category` filter of `GET /v2/container-templates` matches them exactly.
+         *
+         */
         categories: string[];
+        /**
+         * Outbound mailboxes the Template needs. When a Template with delivery boxes is installed, one mailbox per purpose is created first and its credentials are passed to the Services, so the Services are created asynchronously; the Stack's `status` is `templateInstalling` until then.
+         *
+         */
+        deliveryBoxes?: {
+          purpose: string;
+        }[];
         description: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
         developer: string;
+        /**
+         * Docker Compose file of the Template as stored in its repository. Placeholders such as `${HOST}` are replaced with the values of `userInputs` (or of inputs provided by the platform) when the Template is installed. Only returned by `GET /v2/container-templates/{templateId}`.
+         *
+         */
+        dockerCompose?: string;
+        /**
+         * Domains that are configured when the Template is installed.
+         *
+         */
         domains?: {
+          /**
+           * Container port of that Service the domain is routed to.
+           */
           port: string;
+          /**
+           * Identifier of the domain within the Template.
+           */
           purpose?: string;
+          /**
+           * Name of the Service in `dockerCompose` the domain is routed to.
+           */
           service: string;
+          /**
+           * Name of the user input (see `userInputs`) whose value is the domain.
+           */
           userInput: string;
         }[];
         help?: {
@@ -8745,6 +10536,9 @@ export declare namespace MittwaldAPIV2 {
             heading: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
             link?: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
             linkText?: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+            /**
+             * Severity of the alert as defined by the Template (free-form).
+             */
             status: string;
           }[];
           technicalDetails?: {
@@ -8752,7 +10546,15 @@ export declare namespace MittwaldAPIV2 {
             value: string;
           }[];
         };
+        /**
+         * URL of the Template's icon. Usually a path relative to the API base URL that is served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`; may also be an absolute URL.
+         *
+         */
         iconUrl: string;
+        /**
+         * Identifier of the Template, used as `templateConfig.templateId` when installing it.
+         *
+         */
         id: string;
         license?: {
           link?: string;
@@ -8765,24 +10567,75 @@ export declare namespace MittwaldAPIV2 {
         name: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
         repository?: string;
         screenshots?: {
+          /**
+           * Path of the background image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           bg: string;
+          /**
+           * Path of the screenshot image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.
+           *
+           */
           screenshot: string;
           text: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
         }[];
         supportLink?: string;
         tagline: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+        /**
+         * `standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.
+         *
+         */
         type: "component" | "standalone";
         userInputs?: {
+          /**
+           * Hint for clients where to source suggested values from; not evaluated by the API.
+           */
           dataSource?: string;
+          /**
+           * How the installer renders the input. Missing means text.
+           */
+          dataType?: "text" | "boolean" | "consent" | "select";
+          /**
+           * Value that is used when no value is provided for this input.
+           */
           defaultValue?: string;
+          description?: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+          errorMessage?: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+          /**
+           * Input format of a text input.
+           */
+          format?: "email" | "password" | "url" | "textarea";
           label?: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+          /**
+           * Name of the input, used as `templateConfig.userInputs[].name` when installing the Template and as `${name}` placeholder in `dockerCompose`.
+           *
+           */
           name: string;
+          /**
+           * Options of a select input; their values match the enum of the validation schema.
+           */
+          options?: {
+            label: MittwaldAPIV2.Components.Schemas.ContainerTemplateTranslatedString;
+            value: string;
+          }[];
+          /**
+           * Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.
+           *
+           */
           positionMeta?: {
             index?: number;
             section?: string;
             step?: string;
           };
+          /**
+           * Whether a value must be provided when installing the Template. An input with a `defaultValue` never has to be provided.
+           *
+           */
           required: boolean;
+          /**
+           * JSON Schema, encoded as a JSON string, that the input's value (always a string) must satisfy when installing the Template.
+           *
+           */
           validationSchema?: string;
         }[];
         /**
@@ -8811,14 +10664,24 @@ export declare namespace MittwaldAPIV2 {
       export interface ContainerUpdateRegistry {
         credentials?: MittwaldAPIV2.Components.Schemas.ContainerSetRegistryCredentials | null;
         description?: string;
+        /**
+         * Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.
+         *
+         */
         uri?: string;
       }
 
       export interface ContainerVolumeDeclareRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name: string;
       }
 
       export interface ContainerVolumeRequest {
+        /**
+         * Ignored; the volume name is the key of the `volumes` map.
+         */
         name?: string;
       }
 
@@ -8827,11 +10690,16 @@ export declare namespace MittwaldAPIV2 {
         linkedServices?: string[];
         name: string;
         /**
-         * Whether the Volume is attached to a Stack.
+         * Whether no service of the Stack mounts this Volume. An orphaned Volume still belongs to its Stack and keeps its data until it is deleted explicitly using `DELETE /v2/stacks/{stackId}/volumes/{volumeId}`.
+         *
          */
         orphaned: boolean;
         stackId: string;
         storageUsageInBytes: number;
+        /**
+         * Time at which `storageUsageInBytes` was last updated. The usage is only updated when it changed by at least 100 KB, or at least every 12 days; until the first measurement, this is the creation time of the Volume.
+         *
+         */
         storageUsageInBytesSetAt: string;
       }
 
@@ -8902,6 +10770,7 @@ export declare namespace MittwaldAPIV2 {
         nextPossibleUpgradeDate?: string;
         orderDate?: string;
         orderId?: string;
+        pendingPriceChange?: MittwaldAPIV2.Components.Schemas.ContractPendingPriceChange;
         replacedByItem?: string;
         tariffChange?: MittwaldAPIV2.Components.Schemas.ContractTariffChange;
         termination?: MittwaldAPIV2.Components.Schemas.ContractTermination;
@@ -9145,6 +11014,13 @@ export declare namespace MittwaldAPIV2 {
         rateLimitId: string;
       }
 
+      /**
+       * A public message written in the name of mittwald. It has no author.
+       */
+      export interface ConversationServiceRequestMittwaldMessagePayload {
+        content: string;
+      }
+
       export interface ConversationServiceRequestRelocationPayload {
         contact: {
           email: string;
@@ -9192,10 +11068,12 @@ export declare namespace MittwaldAPIV2 {
 
       export type ConversationServiceRequest =
         MittwaldAPIV2.Components.Schemas.ConversationGenericServiceRequest & {
-          messageContent: "relocation" | "call" | "mailSendLimitIncrease";
+          messageContent:
+            "relocation" | "call" | "mailSendLimitIncrease" | "mittwaldMessage";
           meta:
             | MittwaldAPIV2.Components.Schemas.ConversationServiceRequestRelocationPayload
-            | MittwaldAPIV2.Components.Schemas.ConversationServiceRequestMailSendLimitIncreasePayload;
+            | MittwaldAPIV2.Components.Schemas.ConversationServiceRequestMailSendLimitIncreasePayload
+            | MittwaldAPIV2.Components.Schemas.ConversationServiceRequestMittwaldMessagePayload;
         };
 
       export type ConversationShareableAggregateReference =
@@ -9349,17 +11227,27 @@ export declare namespace MittwaldAPIV2 {
         destination?:
           | MittwaldAPIV2.Components.Schemas.CronjobCronjobUrl
           | MittwaldAPIV2.Components.Schemas.CronjobCronjobCommand;
+        /**
+         * Confirmed address that receives failure notifications.
+         */
         email?: string;
         failedExecutionAlertThreshold: number;
         id: string;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         latestExecution?: MittwaldAPIV2.Components.Schemas.CronjobCronjobExecution;
         nextExecutionTime?: string;
+        notificationEmailVerification?: MittwaldAPIV2.Components.Schemas.CronjobNotificationEmailVerification;
         projectId?: string;
         shortId: string;
         target?:
           | MittwaldAPIV2.Components.Schemas.CronjobAppInstallationTarget
           | MittwaldAPIV2.Components.Schemas.CronjobServiceTargetResponse;
+        /**
+         * IANA time zone name used to evaluate `interval`. Returns `UTC` when no time zone was set.
+         */
         timeZone?: string;
         timeout: number;
         updatedAt: string;
@@ -9411,6 +11299,18 @@ export declare namespace MittwaldAPIV2 {
       export type CronjobCronjobExecutionSortOrder =
         "oldestFirst" | "newestFirst" | "slowestFirst" | "fastestFirst";
 
+      /**
+       * A notification email that waits for confirmation by the link in the verification mail. It receives no notifications until it is confirmed.
+       */
+      export interface CronjobNotificationEmailVerification {
+        email: string;
+        expiresAt?: string;
+        /**
+         * sending: the verification mail is not sent yet; pending: waits for confirmation; expired: the link expired, request a new mail; failed: the verification mail could not be delivered, check the address or request a new mail.
+         */
+        status: "sending" | "pending" | "expired" | "failed";
+      }
+
       export interface CronjobAppInstallationPatchTarget {
         appInstallationId?: string;
         destination?:
@@ -9443,12 +11343,21 @@ export declare namespace MittwaldAPIV2 {
         destination?:
           | MittwaldAPIV2.Components.Schemas.CronjobCronjobUrl
           | MittwaldAPIV2.Components.Schemas.CronjobCronjobCommand;
+        /**
+         * Notification address for failed executions. It only receives notifications after it was confirmed with the link in the verification mail; until then it is returned as `notificationEmailVerification`.
+         */
         email?: string;
         failedExecutionAlertThreshold?: number;
+        /**
+         * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+         */
         interval: string;
         target?:
           | MittwaldAPIV2.Components.Schemas.CronjobAppInstallationTarget
           | MittwaldAPIV2.Components.Schemas.CronjobServiceTarget;
+        /**
+         * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. Defaults to `UTC` when omitted.
+         */
         timeZone?: string;
         timeout: number;
       }
@@ -9457,6 +11366,9 @@ export declare namespace MittwaldAPIV2 {
         active: boolean;
         concurrencyPolicy?: MittwaldAPIV2.Components.Schemas.CronjobConcurrencyPolicy;
         description: string;
+        /**
+         * Notification address for failed executions. It only receives notifications after it was confirmed with the link in the verification mail; until then it is returned as `notificationEmailVerification`.
+         */
         email?: string;
         failedExecutionAlertThreshold?: number;
         interval: string;
@@ -9477,7 +11389,39 @@ export declare namespace MittwaldAPIV2 {
         stackId: string;
       }
 
+      /**
+       * The URL is called with curl. All options are off by default, which is a plain `curl <url>`. An update replaces the whole destination, so options that are not sent are switched off.
+       */
       export interface CronjobCronjobUrl {
+        /**
+         * Mark the execution as failed on HTTP status codes from 400 on; the response body stays in the log (`--fail-with-body`).
+         */
+        failOnHttpError?: boolean;
+        /**
+         * Follow up to 10 redirects as the HTTP specification says, only to https (`--follow --max-redirs 10 --proto-redir =https`). Custom headers are sent to every redirect target, also on other hosts; only `Authorization` and `Cookie` are dropped there.
+         */
+        followRedirects?: boolean;
+        /**
+         * Additional request headers (`--header "<name>: <value>"`). Values are returned by the API to everyone who can read the cronjob. With `followRedirects`, headers are also sent to redirect targets on other hosts, except `Authorization` and `Cookie`.
+         *
+         * @maxItems 20
+         */
+        headers?: {
+          name: string;
+          value: string;
+        }[];
+        /**
+         * Keep the progress meter out of the execution log; errors are still logged (`--silent --show-error`).
+         */
+        hideProgress?: boolean;
+        /**
+         * HTTP method. POST is sent without body (`--data ""`); redirects with 301, 302 and 303 continue with GET.
+         */
+        method?: "GET" | "POST";
+        /**
+         * Write the response headers of every response, redirects included, into the execution log (`--show-headers`).
+         */
+        showResponseHeaders?: boolean;
         url: string;
       }
 
@@ -9581,7 +11525,7 @@ export declare namespace MittwaldAPIV2 {
          */
         externalAccess?: boolean;
         /**
-         * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`.
+         * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`. A password known from a data leak is rejected with the validation error `password_leaked` when the leak check is available.
          *
          */
         password: string;
@@ -9609,7 +11553,7 @@ export declare namespace MittwaldAPIV2 {
          */
         externalAccess?: boolean;
         /**
-         * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`.
+         * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`. A password known from a data leak is rejected with the validation error `password_leaked` when the leak check is available.
          *
          */
         password: string;
@@ -9871,11 +11815,11 @@ export declare namespace MittwaldAPIV2 {
          */
         records: MittwaldAPIV2.Components.Schemas.DnsImportRecord[];
         /**
-         * True when the source TTLs had to be normalized to ttlSeconds — because they diverged within the set or fell below the 60s minimum. Informational; the import still uses ttlSeconds.
+         * True when the source TTLs had to be normalized to ttlSeconds — because they diverged within the set or fell outside 60..86400s. Informational; the import still uses ttlSeconds.
          */
         ttlNormalized: boolean;
         /**
-         * TTL applied to the whole set, in seconds. Collapsed to a single value across the set: the minimum of the source TTLs, floored to the 60s minimum.
+         * TTL applied to the whole set, in seconds. Collapsed to a single value across the set: the minimum of the source TTLs, clamped to 60..86400s.
          */
         ttlSeconds: number;
         /**
@@ -10278,6 +12222,10 @@ export declare namespace MittwaldAPIV2 {
         customerIsNotAllowedToOrder: boolean;
         legacyTokenNotAuthorized: boolean;
         noDomainsInSource: boolean;
+        /**
+         * The contract of the target project or its server is in termination. Cancelling the termination or choosing another project makes the migration possible again.
+         */
+        projectInTermination: boolean;
       }
 
       export interface DomainmigrationNonMigratableDomain {
@@ -10435,6 +12383,20 @@ export declare namespace MittwaldAPIV2 {
        * @deprecated
        */
       export type MarketplaceContributorState = "enabled" | "disabled";
+
+      export interface MarketplaceDetailedExtensionStatistics {
+        /**
+         * The exact amount of instances of this extension, regardless of their state.
+         */
+        amountOfInstances: number;
+        /**
+         * Every variant of the extension's current price plan with its amount of instances, also variants without instances. Instances of a variant that is no longer part of the price plan, or without a chosen variant, only count towards amountOfInstances.
+         */
+        variants: {
+          amountOfInstances: number;
+          variant: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionVariant;
+        }[];
+      }
 
       export interface MarketplaceExtension {
         /**
@@ -10682,6 +12644,25 @@ export declare namespace MittwaldAPIV2 {
         amountOfInstances?: number;
       }
 
+      /**
+       * A variant of an extension's price plan.
+       */
+      export interface MarketplaceExtensionVariant {
+        deletionDeadline?: string;
+        description?: string;
+        /**
+         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
+         */
+        isBookingStopped: boolean;
+        isDeletionScheduled: boolean;
+        key: string;
+        name?: string;
+        /**
+         * The monthly price in Euro Cents before tax.
+         */
+        priceInCents: number;
+      }
+
       export interface MarketplaceWebhookUrl {
         url: string;
       }
@@ -10762,6 +12743,10 @@ export declare namespace MittwaldAPIV2 {
         deletionDeadline?: string;
         deprecation?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionDeprecation;
         description?: string;
+        /**
+         * English short description, when provided. Otherwise consumers can fall back to description.
+         */
+        descriptionEn?: string;
         detailedDescriptions?: MittwaldAPIV2.Components.Schemas.MarketplaceDetailedDescriptions;
         /**
          * @deprecated
@@ -10785,6 +12770,10 @@ export declare namespace MittwaldAPIV2 {
          */
         logoRefId?: string;
         name: string;
+        /**
+         * English name, when provided. Otherwise consumers can fall back to name.
+         */
+        nameEn?: string;
         pricing?: MittwaldAPIV2.Components.Schemas.MarketplaceMonthlyPricePlanStrategy;
         pricingDetails?: MittwaldAPIV2.Components.Schemas.MarketplacePricePlanDetails;
         published: boolean;
@@ -10835,21 +12824,8 @@ export declare namespace MittwaldAPIV2 {
       /**
        * A price plan with (multiple) variants, including different prices for different included service descriptions
        */
-      export type MarketplaceMonthlyPricePlanStrategy = {
-        deletionDeadline?: string;
-        description?: string;
-        /**
-         * If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created.
-         */
-        isBookingStopped: boolean;
-        isDeletionScheduled: boolean;
-        key: string;
-        name?: string;
-        /**
-         * The monthly price in Euro Cents before tax.
-         */
-        priceInCents: number;
-      }[];
+      export type MarketplaceMonthlyPricePlanStrategy =
+        MittwaldAPIV2.Components.Schemas.MarketplaceExtensionVariant[];
 
       export interface MarketplacePublicKey {
         algorithm: string;
@@ -11058,7 +13034,71 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
+      /**
+       * First five hex characters of the SHA-1 hash, case-insensitive and normalised to upper case.
+       */
+      export type HibpHashPrefix = string;
+
+      /**
+       * Login protection of an Ingress: one identity provider for the hostname, enabled and configured per path.
+       */
+      export interface IngressAccessProtection {
+        allPaths?: MittwaldAPIV2.Components.Schemas.IngressAllPathsAccessProtection;
+        /**
+         * The protected paths. Paths not listed here are not protected, even if a parent path is. Empty if `allPaths` is set.
+         */
+        paths: MittwaldAPIV2.Components.Schemas.IngressPathAccessProtection[];
+        provider:
+          | MittwaldAPIV2.Components.Schemas.IngressAccessProtectionProviderMStudio
+          | MittwaldAPIV2.Components.Schemas.IngressAccessProtectionProviderOidc;
+      }
+
+      /**
+       * Users log in with their mStudio account.
+       */
+      export interface IngressAccessProtectionProviderMStudio {
+        mstudio: {};
+      }
+
+      /**
+       * Users log in with an external OpenID Connect provider. The client secret is never returned.
+       */
+      export interface IngressAccessProtectionProviderOidc {
+        oidc: {
+          clientId: string;
+          issuerUrl: string;
+        };
+      }
+
+      /**
+       * Who may pass after logging in. A user needs to match one of the rules; at least one rule is set.
+       */
+      export interface IngressAccessProtectionRules {
+        /**
+         * Every user the provider authenticates may pass. Only with the OIDC provider.
+         */
+        allowAnyAuthenticatedUser: boolean;
+        allowedEmailDomains: string[];
+        allowedEmails: string[];
+        /**
+         * Only members of the Ingress's Project may pass. Requires the mStudio provider.
+         */
+        projectMembersOnly: boolean;
+      }
+
+      /**
+       * Protects every path of the Ingress, also those added later; redirects stay reachable.
+       */
+      export interface IngressAllPathsAccessProtection {
+        /**
+         * Whether the targets receive the identity of the logged-in user as request headers.
+         */
+        passIdentityHeaders: boolean;
+        rules: MittwaldAPIV2.Components.Schemas.IngressAccessProtectionRules;
+      }
+
       export interface IngressIngress {
+        accessProtection?: MittwaldAPIV2.Components.Schemas.IngressAccessProtection;
         /**
          * A list of errors that occurred while validating the ingress's dns before requesting a certificate. `ERROR_QUAD_A` and `ERROR_NO_A_RECORD` are deprecated and no longer reported.
          */
@@ -11075,10 +13115,13 @@ export declare namespace MittwaldAPIV2 {
           v6: string[];
         };
         /**
-         * Whether this ingress is the default ingress or not. A default ingress is automatically created, it cannot be deleted. There can be only one default ingress per project.
+         * Whether this is the automatically created project ingress. There is only one per project, and it cannot be deleted.
          */
         isDefault: boolean;
         isDomain?: boolean;
+        /**
+         * Whether this ingress is enabled for serving its hostname.
+         */
         isEnabled: boolean;
         ownership: MittwaldAPIV2.Components.Schemas.IngressOwnership;
         /**
@@ -11149,13 +13192,19 @@ export declare namespace MittwaldAPIV2 {
       export interface IngressOwnership {
         txtRecord?: string;
         /**
-         * Whether the domain ownership is verified or not.
+         * Whether domain ownership has been verified for this ingress. Default project ingresses use a hostname owned by mittwald and therefore do not require verification.
          */
         verified: boolean;
       }
 
       export interface IngressPath {
+        /**
+         * Configured URL path, normalized to lowercase with a leading slash and no trailing slash, except for `/`.
+         */
         path: string;
+        /**
+         * Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page.
+         */
         target:
           | MittwaldAPIV2.Components.Schemas.IngressTargetUrl
           | MittwaldAPIV2.Components.Schemas.IngressTargetInstallation
@@ -11163,7 +13212,19 @@ export declare namespace MittwaldAPIV2 {
           | MittwaldAPIV2.Components.Schemas.IngressTargetContainer;
       }
 
+      export interface IngressPathAccessProtection {
+        /**
+         * Whether the target receives the identity of the logged-in user as request headers.
+         */
+        passIdentityHeaders: boolean;
+        path: string;
+        rules: MittwaldAPIV2.Components.Schemas.IngressAccessProtectionRules;
+      }
+
       export interface IngressTargetContainer {
+        /**
+         * Container that serves this path, and the port it receives requests on.
+         */
         container: {
           id: string;
           /**
@@ -11174,14 +13235,23 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface IngressTargetInstallation {
+        /**
+         * ID of the AppInstallation that serves this path.
+         */
         installationId: string;
       }
 
       export interface IngressTargetUrl {
+        /**
+         * URL that requests to this path are redirected to.
+         */
         url: string;
       }
 
       export interface IngressTargetUseDefaultPage {
+        /**
+         * Whether the default page is served at this path.
+         */
         useDefaultPage: boolean;
       }
 
@@ -11208,9 +13278,21 @@ export declare namespace MittwaldAPIV2 {
         iban: string;
       }
 
+      /**
+       * Details of the cancellation document. cancellationId is the reversing
+       * CANCELLATION document; its cancellationOf points to the original. Can
+       * be absent for a short while just after creation.
+       *
+       */
       export interface InvoiceCancellation {
+        /**
+         * The ID of the cancellation document, not the original invoice.
+         */
         cancellationId: string;
         cancelledAt: string;
+        /**
+         * The invoice number assigned to the cancellation document, not the original document.
+         */
         correctionNumber: string;
         pdfId: string;
         reason?: string;
@@ -11268,6 +13350,11 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface InvoiceInvoice {
+        /**
+         * Recorded settlement amount in euro cents (500 means EUR 5.00).
+         * Calculated as totalGross minus the accounting open amount.
+         *
+         */
         amountPaid: number;
         cancellation?: MittwaldAPIV2.Components.Schemas.InvoiceCancellation;
         /**
@@ -11284,6 +13371,16 @@ export declare namespace MittwaldAPIV2 {
         }[];
         id: string;
         invoiceNumber: string;
+        /**
+         * REGULAR is a standard invoice. REISSUE is a replacement for a
+         * cancelled invoice. CORRECTION is a credit document selected when the
+         * gross total is negative, including corrections or partial
+         * cancellations. CANCELLATION is the separate document reversing a
+         * cancelled invoice, with the original amounts negated and
+         * cancellationOf pointing to the original invoice. CANCELLATIONs
+         * are also possible for CORRECTION documents.
+         *
+         */
         invoiceType: "REGULAR" | "REISSUE" | "CORRECTION" | "CANCELLATION";
         paymentSettings?: MittwaldAPIV2.Components.Schemas.InvoicePaymentSettings;
         pdfId: string;
@@ -11292,6 +13389,15 @@ export declare namespace MittwaldAPIV2 {
          * The ID of the Invoice that is a Reissue of this one.
          */
         reissuedBy?: string;
+        /**
+         * NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.
+         * DENIED: deprecated and not used anymore.
+         * PAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;
+         * for non-negative totals, open at/above total stays CONFIRMED,
+         * otherwise PARTIALLY_PAID, negative OVERPAID; negative totals
+         * mirrored.
+         *
+         */
         status:
           | "NEW"
           | "CONFIRMED"
@@ -11299,7 +13405,13 @@ export declare namespace MittwaldAPIV2 {
           | "PAID"
           | "PARTIALLY_PAID"
           | "OVERPAID";
+        /**
+         * Total including VAT in euro cents (595 means EUR 5.95). Credit and cancellation documents can have negative totals.
+         */
         totalGross: number;
+        /**
+         * Total excluding VAT in euro cents (500 means EUR 5.00).
+         */
         totalNet: number;
         vatId?: string;
         /**
@@ -11343,6 +13455,11 @@ export declare namespace MittwaldAPIV2 {
         method: "debit";
       }
 
+      /**
+       * Payment by invoice rather than direct debit. This payment term is
+       * not returned as a separate field in the public invoice response.
+       *
+       */
       export interface InvoicePaymentSettingsInvoice {
         method: "invoice";
       }
@@ -11374,193 +13491,6 @@ export declare namespace MittwaldAPIV2 {
         salutation: MittwaldAPIV2.Components.Schemas.CommonsSalutation;
         title?: string;
         useFormalTerm?: boolean;
-      }
-
-      export interface LeadfyndrBasicCompany {
-        county: string;
-        employeeCount?: number;
-        foundingYear?: number;
-        salesVolume?: number;
-      }
-
-      export interface LeadfyndrBasicMetrics {
-        co2?: number;
-        contentLoaded?: number;
-        desktop: MittwaldAPIV2.Components.Schemas.LeadfyndrLighthouse;
-        mobile: MittwaldAPIV2.Components.Schemas.LeadfyndrLighthouse;
-        timeToFirstByteMs?: number;
-      }
-
-      export interface LeadfyndrCity {
-        city: string;
-        country: string;
-        county?: string;
-        postCode: string;
-      }
-
-      export interface LeadfyndrContact {
-        address?: {
-          addressPrefix?: string;
-          city?: string;
-          countryCode?: string;
-          houseNumber?: string;
-          street?: string;
-          zip?: string;
-        };
-      }
-
-      export type LeadfyndrDetailCompany =
-        MittwaldAPIV2.Components.Schemas.LeadfyndrBasicCompany & {
-          city: string;
-          companyType: string[];
-          coreProduct: string[];
-          name?: string;
-          phoneNumbers: string[];
-          targetGroup: string[];
-          websiteType: string[];
-        };
-
-      export interface LeadfyndrDetailMetrics {
-        additionalMetrics?: {
-          [k: string]: MittwaldAPIV2.Components.Schemas.LeadfyndrMetric;
-        };
-        basic: MittwaldAPIV2.Components.Schemas.LeadfyndrBasicMetrics;
-      }
-
-      export interface LeadfyndrHoster {
-        mailServer: string[];
-        nameServer: string[];
-        server: string[];
-      }
-
-      export interface LeadfyndrLead {
-        businessFields: string[];
-        company: MittwaldAPIV2.Components.Schemas.LeadfyndrBasicCompany;
-        description: string;
-        hoster: {
-          server: string[];
-        };
-        languages: string[];
-        leadId: string;
-        mainTechnology?: MittwaldAPIV2.Components.Schemas.LeadfyndrTechnology;
-        metrics: MittwaldAPIV2.Components.Schemas.LeadfyndrBasicMetrics;
-        potential: number;
-        scannedAt?: string;
-        screenshot: string;
-        technologies: MittwaldAPIV2.Components.Schemas.LeadfyndrTechnology[];
-      }
-
-      export interface LeadfyndrTariffOptions {
-        nextUnlockRenewalDate?: string;
-        reservation: {
-          available: number;
-          tariffLimit: number;
-          used: number;
-        };
-        unlocked: {
-          available: number;
-          tariffLimit: number;
-          used: number;
-        };
-      }
-
-      export interface LeadfyndrLeadsExport {
-        customerId: string;
-        exportId: string;
-        exportedAt: string;
-        exportedBy?: MittwaldAPIV2.Components.Schemas.LeadfyndrLeadsExportExporter;
-        /**
-         * The number of leads included in the export.
-         */
-        leadCount: number;
-      }
-
-      export interface LeadfyndrLeadsExportExporter {
-        avatarRefId?: string;
-        person?: {
-          firstName: string;
-          lastName: string;
-        };
-        userId: string;
-      }
-
-      export interface LeadfyndrLighthouse {
-        accessibility?: number;
-        bestPractice?: number;
-        cumulativeLayoutShift?: number;
-        firstContentfulPaint?: number;
-        largestContentfulPaint?: number;
-        performance?: number;
-        seo?: number;
-        totalBlockingTime?: number;
-      }
-
-      export interface LeadfyndrMetric {
-        category: string;
-        name: string;
-        score?: number;
-        unit?: string;
-        value?: number;
-      }
-
-      export interface LeadfyndrProfileRequest {
-        createdOn: string;
-        customerId: string;
-        domain: string;
-        profileId: string;
-        requestedBy: MittwaldAPIV2.Components.Schemas.LeadfyndrUser;
-        resultOn?: string;
-        status:
-          "AUTOTEST_INIT" | "MANUAL_VERIFICATION" | "REJECTED" | "APPROVED";
-      }
-
-      export interface LeadfyndrProfile {
-        approvedOn: string;
-        customerId: string;
-        disabledOn?: string;
-        domain: string;
-      }
-
-      export interface LeadfyndrSocialMedia {
-        network: string;
-        url: string;
-      }
-
-      export interface LeadfyndrTechnology {
-        categories?: {
-          name: string;
-          parentCategories?: string[];
-          priority: number;
-        }[];
-        categoryPriority: number;
-        name: string;
-        version?: string;
-      }
-
-      export interface LeadfyndrUnlockedLead {
-        actualUrl: string;
-        businessFields: string[];
-        company: MittwaldAPIV2.Components.Schemas.LeadfyndrDetailCompany;
-        contact: MittwaldAPIV2.Components.Schemas.LeadfyndrContact;
-        description: string;
-        domain: string;
-        hoster: MittwaldAPIV2.Components.Schemas.LeadfyndrHoster;
-        languages: string[];
-        leadId: string;
-        mainTechnology?: MittwaldAPIV2.Components.Schemas.LeadfyndrTechnology;
-        metrics: MittwaldAPIV2.Components.Schemas.LeadfyndrDetailMetrics;
-        potential: number;
-        reservationAllowed?: boolean;
-        reservedAt?: string;
-        scannedAt?: string;
-        screenshot: string;
-        socialMedia: MittwaldAPIV2.Components.Schemas.LeadfyndrSocialMedia[];
-        technologies: MittwaldAPIV2.Components.Schemas.LeadfyndrTechnology[];
-        unlockedAt: string;
-      }
-
-      export interface LeadfyndrUser {
-        userId: string;
       }
 
       export interface LicenseAppVersionMeta {
@@ -11676,6 +13606,10 @@ export declare namespace MittwaldAPIV2 {
         isBackupInProgress: boolean;
         isCatchAll: boolean;
         mailbox?: {
+          /**
+           * Whether logging in to the mailbox is disabled.
+           */
+          authenticationDisabled: boolean;
           mailsystemSettings: MittwaldAPIV2.Components.Schemas.MailMailsystemSettings;
           name: string;
           passwordUpdatedAt: string;
@@ -11900,6 +13834,9 @@ export declare namespace MittwaldAPIV2 {
         extensionId: string;
         extensionInstanceId: string;
         parentCustomerId: string;
+        pricingDetails?: MittwaldAPIV2.Components.Schemas.MarketplacePricePlanDetails;
+        projectId?: string;
+        variantKey?: string;
       }
 
       export type MembershipCustomerInheritedRoles =
@@ -11918,6 +13855,10 @@ export declare namespace MittwaldAPIV2 {
          * Name of the Customer the user is invited to.
          */
         customerName: string;
+        /**
+         * Time the invite expires at; it can be accepted until then. Resending the invite mail extends it.
+         */
+        expiresAt?: string;
         /**
          * ID of the CustomerInvite.
          */
@@ -11948,9 +13889,13 @@ export declare namespace MittwaldAPIV2 {
          */
         customerId: string;
         /**
-         * Email used by the invited user.
+         * Mail address of the user. If `emailHidden` is true, this is the placeholder `hidden@contact-details.invalid`: only members of the customer and mittwald employees see member mail addresses.
          */
         email: string;
+        /**
+         * True if `email` is a placeholder because the caller may not see the mail address of this member.
+         */
+        emailHidden?: boolean;
         /**
          * Time the CustomerMembership should expire at.
          */
@@ -11976,9 +13921,13 @@ export declare namespace MittwaldAPIV2 {
          */
         memberSince?: string;
         /**
-         * MFA activated by the user.
+         * Whether the user has MFA activated. If `mfaHidden` is true, this is `false` and does not reflect the user's MFA status: only owners of the customer see it.
          */
         mfa: boolean;
+        /**
+         * True if `mfa` is a placeholder because the caller may not see the MFA status of this member.
+         */
+        mfaHidden?: boolean;
         role: MittwaldAPIV2.Components.Schemas.MembershipCustomerRoles;
         /**
          * ID of the user the CustomerMembership is for.
@@ -11991,7 +13940,8 @@ export declare namespace MittwaldAPIV2 {
 
       export interface MembershipInviteInformation {
         /**
-         * Token for authentication purposes.
+         * @deprecated
+         * No longer returned; the token reaches the invitee by mail only.
          */
         invitationToken?: string;
         /**
@@ -12005,6 +13955,10 @@ export declare namespace MittwaldAPIV2 {
          * Reference to the Project's avatar.
          */
         avatarRefId?: string;
+        /**
+         * Time the invite expires at; it can be accepted until then. Resending the invite mail extends it.
+         */
+        expiresAt?: string;
         /**
          * ID of the ProjectInvite.
          */
@@ -12039,9 +13993,13 @@ export declare namespace MittwaldAPIV2 {
          */
         avatarRef?: string;
         /**
-         * Email used by the invited user.
+         * Mail address of the user. If `emailHidden` is true, this is the placeholder `hidden@contact-details.invalid`: only owners of the project and mittwald employees see member mail addresses.
          */
         email: string;
+        /**
+         * True if `email` is a placeholder because the caller may not see the mail address of this member.
+         */
+        emailHidden?: boolean;
         /**
          * Time the ProjectMembership should expire at.
          */
@@ -12071,9 +14029,13 @@ export declare namespace MittwaldAPIV2 {
          */
         memberSince?: string;
         /**
-         * MFA activated by the user.
+         * Whether the user has MFA activated. If `mfaHidden` is true, this is `false` and does not reflect the user's MFA status: only owners of the project see it.
          */
         mfa: boolean;
+        /**
+         * True if `mfa` is a placeholder because the caller may not see the MFA status of this member.
+         */
+        mfaHidden?: boolean;
         /**
          * ID of the Project the membership is for.
          */
@@ -12087,6 +14049,44 @@ export declare namespace MittwaldAPIV2 {
 
       export type MembershipProjectRoles =
         "notset" | "owner" | "emailadmin" | "external";
+
+      export type MessagingArchivedMailDetail =
+        MittwaldAPIV2.Components.Schemas.MessagingArchivedMail & {
+          /**
+           * The text part of the mail, or its HTML part as text with the link targets in brackets. The archive keeps neither HTML nor attachments. Empty if the mail has no text.
+           */
+          plainText: string;
+          recipients: MittwaldAPIV2.Components.Schemas.MessagingArchivedMailRecipient[];
+        };
+
+      export interface MessagingArchivedMailRecipient {
+        /**
+         * Lower case.
+         */
+        address: string;
+        header: "to" | "cc";
+      }
+
+      /**
+       * A mail mittwald sent, as Mailpit forwarded a copy of it to the mail archive.
+       */
+      export interface MessagingArchivedMail {
+        archivedMailId: string;
+        fromAddress: string;
+        /**
+         * Only for mails of the messaging-service, e.g. `massmailing/default`.
+         */
+        messageType?: string;
+        /**
+         * When the archive received the copy, about when the mail was sent.
+         */
+        receivedAt: string;
+        /**
+         * The `Date` header of the mail; missing if the mail has none.
+         */
+        sentAt?: string;
+        subject: string;
+      }
 
       export interface MessagingAggregateReference {
         aggregate: string;
@@ -12128,6 +14128,23 @@ export declare namespace MittwaldAPIV2 {
                 editable: boolean;
               };
               frontendNotification: {
+                active: boolean;
+                editable: boolean;
+              };
+            };
+          };
+        };
+      }
+
+      export interface MessagingUserSettingsOverrides {
+        messageTypes: {
+          [k: string]: {
+            channels: {
+              email?: {
+                active: boolean;
+                editable: boolean;
+              };
+              frontendNotification?: {
                 active: boolean;
                 editable: boolean;
               };
@@ -12185,7 +14202,7 @@ export declare namespace MittwaldAPIV2 {
         customerId: string;
         dueDate?: string;
         /**
-         * Invoicing period in months
+         * Invoicing period in months. A value of 0 means no invoicing period is specified on the order, not a free order or a monthly invoicing period. Recurring prices are monthly amounts, not totals for this period.
          */
         invoicingPeriod: number;
         items: MittwaldAPIV2.Components.Schemas.OrderOrderItem[];
@@ -12266,17 +14283,29 @@ export declare namespace MittwaldAPIV2 {
         useFreeTrial?: boolean;
       }
 
+      /**
+       * @deprecated
+       * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
+       */
       export interface OrderLeadFyndrOrderPreview {
         reservationLimit: number;
         unlockLimit: number;
       }
 
+      /**
+       * @deprecated
+       * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
+       */
       export interface OrderLeadFyndrOrder {
         customerId: string;
         reservationLimit: number;
         unlockLimit: number;
       }
 
+      /**
+       * @deprecated
+       * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
+       */
       export interface OrderLeadFyndrTariffChange {
         contractId: string;
         reservationLimit: number;
@@ -12316,8 +14345,17 @@ export declare namespace MittwaldAPIV2 {
       }
 
       export interface OrderMailArchiveOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR), including any additional storage.
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
@@ -12340,6 +14378,9 @@ export declare namespace MittwaldAPIV2 {
         isInclusive: boolean;
         orderItemId: string;
         predefinedDomainAggregateId?: string;
+        /**
+         * Net unit price in euro cents (EUR), so 2100 means EUR 21.00. Recurring articles are priced per month, independently of invoicingPeriod; non-recurring articles are priced once.
+         */
         price: number;
         reference?: MittwaldAPIV2.Components.Schemas.OrderReference;
       }
@@ -12354,10 +14395,16 @@ export declare namespace MittwaldAPIV2 {
         "NEW" | "CONFIRMED" | "REJECTED" | "ABORTED" | "EXECUTED";
 
       export interface OrderOrderSummary {
+        /**
+         * Total non-recurring one-time net price in euro cents (EUR), including item quantities.
+         */
         nonRecurring: number;
+        /**
+         * Total recurring net price per month in euro cents (EUR), including item quantities, independently of invoicingPeriod.
+         */
         recurring: number;
         /**
-         * The total price of the order
+         * Total net price in euro cents (EUR), so 2100 means EUR 21.00. Sum of recurring monthly prices and non-recurring one-time prices, including item quantities, not an invoice total.
          */
         summary: number;
       }
@@ -12365,14 +14412,27 @@ export declare namespace MittwaldAPIV2 {
       export type OrderOrderType = "NEW_ORDER" | "CONTRACT_CHANGE";
 
       export interface OrderAIHostingOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
+      /**
+       * @deprecated
+       * LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
+       */
       export interface OrderLeadFyndrOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
       export interface OrderLicenseOrderPreviewResponse {
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -12381,21 +14441,48 @@ export declare namespace MittwaldAPIV2 {
          * Contract duration in months.
          */
         domainContractDuration: number;
+        /**
+         * Net domain price in euro cents (EUR) for domainContractDuration months, not per month.
+         */
         domainPrice: number;
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Total net price in euro cents (EUR), including the domain price for domainContractDuration months and the one-time setup fee.
+         */
         totalPrice: number;
       }
 
       export interface OrderExternalCertificateOrderPreviewResponse {
+        /**
+         * One-time net setup fee in euro cents (EUR).
+         */
         feePrice: number;
+        /**
+         * Recurring net price per month in euro cents (EUR).
+         */
         recurringPrice: number;
+        /**
+         * Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total.
+         */
         totalPrice: number;
       }
 
       export interface OrderHostingOrderPreviewResponse {
+        /**
+         * Net machine type price per month in euro cents (EUR).
+         */
         machineTypePrice: number;
         possibleFreeTrialDays?: number;
+        /**
+         * Net storage price per month in euro cents (EUR).
+         */
         storagePrice: number;
+        /**
+         * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+         */
         totalPrice: number;
       }
 
@@ -13238,11 +15325,9 @@ export declare namespace MittwaldAPIV2 {
         changes: {
           after?: {
             description: string;
-            storage: string;
           };
           before?: {
             description: string | null;
-            storage: string | null;
           };
         };
         name: "container.stack-created";
@@ -13274,6 +15359,10 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
+      /**
+       * @deprecated
+       * No longer returned. The stack's storage is an internal detail.
+       */
       export interface ActivitylogContainerStackStorageUpdated {
         changes: {
           after?: {
@@ -13529,14 +15618,37 @@ export declare namespace MittwaldAPIV2 {
         changes: {
           after?: {
             notificationEmailConfigured: boolean;
+            notificationEmailVerificationPending?: boolean;
           };
           before?: {
             notificationEmailConfigured: boolean | null;
+            notificationEmailVerificationPending?: boolean | null;
           };
         };
         name:
           | "cronjob.notification-email-updated"
-          | "cronjob.notification-email-removed";
+          | "cronjob.notification-email-removed"
+          | "cronjob.notification-email-verified";
+        parameters: {
+          appInstallation?: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
+          container?: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
+          description: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
+          name: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
+        };
+      }
+
+      export interface ActivitylogCronjobNotificationEmailVerificationUpdated {
+        changes: {
+          after?: {
+            notificationEmailVerificationPending: boolean;
+          };
+          before?: {
+            notificationEmailVerificationPending: boolean | null;
+          };
+        };
+        name:
+          | "cronjob.notification-email-verification-requested"
+          | "cronjob.notification-email-verification-cancelled";
         parameters: {
           appInstallation?: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
           container?: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
@@ -14149,6 +16261,48 @@ export declare namespace MittwaldAPIV2 {
         };
       }
 
+      export interface ActivitylogSignupScopedTokenCreated {
+        changes: {
+          after?: {
+            description: string;
+            expiresAt: string | null;
+            scopes: string[];
+          };
+          before?: {
+            description: string | null;
+            expiresAt: string | null;
+            scopes: string[] | null;
+          };
+        };
+        name: "signup.scoped-token-created";
+        parameters: {
+          description: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
+        };
+      }
+
+      export interface ActivitylogSignupScopedTokenDescriptionUpdated {
+        changes: {
+          after?: {
+            description: string;
+          };
+          before?: {
+            description: string | null;
+          };
+        };
+        name: "signup.scoped-token-description-updated";
+        parameters: {
+          description: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
+        };
+      }
+
+      export interface ActivitylogSignupScopedTokenRevoked {
+        changes: {};
+        name: "signup.scoped-token-revoked" | "signup.scoped-token-expired";
+        parameters: {
+          description: MittwaldAPIV2.Components.Schemas.ActivitylogParameterProperty;
+        };
+      }
+
       export interface ActivitylogSshUserActiveUpdated {
         changes: {
           after?: {
@@ -14335,11 +16489,19 @@ export declare namespace MittwaldAPIV2 {
 
       export interface ProjectFilesystemDirectoryListing {
         absolutePath: string;
+        /**
+         * The last status change of the entry's inode (ctime), in UTC. Not set when the file system cannot report it.
+         */
+        changedAt?: string;
         isDirectory?: boolean;
         isExecutable?: boolean;
         isFile?: boolean;
         isSymlink?: boolean;
         items?: MittwaldAPIV2.Components.Schemas.ProjectFilesystemDirectoryListing[];
+        /**
+         * The last modification time of the entry's content (mtime), in UTC.
+         */
+        modifiedAt?: string;
         name: string;
         size: number;
         target?: string;
@@ -14415,6 +16577,7 @@ export declare namespace MittwaldAPIV2 {
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobConcurrencyPolicyUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobAlertThresholdUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobNotificationEmailUpdated
+          | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobNotificationEmailVerificationUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobActiveUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobDeleted
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobExecution
@@ -14469,8 +16632,28 @@ export declare namespace MittwaldAPIV2 {
           | MittwaldAPIV2.Components.Schemas.ActivitylogBackupScheduleIntervalUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogBackupScheduleTtlUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogBackupDeleted
+          | MittwaldAPIV2.Components.Schemas.ActivitylogSignupScopedTokenCreated
+          | MittwaldAPIV2.Components.Schemas.ActivitylogSignupScopedTokenDescriptionUpdated
+          | MittwaldAPIV2.Components.Schemas.ActivitylogSignupScopedTokenRevoked
           | MittwaldAPIV2.Components.Schemas.ActivitylogGenericAction;
         aggregate: MittwaldAPIV2.Components.Schemas.ActivitylogAggregateReference;
+        credential?: {
+          /**
+           * Last known name of the API token, including removed or expired tokens.
+           */
+          apiTokenName?: string;
+          id: string;
+          kind:
+            | "unknown"
+            | "userSession"
+            | "apiToken"
+            | "scopedToken"
+            | "extensionInstance"
+            | "extensionSession"
+            | "serviceToken"
+            | "atrek"
+            | "classicIdentity";
+        } | null;
         dateTime: string;
         /**
          * Null or empty object. If set, the action was executed by an mittwald employee.
@@ -14478,7 +16661,15 @@ export declare namespace MittwaldAPIV2 {
         impersonator?: {};
         user?: {
           id: string;
-          type: "user" | "extension";
+          /**
+           * Description of the project API token. Only set for `scopedToken`.
+           */
+          name?: string;
+          /**
+           * `scopedToken` is a project API token acting as itself; its `id` is the token's ID.
+           *
+           */
+          type: "user" | "extension" | "scopedToken";
         };
       }
 
@@ -14637,7 +16828,7 @@ export declare namespace MittwaldAPIV2 {
         visitors: number;
       }
 
-      export interface DirectusDomain {
+      export interface RedirectusDomain {
         /**
          * The authcode of the domain. Leave empty when mittwald can generate a authcode on its own
          */
@@ -14649,7 +16840,7 @@ export declare namespace MittwaldAPIV2 {
         name: string;
       }
 
-      export interface DirectusEmailInbox {
+      export interface RedirectusEmailInbox {
         email: string;
         password: string;
       }
@@ -14750,6 +16941,9 @@ export declare namespace MittwaldAPIV2 {
          */
         publicKeys?: MittwaldAPIV2.Components.Schemas.SshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name, generated with an `sftp-` prefix and unique among live users. Clients log in as `<userName>@<projectShortId>` against `ssh.<clusterId>.<clusterDomain>` on port 22, with the project's `shortId`, `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}`.
+         */
         userName: string;
       }
 
@@ -14772,6 +16966,9 @@ export declare namespace MittwaldAPIV2 {
          */
         publicKeys?: MittwaldAPIV2.Components.Schemas.SshuserPublicKey[];
         updatedAt?: string;
+        /**
+         * Login name. Clients connect as `<userName>@<targetShortId>` to `ssh.<clusterId>.<clusterDomain>` on port 22; the target is an app installation's short ID (project host) or a running container's short ID. Project SSH users get a generated name with an `ssh-` prefix, signup SSH users use their signup e-mail address.
+         */
         userName: string;
       }
 
@@ -14822,7 +17019,8 @@ export declare namespace MittwaldAPIV2 {
           | "private_key_not_rsa"
           | "private_key_mismatch"
           | "unknown_cloudflare_error"
-          | "unknown";
+          | "unknown"
+          | "private_key_is_certificate";
       }
 
       export interface SslCertificateRequest {
@@ -14998,6 +17196,62 @@ export declare namespace MittwaldAPIV2 {
         statisticCategories?: MittwaldAPIV2.Components.Schemas.StoragespaceStatisticsCategory[];
       }
 
+      export interface UsagemetricsGetProjectUsageBreakdownResponse {
+        /**
+         * Usage of all apps relative to the applicable limit.
+         */
+        apps: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+        /**
+         * Usage per container relative to the applicable limit, labeled with `stack` and `container`.
+         */
+        containers: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+        /**
+         * Usage of all databases relative to the applicable limit; empty for projects on a dedicated server or proSpace lite.
+         */
+        databases: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+      }
+
+      export interface UsagemetricsGetServerUsageBreakdownResponse {
+        /**
+         * Absolute database usage (CPU seconds per second or memory bytes), labeled with `database_type` and `database_version`.
+         */
+        databases: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+        /**
+         * Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes).
+         */
+        limit: number;
+        /**
+         * Usage per project relative to the server limit, labeled with `project`.
+         */
+        projects: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+      }
+
+      export interface UsagemetricsGetUsageResponse {
+        /**
+         * Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes). Only returned for server usage; absent for project usage and when the server has no limit at that time.
+         */
+        limit?: number;
+        /**
+         * Usage relative to the applicable limit (1 = 100 %).
+         */
+        series: MittwaldAPIV2.Components.Schemas.UsagemetricsSeries[];
+      }
+
+      export interface UsagemetricsSample {
+        time: string;
+        value: number;
+      }
+
+      export interface UsagemetricsSeries {
+        /**
+         * Labels identifying the series within its group, for example `stack` and `container`; empty for an aggregated series.
+         */
+        labels: {
+          [k: string]: string;
+        };
+        samples: MittwaldAPIV2.Components.Schemas.UsagemetricsSample[];
+      }
+
       export interface SignupAccount {
         email?: string;
         /**
@@ -15056,6 +17310,322 @@ export declare namespace MittwaldAPIV2 {
         description?: string;
         humanReadableName: string;
         id: string;
+      }
+
+      /**
+       * A passkey assertion: the result of `navigator.credentials.get()` serialized with
+       * [`credential.toJSON()`](https://www.w3.org/TR/webauthn-3/#dom-publickeycredential-tojson), as WebAuthn Level 3
+       * [`AuthenticationResponseJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticationresponsejson). Send it
+       * unchanged. Binary values are base64url-encoded without padding.
+       *
+       */
+      export interface SignupPasskeyAuthenticationResponse {
+        /**
+         * `platform` or `cross-platform`, if the browser reports it.
+         */
+        authenticatorAttachment?: string;
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticationExtensionsClientOutputsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticationextensionsclientoutputsjson).
+         *
+         */
+        clientExtensionResults: {};
+        /**
+         * The credential id, base64url-encoded without padding.
+         */
+        id: string;
+        /**
+         * The credential id, base64url-encoded without padding (same value as `id`).
+         */
+        rawId: string;
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticatorAssertionResponseJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticatorassertionresponsejson).
+         *
+         */
+        response: {
+          /**
+           * The authenticator data, base64url-encoded without padding.
+           */
+          authenticatorData: string;
+          /**
+           * The client data (type, challenge, origin) as JSON, base64url-encoded without padding.
+           */
+          clientDataJSON: string;
+          /**
+           * The assertion signature, base64url-encoded without padding.
+           */
+          signature: string;
+          /**
+           * The `user.id` of the registration, base64url-encoded without padding. The passkey login
+           * (`POST /authenticate-passkey`) takes the user from it.
+           *
+           */
+          userHandle?: string;
+        };
+        /**
+         * The credential type, always `public-key`.
+         */
+        type: string;
+      }
+
+      /**
+       * A challenge for signing in or confirming an action with a passkey. Run `navigator.credentials.get()` with
+       * `options` and send `challengeId` together with the resulting `credential.toJSON()`. The challenge can be used
+       * once.
+       *
+       */
+      export interface SignupPasskeyChallenge {
+        challengeId: string;
+        options: MittwaldAPIV2.Components.Schemas.SignupPasskeyRequestOptions;
+      }
+
+      /**
+       * Options for registering a passkey, as WebAuthn Level 3
+       * [`PublicKeyCredentialCreationOptionsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialcreationoptionsjson).
+       * Pass the object unchanged to
+       * [`PublicKeyCredential.parseCreationOptionsFromJSON()`](https://www.w3.org/TR/webauthn-3/#sctn-parseCreationOptionsFromJSON)
+       * and the result as `publicKey` to `navigator.credentials.create()`. Send the resulting credential back as
+       * [`credential.toJSON()`](https://www.w3.org/TR/webauthn-3/#dom-publickeycredential-tojson) together with the
+       * `challengeId` the options came with. Binary values are base64url-encoded without padding.
+       *
+       */
+      export interface SignupPasskeyCreationOptions {
+        /**
+         * Always `none`; the API does not check which authenticator model created the passkey.
+         */
+        attestation: string;
+        /**
+         * Not set by this API.
+         */
+        attestationFormats?: string[];
+        /**
+         * Always a discoverable credential (`residentKey: required`) with user verification
+         * (`userVerification: required`); no `authenticatorAttachment`, so the browser also offers other devices
+         * (QR code).
+         *
+         */
+        authenticatorSelection: {
+          authenticatorAttachment?: string;
+          requireResidentKey?: boolean;
+          residentKey?: string;
+          userVerification?: string;
+        };
+        /**
+         * 32 random bytes, base64url-encoded without padding. Can be used once.
+         */
+        challenge: string;
+        /**
+         * The passkeys the user already has for this relying party; the authenticator does not register them again.
+         */
+        excludeCredentials: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredentialDescriptor[];
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticationExtensionsClientInputsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticationextensionsclientinputsjson).
+         *
+         */
+        extensions?: {};
+        /**
+         * Hints for the browser which authenticator to offer. Not set by this API.
+         */
+        hints?: string[];
+        /**
+         * The accepted key types, ES256 (`-7`) and RS256 (`-257`).
+         */
+        pubKeyCredParams: {
+          /**
+           * A COSE algorithm identifier.
+           */
+          alg: number;
+          /**
+           * Always `public-key`.
+           */
+          type: string;
+        }[];
+        /**
+         * The relying party, selected from the `Origin` header of the request that created the challenge.
+         */
+        rp: {
+          id: string;
+          name: string;
+        };
+        /**
+         * Milliseconds until the challenge expires.
+         */
+        timeout: number;
+        /**
+         * The user the passkey is created for, as WebAuthn Level 3
+         * [`PublicKeyCredentialUserEntityJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialuserentityjson).
+         *
+         */
+        user: {
+          /**
+           * First and last name of the user, or the email address if both are empty.
+           */
+          displayName: string;
+          /**
+           * The UTF-8 bytes of the user id, base64url-encoded without padding. A passkey login returns it as
+           * `response.userHandle`.
+           *
+           */
+          id: string;
+          /**
+           * The verified email address of the user.
+           */
+          name: string;
+        };
+      }
+
+      /**
+       * A passkey assertion that proves the second factor. `challengeId` comes from `POST /users/self/passkey-challenges`
+       * (or from `passkeyChallenge` of `POST /authenticate` for `POST /authenticate-mfa`), `credential` is the
+       * `credential.toJSON()` of the `navigator.credentials.get()` call with its `options`.
+       *
+       */
+      export interface SignupPasskeyCredential {
+        challengeId: string;
+        credential: MittwaldAPIV2.Components.Schemas.SignupPasskeyAuthenticationResponse;
+      }
+
+      /**
+       * A passkey of the user, as WebAuthn Level 3
+       * [`PublicKeyCredentialDescriptorJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialdescriptorjson).
+       *
+       */
+      export interface SignupPasskeyCredentialDescriptor {
+        /**
+         * The credential id, base64url-encoded without padding.
+         */
+        id: string;
+        /**
+         * How the browser can reach the authenticator, as reported at registration (`internal`, `hybrid`, `usb`,
+         * `nfc`, `ble`, `smart-card`).
+         *
+         */
+        transports?: string[];
+        /**
+         * The credential type, always `public-key`.
+         */
+        type: string;
+      }
+
+      /**
+       * A challenge for registering a passkey. Run `navigator.credentials.create()` with `options` and send
+       * `challengeId` together with the resulting `credential.toJSON()` to `POST /users/self/passkeys`. The challenge
+       * can be used once.
+       *
+       */
+      export interface SignupPasskeyRegistrationChallenge {
+        challengeId: string;
+        options: MittwaldAPIV2.Components.Schemas.SignupPasskeyCreationOptions;
+      }
+
+      /**
+       * A new passkey: the result of `navigator.credentials.create()` serialized with
+       * [`credential.toJSON()`](https://www.w3.org/TR/webauthn-3/#dom-publickeycredential-tojson), as WebAuthn Level 3
+       * [`RegistrationResponseJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-registrationresponsejson). Send it
+       * unchanged. Binary values are base64url-encoded without padding.
+       *
+       */
+      export interface SignupPasskeyRegistrationResponse {
+        /**
+         * `platform` or `cross-platform`, if the browser reports it.
+         */
+        authenticatorAttachment?: string;
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticationExtensionsClientOutputsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticationextensionsclientoutputsjson).
+         *
+         */
+        clientExtensionResults: {};
+        /**
+         * The credential id, base64url-encoded without padding.
+         */
+        id: string;
+        /**
+         * The credential id, base64url-encoded without padding (same value as `id`).
+         */
+        rawId: string;
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticatorAttestationResponseJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticatorattestationresponsejson).
+         *
+         */
+        response: {
+          /**
+           * The CBOR attestation object, base64url-encoded without padding.
+           */
+          attestationObject: string;
+          /**
+           * The authenticator data, base64url-encoded without padding.
+           */
+          authenticatorData: string;
+          /**
+           * The client data (type, challenge, origin) as JSON, base64url-encoded without padding.
+           */
+          clientDataJSON: string;
+          /**
+           * The public key as DER `SubjectPublicKeyInfo`, base64url-encoded without padding, if the browser knows the algorithm.
+           */
+          publicKey?: string;
+          /**
+           * The COSE algorithm identifier of the key.
+           */
+          publicKeyAlgorithm: number;
+          /**
+           * How the browser can reach the authenticator (`internal`, `hybrid`, `usb`, `nfc`, `ble`, `smart-card`).
+           */
+          transports: string[];
+        };
+        /**
+         * The credential type, always `public-key`.
+         */
+        type: string;
+      }
+
+      /**
+       * Options for signing in with a passkey, as WebAuthn Level 3
+       * [`PublicKeyCredentialRequestOptionsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialrequestoptionsjson).
+       * Pass the object unchanged to
+       * [`PublicKeyCredential.parseRequestOptionsFromJSON()`](https://www.w3.org/TR/webauthn-3/#sctn-parseRequestOptionsFromJSON)
+       * and the result as `publicKey` to `navigator.credentials.get()`. Send the resulting credential back as
+       * [`credential.toJSON()`](https://www.w3.org/TR/webauthn-3/#dom-publickeycredential-tojson) together with the
+       * `challengeId` the options came with. Binary values are base64url-encoded without padding.
+       *
+       */
+      export interface SignupPasskeyRequestOptions {
+        /**
+         * The passkeys of the user for this relying party. Empty for the passkey login, so the browser offers every
+         * passkey it has for the relying party.
+         *
+         */
+        allowCredentials: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredentialDescriptor[];
+        /**
+         * 32 random bytes, base64url-encoded without padding. Can be used once.
+         */
+        challenge: string;
+        /**
+         * WebAuthn Level 3
+         * [`AuthenticationExtensionsClientInputsJSON`](https://www.w3.org/TR/webauthn-3/#dictdef-authenticationextensionsclientinputsjson).
+         *
+         */
+        extensions?: {};
+        /**
+         * Hints for the browser which authenticator to offer. Not set by this API.
+         */
+        hints?: string[];
+        /**
+         * The relying party, selected from the `Origin` header of the request that created the challenge.
+         */
+        rpId: string;
+        /**
+         * Milliseconds until the challenge expires.
+         */
+        timeout: number;
+        /**
+         * Always `required`; the authenticator has to verify the user (biometrics or device PIN).
+         */
+        userVerification: string;
       }
 
       export interface SignupProfile {
@@ -15260,6 +17830,14 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       */
+      export interface ContractPendingPriceChange {
+        newArticles: MittwaldAPIV2.Components.Schemas.ContractArticle[];
+        targetDate: string;
+      }
 
       export interface CommonsAddress {
         street: string;
@@ -15693,6 +18271,10 @@ export declare namespace MittwaldAPIV2 {
             name: string;
             planId: string;
             projectId?: string;
+            /**
+             * Optional token limit for this key alone, for the plan's billing period. Without it the key shares the plan's limit with every other key. The sum of all key limits may exceed the plan's limit; the plan's limit always applies on top.
+             */
+            tokenLimit?: number;
           }
 
           export type Header = {};
@@ -15965,6 +18547,10 @@ export declare namespace MittwaldAPIV2 {
             createWebuiContainer?: boolean;
             name?: string;
             projectId?: string;
+            /**
+             * The key's own token limit for the plan's billing period. 0 removes an existing limit, so the key shares the plan's limit again. Settable on the customer route only.
+             */
+            tokenLimit?: number;
           }
 
           export type Header = {};
@@ -16380,7 +18966,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d. Omit to invalidate the old secret immediately.
+             * How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d, at most 7d. Omit to invalidate the old secret immediately.
              */
             gracePeriod?: string;
           }
@@ -17342,7 +19928,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d. Omit to invalidate the old secret immediately.
+             * How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d, at most 7d. Omit to invalidate the old secret immediately.
              */
             gracePeriod?: string;
           }
@@ -17504,6 +20090,328 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2AissistantChatsChatId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            chatId: string;
+          };
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.AissistantChat;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Put {
+        namespace Parameters {
+          export type Path = {
+            chatId: string;
+          };
+
+          export type RequestBody =
+            MittwaldAPIV2.Components.Schemas.AissistantSaveChatRequest;
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.AissistantSaveChatResponse;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $413 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            chatId: string;
+          };
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2AissistantChats {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.AissistantChatList;
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2AissistantChatsChatIdActionsRun {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            chatId: string;
+          };
+
+          export type RequestBody =
+            MittwaldAPIV2.Components.Schemas.AissistantRunInput;
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type TextEventStream = string;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                | MittwaldAPIV2.Components.Schemas.CommonsError
+                | {
+                    message: string;
+                  };
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $413 {
+            namespace Content {
+              export interface ApplicationJson {
+                message: string;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $504 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -17783,6 +20691,14 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             appVersionId?: string;
+            /**
+             * Enabling automatic updates may first update the AppInstallation to the newest permitted app version.
+             */
+            autoUpdatesActivated?: boolean;
+            /**
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             *
+             */
             customDocumentRoot?: string;
             /**
              * Desired changes to the databases linked to this AppInstallation, keyed by
@@ -17835,6 +20751,14 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.AppAppInstallation;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -17924,6 +20848,14 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             appVersionId?: string;
+            /**
+             * Enabling automatic updates may first update the AppInstallation to the newest permitted app version.
+             */
+            autoUpdatesActivated?: boolean;
+            /**
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             *
+             */
             customDocumentRoot?: string;
             /**
              * Desired changes to the databases linked to this AppInstallation, keyed by
@@ -18487,7 +21419,10 @@ export declare namespace MittwaldAPIV2 {
                 k: string
               ]: MittwaldAPIV2.Components.Schemas.AppDesiredSystemSoftware;
             };
-            updatePolicy: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            updatePolicy?: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            /**
+             * Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme.
+             */
             userInputs: MittwaldAPIV2.Components.Schemas.AppSavedUserInput[];
           }
 
@@ -18567,7 +21502,10 @@ export declare namespace MittwaldAPIV2 {
                 k: string
               ]: MittwaldAPIV2.Components.Schemas.AppDesiredSystemSoftware;
             };
-            updatePolicy: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            updatePolicy?: MittwaldAPIV2.Components.Schemas.AppAppUpdatePolicy;
+            /**
+             * Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme.
+             */
             userInputs: MittwaldAPIV2.Components.Schemas.AppSavedUserInput[];
           }
 
@@ -19456,7 +22394,7 @@ export declare namespace MittwaldAPIV2 {
              */
             format: "tar" | "zip";
             /**
-             * Password to use to protect the archive.
+             * Password to use to protect the archive. A password the leaked-password check reports as leaked is rejected; the check is best effort.
              */
             password?: string;
           }
@@ -20973,15 +23911,18 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * A set of containers that should be started in this stack. The key is relevant for
-             * network connectivity between containers, because you can use it as DNS name to
-             * resolve this containers from other containers running in the same project (or from
-             * managed apps running in the same project).
+             * A set of containers that should be started in this stack. The key is the service name,
+             * which is relevant for network connectivity: containers of the same stack can resolve a
+             * container by its service name alone, and managed apps in the same project can resolve it as
+             * `<serviceName>.<prefix>`, where `<prefix>` is the stack's `prefix`. Containers of other
+             * stacks cannot communicate with it.
              *
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -20990,9 +23931,11 @@ export declare namespace MittwaldAPIV2 {
               ]: MittwaldAPIV2.Components.Schemas.ContainerServiceDeclareRequest;
             };
             /**
-             * A set of named volumes that should be created for this stack. Removing a volume
-             * from this set will not delete the volume (for safety), but only detach it from the
-             * stack. To delete a volume, use the `DELETE /stacks/{stackId}/volumes/{volumeId}` endpoint.
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
+             * volumes are created. Volumes are never removed by this request (for safety): a volume that is
+             * left out stays part of the stack and keeps its data. To delete a volume, use the
+             * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
              *
              */
             volumes?: {
@@ -21146,15 +24089,18 @@ export declare namespace MittwaldAPIV2 {
              */
             description?: string;
             /**
-             * A set of containers that should be started in this stack. The key is relevant for
-             * network connectivity between containers, because you can use it as DNS name to
-             * resolve this containers from other containers running in the same project (or from
-             * managed apps running in the same project).
+             * A set of containers that should be started in this stack. The key is the service name,
+             * which is relevant for network connectivity: containers of the same stack can resolve a
+             * container by its service name alone, and managed apps in the same project can resolve it as
+             * `<serviceName>.<prefix>`, where `<prefix>` is the stack's `prefix`. Containers of other
+             * stacks cannot communicate with it.
              *
              * To **delete** an existing container from a stack using a `PUT` request, simply omit
              * it from the request body. Using a `PATCH` request, set it to an empty object `{}`.
              *
-             * Keys must be strings of max 63 characters.
+             * Keys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:
+             * service names are stored in lowercase, a key that differs from an existing service name only in
+             * case refers to that service, and two keys that differ only in case are rejected.
              *
              */
             services?: {
@@ -21169,16 +24115,21 @@ export declare namespace MittwaldAPIV2 {
              *
              */
             updateSchedule?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
             /**
-             * A set of named volumes that should be created for this stack. Removing a volume
-             * from this set will not delete the volume (for safety), but only detach it from the
-             * stack. To delete a volume, use the `DELETE /stacks/{stackId}/volumes/{volumeId}` endpoint.
+             * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
+             * pattern as service names, up to 800 characters). Missing
+             * volumes are created. Volumes are never removed by this request (for safety): a volume that is
+             * left out stays part of the stack and keeps its data. To delete a volume, use the
+             * `DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.
              *
              */
             volumes?: {
@@ -21191,14 +24142,19 @@ export declare namespace MittwaldAPIV2 {
              */
             "x-description"?: string;
             /**
-             * Schedule for automatic image updates of this stack. Set to `null` to remove the
-             * schedule; omit the property to leave it unchanged.
+             * Schedule for automatic image updates of this stack. At each scheduled time, the image of
+             * every Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,
+             * so Services with a new image digest are recreated. Set to `null` to remove the schedule; omit
+             * the property to leave it unchanged.
              *
              */
             "x-update-schedule"?: {
+              /**
+               * Cron expression with five fields (minute, hour, day of month, month, day of week).
+               */
               cron: string;
               /**
-               * Valid timezones can be retrieved via GET /v2/time-zones
+               * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
             };
@@ -23635,69 +26591,6 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
-    namespace V2CustomersCustomerIdLeadFyndrProfileContract {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.ContractContract;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V2LicensesLicenseIdContract {
       namespace Get {
         namespace Parameters {
@@ -24746,6 +27639,7 @@ export declare namespace MittwaldAPIV2 {
             {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
 
           export type Query = {
+            searchTerm?: string;
             extensionId?: string;
             extensionInstanceId?: string;
             limit?: number;
@@ -26226,6 +29120,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export interface ApplicationJson {
@@ -26320,12 +29222,21 @@ export declare namespace MittwaldAPIV2 {
             destination?:
               | MittwaldAPIV2.Components.Schemas.CronjobCronjobUrl
               | MittwaldAPIV2.Components.Schemas.CronjobCronjobCommand;
+            /**
+             * Notification address for failed executions. A new address only receives notifications after it was confirmed: it gets a verification mail and is returned as `notificationEmailVerification` until then, while the confirmed address keeps receiving them. Sending the confirmed or the pending address again changes nothing (the confirmed one withdraws a pending address); an empty string removes both. An address gets at most one verification mail per 10 minutes, across all cronjobs; a later one is sent when that time is over.
+             */
             email?: string;
             failedExecutionAlertThreshold?: number;
+            /**
+             * Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`.
+             */
             interval?: string;
             target?:
               | MittwaldAPIV2.Components.Schemas.CronjobAppInstallationTarget
               | MittwaldAPIV2.Components.Schemas.CronjobServiceTarget;
+            /**
+             * IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. When omitted, the cronjob keeps its current time zone. Cronjobs created without a time zone use `UTC`.
+             */
             timeZone?: string;
             timeout?: number;
           }
@@ -26513,6 +29424,136 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2CronjobsCronjobIdActionsResendNotificationEmailVerification {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            cronjobId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2CronjobsCronjobIdActionsVerifyNotificationEmail {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            cronjobId: string;
+          };
+
+          export interface RequestBody {
+            /**
+             * Token from the verification mail.
+             */
+            token: string;
+          }
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2CustomerInvitesCustomerInviteIdActionsAccept {
       namespace Post {
         namespace Parameters {
@@ -26548,6 +29589,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -26853,229 +29902,6 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
-    namespace V2CustomersCustomerIdRecommendationSuggestions {
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            suggestion: string;
-          }
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $201 {
-            namespace Content {
-              export interface ApplicationJson {
-                customerId?: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdWallet {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                customerId: string;
-                points: number;
-                recommendationCode?: string;
-                walletId: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {}
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                customerId?: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $412 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V2CustomerInvitesCustomerInviteIdActionsDecline {
       namespace Post {
         namespace Parameters {
@@ -27131,6 +29957,14 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.MembershipCustomerInvite;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -27781,6 +30615,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export interface ApplicationJson {
@@ -28205,6 +31047,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -28478,6 +31328,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -28827,7 +31685,7 @@ export declare namespace MittwaldAPIV2 {
             description?: string;
             externalAccess?: boolean;
             /**
-             * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`.
+             * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`. A password known from a data leak is rejected with the validation error `password_leaked` when the leak check is available.
              *
              */
             password?: string;
@@ -28901,6 +31759,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -29198,6 +32064,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -30152,6 +33026,70 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2CustomersCustomerIdLeadFyndrProfileContract {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            customerId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.ContractContract;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2ContractsContractIdItemsContractItemIdNextTerminationDates {
       /** @deprecated */
       namespace Get {
@@ -30554,7 +33492,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`.
+             * The password must have a minimum of 8 characters and contain at least one uppercase letter, one lowercase letter, one digit and one special character of `#!~%^*_+-=?{}()<>|.,;$:/`. Other characters are not allowed. The password must not start with any of `-`, `_` or `;`. A password known from a data leak is rejected with the validation error `password_leaked` when the leak check is available.
              *
              */
             password: string;
@@ -31702,6 +34640,78 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2ContributorsContributorIdExtensionsExtensionIdExtensionInstancesExtensionInstanceIdActionsDryRunWebhookKind {
+      /** @deprecated */
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            contributorId: string;
+            extensionId: string;
+            extensionInstanceId: string;
+            webhookKind: MittwaldAPIV2.Components.Schemas.MarketplaceWebhookKind;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            contextId?: string;
+            scopes?: string[];
+            instanceDisabled?: boolean;
+            createdAt?: string | Date;
+            secret?: string;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export interface ApplicationJson {
+                /**
+                 * The error message of an internal error.
+                 */
+                errorMessage?: string;
+                responseBody?: string;
+                /**
+                 * The http status code that the external application responded with.
+                 */
+                responseCode?: number;
+                responseHeaders?: string;
+                routeCalled: string;
+                /**
+                 * This shows if the response of the external application has been accepted as successful.
+                 */
+                successful: boolean;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2FileTokenRulesToken {
       /** @deprecated */
       namespace Get {
@@ -32223,6 +35233,14 @@ export declare namespace MittwaldAPIV2 {
           namespace $200 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -33763,6 +36781,190 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2ServersServerIdUsageMetricsBreakdown {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            serverId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            metric: "cpu" | "memory";
+            from?: string | Date;
+            to?: string | Date;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.UsagemetricsGetServerUsageBreakdownResponse;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdUsageMetricsBreakdown {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            metric: "cpu" | "memory";
+            from?: string | Date;
+            to?: string | Date;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.UsagemetricsGetProjectUsageBreakdownResponse;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2ProjectsProjectIdLeave {
       /** @deprecated */
       namespace Post {
@@ -33784,6 +36986,69 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2AppsMetrics {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $410 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -34698,9 +37963,13 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to authorize your request.
+             * A TOTP code or recovery code.
              */
             multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
+            /**
+             * The password of the user.
+             */
             password: string;
           }
 
@@ -34931,9 +38200,8 @@ export declare namespace MittwaldAPIV2 {
 
           namespace $429 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -35862,7 +39130,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Raw RFC-1035 zone file content to import.
+             * Raw RFC-1035 zone file content to import, at most 256 KiB and 1000 distinct owner names.
              */
             zoneFile: string;
           }
@@ -36093,6 +39361,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -36682,6 +39958,78 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2Authinfo2CheckDomain {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export interface RequestBody {
+            domain: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export interface ApplicationJson {
+                eligible: boolean;
+                reasons: {
+                  /**
+                   * The domain is already managed by mittwald; no AuthInfo2 is needed.
+                   */
+                  alreadyManaged: boolean;
+                  /**
+                   * The domain is not registered at DENIC.
+                   */
+                  notRegistered: boolean;
+                  /**
+                   * An AuthInfo2 was requested for this domain within the last 30 days.
+                   */
+                  recentlyTriggered: boolean;
+                };
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -38690,6 +42038,10 @@ export declare namespace MittwaldAPIV2 {
             assets?: string[];
             deprecation?: MittwaldAPIV2.Components.RequestSchemas.MarketplaceExtensionDeprecation;
             description?: string;
+            /**
+             * Set to null to remove the English short description.
+             */
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV2.Components.Schemas.MarketplaceDetailedDescriptions;
             externalFrontends?: MittwaldAPIV2.Components.Schemas.MarketplaceExternalComponent[];
             frontendFragments?: {
@@ -38698,6 +42050,10 @@ export declare namespace MittwaldAPIV2 {
               ]: MittwaldAPIV2.Components.Schemas.MarketplaceFrontendFragment;
             };
             name?: string;
+            /**
+             * Set to null to remove the English name.
+             */
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV2.Components.Schemas.MarketplaceSubTitle;
             support?: MittwaldAPIV2.Components.Schemas.MarketplaceSupportMeta;
@@ -38777,77 +42133,6 @@ export declare namespace MittwaldAPIV2 {
           namespace $204 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ContributorsContributorIdExtensionsExtensionIdExtensionInstancesExtensionInstanceIdActionsDryRunWebhookKind {
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            contributorId: string;
-            extensionId: string;
-            extensionInstanceId: string;
-            webhookKind: MittwaldAPIV2.Components.Schemas.MarketplaceWebhookKind;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {
-            contextId?: string;
-            scopes?: string[];
-            instanceDisabled?: boolean;
-            createdAt?: string | Date;
-            secret?: string;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                /**
-                 * The error message of an internal error.
-                 */
-                errorMessage?: string;
-                responseBody?: string;
-                /**
-                 * The http status code that the external application responded with.
-                 */
-                responseCode?: number;
-                responseHeaders?: string;
-                routeCalled: string;
-                /**
-                 * This shows if the response of the external application has been accepted as successful.
-                 */
-                successful: boolean;
-              }
             }
           }
 
@@ -39021,6 +42306,14 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -39322,7 +42615,9 @@ export declare namespace MittwaldAPIV2 {
             extensionId: string;
           };
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {};
         }
@@ -39332,6 +42627,54 @@ export declare namespace MittwaldAPIV2 {
               export type ApplicationJson =
                 | MittwaldAPIV2.Components.Schemas.MarketplaceExtension
                 | MittwaldAPIV2.Components.Schemas.MarketplaceUnpublishedExtension;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ContributorsContributorIdExtensionsExtensionIdStatistics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            contributorId: string;
+            extensionId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.MarketplaceDetailedExtensionStatistics;
             }
           }
 
@@ -39653,7 +42996,9 @@ export declare namespace MittwaldAPIV2 {
         namespace Parameters {
           export type Path = {};
 
-          export type Header = {};
+          export type Header = {
+            "Accept-Language"?: "de" | "en";
+          };
 
           export type Query = {
             context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
@@ -39746,6 +43091,7 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
             description?: string;
+            descriptionEn?: string;
             detailedDescriptions?: MittwaldAPIV2.Components.Schemas.MarketplaceDetailedDescriptions;
             /**
              * @deprecated
@@ -39758,6 +43104,7 @@ export declare namespace MittwaldAPIV2 {
               ]: MittwaldAPIV2.Components.Schemas.MarketplaceFrontendFragment;
             };
             name: string;
+            nameEn?: string;
             scopes?: string[];
             subTitle?: MittwaldAPIV2.Components.Schemas.MarketplaceSubTitle;
             support?: MittwaldAPIV2.Components.Schemas.MarketplaceSupportMeta;
@@ -40299,6 +43646,10 @@ export declare namespace MittwaldAPIV2 {
           };
 
           export interface RequestBody {
+            /**
+             * When withdrawing an extension, whether all of its instances are disabled as well. Disabled instances can no longer authenticate; they are enabled again when the extension is published again.
+             */
+            disableAllInstances?: boolean;
             /**
              * Whether the extension should be publicly visible.
              */
@@ -40952,6 +44303,51 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2CompromisedPasswordHashesRangesHashPrefix {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            hashPrefix: MittwaldAPIV2.Components.Schemas.HibpHashPrefix;
+          };
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type TextPlain = string;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -41647,1794 +45043,6 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            domain: string;
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            domain: string;
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdLeadFyndrProfileRequest {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrProfileRequest;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            domain: string;
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $201 {
-            namespace Content {
-              export interface ApplicationJson {
-                profileId: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdUnlockedLeadsExport {
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            /**
-             * Whether to export all leads or only not already exported leads.
-             */
-            exportAllLeads: boolean;
-            /**
-             * The fields to include in the export.
-             */
-            fieldKeys: (
-              | "domain"
-              | "potential"
-              | "performance"
-              | "generalLook"
-              | "companyName"
-              | "emails"
-              | "phoneNumbers"
-              | "address"
-              | "employeeCount"
-              | "revenue"
-              | "a-record"
-              | "nameserver"
-              | "mailserver"
-              | "techStack"
-            )[];
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdUnlockedLeadsExport {
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            /**
-             * Whether to export all leads or only not already exported leads.
-             */
-            exportAllLeads: boolean;
-            /**
-             * The fields to include in the export.
-             */
-            fieldKeys: (
-              | "domain"
-              | "potential"
-              | "performance"
-              | "generalLook"
-              | "companyName"
-              | "emails"
-              | "phoneNumbers"
-              | "address"
-              | "employeeCount"
-              | "revenue"
-              | "a-record"
-              | "nameserver"
-              | "mailserver"
-              | "techStack"
-            )[];
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdUnlockedLeadsExport {
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export interface RequestBody {
-            /**
-             * Whether to export all leads or only not already exported leads.
-             */
-            exportAllLeads: boolean;
-            /**
-             * The fields to include in the export.
-             */
-            fieldKeys: (
-              | "domain"
-              | "potential"
-              | "performance"
-              | "generalLook"
-              | "companyName"
-              | "emails"
-              | "phoneNumbers"
-              | "address"
-              | "employeeCount"
-              | "revenue"
-              | "a-record"
-              | "nameserver"
-              | "mailserver"
-              | "techStack"
-            )[];
-          }
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                /**
-                 * The base64 encoded csv content of the export.
-                 */
-                contentBase64: string;
-                exportId: string;
-              }
-
-              /**
-               * The csv content of the export.
-               */
-              export type TextCsv = string;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2Cities {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {};
-
-          export type Header = {};
-
-          export type Query = {
-            input: string;
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCities {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {};
-
-          export type Header = {};
-
-          export type Query = {
-            input: string;
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2Cities {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {};
-
-          export type Header = {};
-
-          export type Query = {
-            input: string;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrCity[];
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdLeadFyndrProfileTariff {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrTariffOptions;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdLeadFyndrProfile {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdLeadFyndrProfile {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdLeadFyndrProfile {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrProfile & {
-                  tariff: MittwaldAPIV2.Components.Schemas.LeadfyndrTariffOptions;
-                };
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdLeadsLeadId {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdLeadsLeadId {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdLeadsLeadId {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrLead;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdUnlockedLeadsExports {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "exportedAt";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdUnlockedLeadsExports {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "exportedAt";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdUnlockedLeadsExports {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "exportedAt";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrLeadsExport[];
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdUnlockedLeadsLeadId {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.LeadfyndrUnlockedLead;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                leadId: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdLeads {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdLeads {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdLeads {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                leads: MittwaldAPIV2.Components.Schemas.LeadfyndrLead[];
-                limit: number;
-                skip: number;
-                totalCount: number;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdUnlockedLeads {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            reserved?: boolean;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance" | "company";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdUnlockedLeads {
-      /** @deprecated */
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            reserved?: boolean;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance" | "company";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdUnlockedLeads {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {
-            potentialRangeMin?: number;
-            potentialRangeMax?: number;
-            employeeCountMin?: number;
-            employeeCountMax?: number;
-            salesVolumeMin?: number;
-            salesVolumeMax?: number;
-            technologies?: (string | "none")[];
-            /**
-             * @maxItems 15
-             */
-            businessFields?: string[];
-            locationCity?: string;
-            locationPostCode?: string;
-            locationRadiusInKm?: number;
-            "basic:timeToFirstByteMs:min"?: number;
-            "basic:timeToFirstByteMs:max"?: number;
-            "basic:desktop:performance:min"?: number;
-            "basic:desktop:performance:max"?: number;
-            "basic:mobile:performance:min"?: number;
-            "basic:mobile:performance:max"?: number;
-            reserved?: boolean;
-            limit?: number;
-            skip?: number;
-            page?: number;
-            sort?: "potential" | "relevance" | "company";
-            order?: "asc" | "desc";
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                leads: MittwaldAPIV2.Components.Schemas.LeadfyndrUnlockedLead[];
-                limit: number;
-                skip: number;
-                totalCount: number;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace ExperimentalV2CustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Delete {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ExperimentalCustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      /** @deprecated */
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-
-      /** @deprecated */
-      namespace Delete {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $308 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2CustomersCustomerIdUnlockedLeadsLeadIdReservation {
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                leadId: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Delete {
-        namespace Parameters {
-          export type Path = {
-            leadId: string;
-            customerId: string;
-          };
-
-          export type Header = {};
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                leadId: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $409 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -45767,63 +47375,6 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
-    namespace V2NotificationSettingsMessageType {
-      namespace Patch {
-        namespace Parameters {
-          export type Path = {
-            messageType: string;
-          };
-
-          export type RequestBody =
-            MittwaldAPIV2.Components.Schemas.MessagingChannels;
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $204 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V2NotificationsUnreadCounts {
       /** @deprecated */
       namespace Get {
@@ -45864,6 +47415,93 @@ export declare namespace MittwaldAPIV2 {
                 success: number;
                 total: number;
                 warning: number;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2NotificationSettingsOverrides {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.MessagingUserSettingsOverrides;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
               }
             }
           }
@@ -46013,6 +47651,63 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2NotificationSettingsOverridesMessageTypesMessageType {
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            messageType: string;
+          };
+
+          export type RequestBody =
+            MittwaldAPIV2.Components.Schemas.MessagingChannels;
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -46190,6 +47885,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $422 {
             namespace Content {
               export interface ApplicationJson {
@@ -46251,6 +47953,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -46456,6 +48165,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $422 {
             namespace Content {
               export interface ApplicationJson {
@@ -46507,8 +48223,17 @@ export declare namespace MittwaldAPIV2 {
           namespace $200 {
             namespace Content {
               export interface ApplicationJson {
+                /**
+                 * Net machine type price per month in euro cents (EUR).
+                 */
                 machineTypePrice: number;
+                /**
+                 * Net storage price per month in euro cents (EUR).
+                 */
                 storagePrice: number;
+                /**
+                 * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
+                 */
                 totalPrice: number;
               }
             }
@@ -46519,6 +48244,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -46986,6 +48718,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $412 {
             namespace Content {
               export interface ApplicationJson {
@@ -47408,6 +49148,14 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.MembershipProjectInvite;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -47986,6 +49734,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -48081,6 +49836,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -48190,6 +49952,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -48370,6 +50139,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $409 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -48506,6 +50282,98 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2ServersServerIdUsageMetrics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            serverId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            metric: "cpu" | "memory";
+            from?: string | Date;
+            to?: string | Date;
+            groupBy?: "project" | "database";
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.UsagemetricsGetUsageResponse;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2ServersServerId {
       namespace Get {
         namespace Parameters {
@@ -48599,6 +50467,98 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdUsageMetrics {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            metric: "cpu" | "memory";
+            from?: string | Date;
+            to?: string | Date;
+            groupBy?: "container" | "kind";
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.UsagemetricsGetUsageResponse;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -49121,11 +51081,11 @@ export declare namespace MittwaldAPIV2 {
             /**
              * List of domains which should be transferred (when allDomains is not checked).
              */
-            domains?: MittwaldAPIV2.Components.Schemas.DirectusDomain[];
+            domains?: MittwaldAPIV2.Components.Schemas.RedirectusDomain[];
             /**
              * List of email inboxes which should be transferred.
              */
-            emailInboxes?: MittwaldAPIV2.Components.Schemas.DirectusEmailInbox[];
+            emailInboxes?: MittwaldAPIV2.Components.Schemas.RedirectusEmailInbox[];
             /**
              * Anything our customer service needs to know for the relocation process.
              */
@@ -50572,6 +52532,10 @@ export declare namespace MittwaldAPIV2 {
           };
 
           export interface RequestBody {
+            /**
+             * How the verification code is delivered. Request `call` again for a pending verification to receive the same code by phone call.
+             */
+            channel?: "sms" | "call";
             phoneNumber: string;
           }
 
@@ -50682,13 +52646,21 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
+             * The response token of a solved captcha challenge. Not needed for a short while after a
+             * `POST /authenticate` that answered `202`; otherwise a missing, unsolved or already used token is
+             * rejected with `CaptchaVerificationFailed` (400).
+             *
+             */
+            captchaToken?: string;
+            /**
              * The email of the user.
              */
             email: string;
             /**
-             * The second factor - otp code or recovery code.
+             * The second factor - otp code, recovery code or the confirmation code mailed at login.
              */
-            multiFactorCode: string;
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
             /**
              * The password of the user.
              */
@@ -50718,13 +52690,21 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
+             * The response token of a solved captcha challenge. Not needed for a short while after a
+             * `POST /authenticate` that answered `202`; otherwise a missing, unsolved or already used token is
+             * rejected with `CaptchaVerificationFailed` (400).
+             *
+             */
+            captchaToken?: string;
+            /**
              * The email of the user.
              */
             email: string;
             /**
-             * The second factor - otp code or recovery code.
+             * The second factor - otp code, recovery code or the confirmation code mailed at login.
              */
-            multiFactorCode: string;
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
             /**
              * The password of the user.
              */
@@ -50782,9 +52762,105 @@ export declare namespace MittwaldAPIV2 {
 
           namespace $429 {
             namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
               }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2AuthenticatePasskey {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export interface RequestBody {
+            /**
+             * The response token of a solved captcha challenge, as issued by the captcha widget of the login
+             * form. A missing, unsolved or already used token is rejected with `CaptchaVerificationFailed` (400).
+             *
+             */
+            captchaToken?: string;
+            challengeId: string;
+            credential: MittwaldAPIV2.Components.Schemas.SignupPasskeyAuthenticationResponse;
+          }
+
+          export type Header = {};
+
+          export type Query = {
+            cookieOnly?: boolean;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export interface ApplicationJson {
+                /**
+                 * The expiration date of the token.
+                 */
+                expires: string;
+                /**
+                 * Refresh token to refresh your access token even after it has expired.
+                 */
+                refreshToken: string;
+                /**
+                 * Public token to identify yourself against the api gateway.
+                 */
+                token: string;
+              }
+            }
+          }
+
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                | MittwaldAPIV2.Components.Schemas.CommonsValidationErrors
+                | MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -50806,6 +52882,12 @@ export declare namespace MittwaldAPIV2 {
           export type Path = {};
 
           export interface RequestBody {
+            /**
+             * The response token of a solved captcha challenge, as issued by the captcha widget of the login
+             * form. A missing, unsolved or already used token is rejected with `CaptchaVerificationFailed` (400).
+             *
+             */
+            captchaToken?: string;
             /**
              * The users Email-Address.
              */
@@ -50838,6 +52920,12 @@ export declare namespace MittwaldAPIV2 {
           export type Path = {};
 
           export interface RequestBody {
+            /**
+             * The response token of a solved captcha challenge, as issued by the captcha widget of the login
+             * form. A missing, unsolved or already used token is rejected with `CaptchaVerificationFailed` (400).
+             *
+             */
+            captchaToken?: string;
             /**
              * The users Email-Address.
              */
@@ -50877,7 +52965,12 @@ export declare namespace MittwaldAPIV2 {
           namespace $202 {
             namespace Content {
               export interface ApplicationJson {
+                /**
+                 * More values may be added in the future; clients must ignore values they do not know.
+                 */
+                availableSecondFactors: ("totp" | "passkey" | "email")[];
                 name?: "SecondFactorRequired";
+                passkeyChallenge?: MittwaldAPIV2.Components.Schemas.SignupPasskeyChallenge;
               }
             }
           }
@@ -50906,9 +52999,15 @@ export declare namespace MittwaldAPIV2 {
 
           namespace $429 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -51107,9 +53206,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to confirm MFA.
-             * This is optional, depending on the MFA activation status of the profile.
-             *
+             * A TOTP code or recovery code.
              */
             multiFactorCode?: string;
             /**
@@ -51120,6 +53217,7 @@ export declare namespace MittwaldAPIV2 {
              * The old password.
              */
             oldPassword: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
           }
 
           export type Header =
@@ -51144,9 +53242,7 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to confirm MFA.
-             * This is optional, depending on the MFA activation status of the profile.
-             *
+             * A TOTP code or recovery code.
              */
             multiFactorCode?: string;
             /**
@@ -51157,6 +53253,7 @@ export declare namespace MittwaldAPIV2 {
              * The old password.
              */
             oldPassword: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
           }
 
           export type Header =
@@ -51260,7 +53357,13 @@ export declare namespace MittwaldAPIV2 {
           namespace $200 {
             namespace Content {
               export interface ApplicationJson {
+                /**
+                 * TOTP has been confirmed and is active.
+                 */
                 confirmed: boolean;
+                /**
+                 * TOTP has been initialized.
+                 */
                 initialized: boolean;
               }
             }
@@ -51290,9 +53393,10 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to authorize your request.
+             * A TOTP code or recovery code.
              */
-            multiFactorCode: string;
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
           }
 
           export type Header =
@@ -51440,9 +53544,10 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to confirm MFA.
+             * A TOTP code or recovery code.
              */
-            multiFactorCode: string;
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
           }
 
           export type Header =
@@ -51769,6 +53874,326 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2PasskeyChallenges {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header = {};
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupPasskeyChallenge;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2UsersSelfPasskeyChallenges {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupPasskeyChallenge;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2UsersSelfPasskeyRegistrationChallenges {
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export interface RequestBody {
+            /**
+             * A TOTP code or recovery code.
+             */
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
+            /**
+             * The password of the user.
+             */
+            password: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupPasskeyRegistrationChallenge;
+            }
+          }
+
+          namespace $202 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                | MittwaldAPIV2.Components.Schemas.CommonsValidationErrors
+                | MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2UsersSelfPasskeys {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson = {
+                /**
+                 * The authenticator model identifier.
+                 */
+                aaguid: string;
+                /**
+                 * Whether the authenticator can back up (sync) the passkey, as reported at registration.
+                 */
+                backupEligible: boolean;
+                /**
+                 * Whether the passkey was backed up (synced) at registration. Not updated afterwards.
+                 */
+                backupState: boolean;
+                createdAt: string;
+                /**
+                 * The base64url encoded WebAuthn credential id.
+                 */
+                credentialId: string;
+                id: string;
+                name: string;
+                rpId: string;
+              }[];
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {};
+
+          export interface RequestBody {
+            challengeId: string;
+            credential: MittwaldAPIV2.Components.Schemas.SignupPasskeyRegistrationResponse;
+            /**
+             * The display name of the passkey.
+             */
+            name: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                id: string;
+                /**
+                 * Only set if the passkey is the first second factor of the user.
+                 */
+                recoveryCodes?: string[];
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                | MittwaldAPIV2.Components.Schemas.CommonsValidationErrors
+                | MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2SignupSsh {
       /** @deprecated */
       namespace Get {
@@ -52047,6 +54472,137 @@ export declare namespace MittwaldAPIV2 {
       }
     }
 
+    namespace V2UsersSelfPasskeysPasskeyId {
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            passkeyId: string;
+          };
+
+          export interface RequestBody {
+            /**
+             * A TOTP code or recovery code.
+             */
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsValidationErrors;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            passkeyId: string;
+          };
+
+          export interface RequestBody {
+            name: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
     namespace V2UsersSelfSshKeysSshKeyId {
       namespace Get {
         namespace Parameters {
@@ -52187,9 +54743,13 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to authorize your request.
+             * A TOTP code or recovery code.
              */
             multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
+            /**
+             * The password of the user.
+             */
             password: string;
           }
 
@@ -52222,9 +54782,8 @@ export declare namespace MittwaldAPIV2 {
 
           namespace $412 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -52447,23 +55006,15 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
           namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $500 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -52512,7 +55063,7 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
-          namespace $403 {
+          namespace $429 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -52520,7 +55071,7 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
-          namespace $429 {
+          namespace $500 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -52736,6 +55287,22 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.UserUser;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -53157,12 +55724,13 @@ export declare namespace MittwaldAPIV2 {
 
           export type Query = {
             grant_consent?: boolean;
+            consent_challenge?: string;
             grant_type?: "authorization_code";
             response_type: "code";
             client_id: string;
             redirect_uri?: string;
             scope?: string;
-            state?: string;
+            state: string;
             code_challenge?: string;
             code_challenge_method?: "S256";
           };
@@ -53177,7 +55745,7 @@ export declare namespace MittwaldAPIV2 {
           namespace $400 {
             namespace Content {
               export interface ApplicationJson {
-                error: "invalid_request";
+                error: "invalid_request" | "invalid_grant";
                 error_description?: string;
               }
             }
@@ -53297,6 +55865,12 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
+             * The response token of a solved captcha challenge, as issued by the captcha widget of the
+             * registration form. An unsolved or already used token is rejected with `CaptchaVerificationFailed`.
+             *
+             */
+            captchaToken?: string;
+            /**
              * The users email address
              */
             email: string;
@@ -53328,6 +55902,12 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
+             * The response token of a solved captcha challenge, as issued by the captcha widget of the
+             * registration form. An unsolved or already used token is rejected with `CaptchaVerificationFailed`.
+             *
+             */
+            captchaToken?: string;
+            /**
              * The users email address
              */
             email: string;
@@ -53358,11 +55938,24 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
+            }
+          }
+
+          namespace $503 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -53544,9 +56137,8 @@ export declare namespace MittwaldAPIV2 {
 
           namespace $429 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.CommonsError;
             }
           }
 
@@ -53569,9 +56161,10 @@ export declare namespace MittwaldAPIV2 {
 
           export interface RequestBody {
             /**
-             * Multi Factor Code to authorize your request.
+             * A TOTP code or recovery code.
              */
-            multiFactorCode: string;
+            multiFactorCode?: string;
+            passkeyCredential?: MittwaldAPIV2.Components.Schemas.SignupPasskeyCredential;
           }
 
           export type Header =
@@ -53590,6 +56183,7 @@ export declare namespace MittwaldAPIV2 {
     }
 
     namespace V2LeakedPasswordsPasswordHashPrefix {
+      /** @deprecated */
       namespace Get {
         namespace Parameters {
           export type Path = {
