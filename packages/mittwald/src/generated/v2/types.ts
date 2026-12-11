@@ -8060,6 +8060,7 @@ export declare namespace MittwaldAPIV2 {
         envs?: {
           [k: string]: string;
         };
+        healthcheck?: MittwaldAPIV2.Components.Schemas.ContainerHealthcheck;
         /**
          * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
@@ -8072,6 +8073,22 @@ export declare namespace MittwaldAPIV2 {
          * @maxItems 200
          */
         ports?: string[];
+        /**
+         * Command to run in the container right after it was started (equivalent to the [Docker Compose `post_start` field](https://docs.docker.com/reference/compose-file/services/#post_start)). At most one hook is supported, and only its `command`. The container's command runs at the same time. If the hook fails, the container is stopped and restarted according to `restart`.
+         *
+         *
+         * @maxItems 1
+         */
+        post_start?:
+          [] | [MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook];
+        /**
+         * Command to run in the container before it is stopped (equivalent to the [Docker Compose `pre_stop` field](https://docs.docker.com/reference/compose-file/services/#pre_stop)). At most one hook is supported, and only its `command`. The container is stopped once the hook finished or the stop grace period has passed.
+         *
+         *
+         * @maxItems 1
+         */
+        pre_stop?:
+          [] | [MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook];
         /**
          * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. Defaults to `on-failure`, so omitting it resets the restart policy of an existing service to `on-failure`.
          *
@@ -8145,6 +8162,11 @@ export declare namespace MittwaldAPIV2 {
           [k: string]: string;
         };
         /**
+         * Replaces the health check of the service. To turn it off, send `{"disable": true}`; `null` is not accepted, so that generated clients can omit the property.
+         *
+         */
+        healthcheck?: MittwaldAPIV2.Components.Schemas.ContainerHealthcheck;
+        /**
          * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
          */
@@ -8156,6 +8178,22 @@ export declare namespace MittwaldAPIV2 {
          * @maxItems 200
          */
         ports?: string[];
+        /**
+         * Command to run in the container right after it was started (equivalent to the [Docker Compose `post_start` field](https://docs.docker.com/reference/compose-file/services/#post_start)). At most one hook is supported, and only its `command`. The container's command runs at the same time. If the hook fails, the container is stopped and restarted according to `restart`. `[]` removes the hook.
+         *
+         *
+         * @maxItems 1
+         */
+        post_start?:
+          [] | [MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook];
+        /**
+         * Command to run in the container before it is stopped (equivalent to the [Docker Compose `pre_stop` field](https://docs.docker.com/reference/compose-file/services/#pre_stop)). At most one hook is supported, and only its `command`. The container is stopped once the hook finished or the stop grace period has passed. `[]` removes the hook.
+         *
+         *
+         * @maxItems 1
+         */
+        pre_stop?:
+          [] | [MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook];
         /**
          * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. When creating a new service, it defaults to `on-failure`; when omitted for an existing service, it is left unchanged.
          *
@@ -8203,6 +8241,7 @@ export declare namespace MittwaldAPIV2 {
          *
          */
         description: string;
+        healthcheck?: MittwaldAPIV2.Components.Schemas.ContainerHealthcheck;
         id: string;
         /**
          * Message explaining the current state of the container. This may contain information about the current state of the container, or errors that occurred during deployment.
@@ -8210,14 +8249,22 @@ export declare namespace MittwaldAPIV2 {
          */
         message?: string;
         pendingState: MittwaldAPIV2.Components.Schemas.ContainerServiceState;
+        /**
+         * Command run in the container right after it was started.
+         */
+        post_start?: MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook[];
+        /**
+         * Command run in the container before it is stopped.
+         */
+        pre_stop?: MittwaldAPIV2.Components.Schemas.ContainerLifecycleHook[];
         projectId: string;
         /**
-         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.
+         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command, resource limits, restart policy) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest. The top-level `deploy` and `restartPolicy` are the values of `pendingState`.
          *
          */
         requiresRecreate: boolean;
         /**
-         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
+         * Configured restart policy of the container (`restart` in requests), equal to `pendingState.restartPolicy`; `deployedState.restartPolicy` is the one in effect. `unless-stopped` currently behaves like `on-failure`.
          *
          */
         restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
@@ -8242,6 +8289,7 @@ export declare namespace MittwaldAPIV2 {
          *
          */
         command?: string[];
+        deploy?: MittwaldAPIV2.Components.Schemas.ContainerDeploy;
         /**
          * The container entrypoint (equivalent to the [Docker entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint)). When omitted, this defaults to the entrypoint defined in the image.
          *
@@ -8269,6 +8317,11 @@ export declare namespace MittwaldAPIV2 {
          *
          */
         ports?: string[];
+        /**
+         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
+         *
+         */
+        restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
         /**
          * Volume mounts of this container in the format `<source>:<target>[:ro]`, where `<source>` is either the name of a Volume of this Stack or an absolute path in the project file system, and `<target>` is an absolute path inside the container. Read-only mounts are shown with an `:ro` suffix; requests currently cannot create them, but existing Services may contain them.
          *
@@ -8312,7 +8365,7 @@ export declare namespace MittwaldAPIV2 {
         disabled: boolean;
         id: string;
         /**
-         * Generated, immutable identifier of the Stack (e.g. `st-XXXXXX`). Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
+         * Generated, immutable identifier of the Stack: `st-XXXXXX` for Stacks created through the API; the legacy default Stack of a Project (whose `id` equals the Project's `id`) uses the Project's short ID (`p-XXXXXX`) instead. Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
          *
          */
         prefix: string;
@@ -15685,6 +15738,57 @@ export declare namespace MittwaldAPIV2 {
         targetDate: string;
       }
 
+      /**
+       * Health check of the container, using the [Docker Compose `healthcheck` field](https://docs.docker.com/reference/compose-file/services/#healthcheck). The check runs inside the container. As with Docker, a failing check only marks the container as unhealthy and never restarts it: while the check fails, the container counts as not ready and is not reachable through its service name or connected ingress resources. A check defined in the image (`HEALTHCHECK` instruction) is not used.
+       *
+       */
+      export interface ContainerHealthcheck {
+        /**
+         * Disables the check; equivalent to `test: ["NONE"]`.
+         *
+         */
+        disable?: boolean;
+        /**
+         * Time between two checks, as a duration like `30s` or `1m30s`, between `1s` and `1h`. `0s` or omitted means `30s`.
+         *
+         */
+        interval?: string;
+        /**
+         * Number of consecutive failed checks after which the container counts as unhealthy. `0` or omitted means `3`.
+         */
+        retries?: number;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied.
+         */
+        start_interval?: string;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied. Until the check succeeds for the first time, the container counts as not ready anyway; it is not restarted, whether or not a start period is set.
+         *
+         */
+        start_period?: string;
+        /**
+         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` (or just the command as a string) runs it with `/bin/sh -c`, and `["NONE"]` disables the check. Required unless `disable` is `true`. At most 64 elements (including `CMD`/`CMD-SHELL`) with a total length of at most 4096 bytes.
+         *
+         */
+        test?: string | string[];
+        /**
+         * Time after which a single check counts as failed, between `1s` and `5m`. `0s` or omitted means `30s`.
+         *
+         */
+        timeout?: string;
+      }
+
+      export interface ContainerLifecycleHook {
+        /**
+         * The command to run inside the container, as executable and arguments. It is not run in a shell; use `["/bin/sh", "-c", "<command>"]` for shell syntax. The Compose string form (`command: nginx -s quit`) is not supported. At most 64 elements with a total length of at most 4096 bytes.
+         *
+         *
+         * @minItems 1
+         * @maxItems 64
+         */
+        command: [string, ...string[]];
+      }
+
       export interface CommonsAddress {
         street: string;
         houseNumber: string;
@@ -21217,6 +21321,7 @@ export declare namespace MittwaldAPIV2 {
 
           export type Query = {
             recreate?: boolean;
+            deferRollout?: boolean;
           };
         }
         namespace Responses {
