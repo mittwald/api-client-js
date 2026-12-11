@@ -119,6 +119,26 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     projectRotateKey: this.requestFunctionFactory(
       descriptors.aiHostingProjectRotateKey,
     ),
+    /** Get all ai hosting keys the authenticated user can access. */
+    userGetKeys: this.requestFunctionFactory(descriptors.aiHostingUserGetKeys),
+    /** Get all ai hosting plans the authenticated user can access. */
+    userGetPlans: this.requestFunctionFactory(
+      descriptors.aiHostingUserGetPlans,
+    ),
+  };
+
+  /** The AIssistant API lets you chat with the mStudio assistant about mittwald products and manage your saved chats. */
+  public readonly aissistant = {
+    /** Get one chat of the authenticated user. */
+    getChat: this.requestFunctionFactory(descriptors.aissistantGetChat),
+    /** Save the whole chat after a finished answer. */
+    saveChat: this.requestFunctionFactory(descriptors.aissistantSaveChat),
+    /** Delete a chat of the authenticated user. */
+    deleteChat: this.requestFunctionFactory(descriptors.aissistantDeleteChat),
+    /** List the chats of the authenticated user. */
+    listChats: this.requestFunctionFactory(descriptors.aissistantListChats),
+    /** Run the AIssistant on a chat and stream its answer. */
+    runChat: this.requestFunctionFactory(descriptors.aissistantRunChat),
   };
 
   /** The App API allows you to manage your apps within a project, and all the system softwares that are installed as dependencies. */
@@ -417,7 +437,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     listAccessibleServices: this.requestFunctionFactory(
       descriptors.containerListAccessibleServices,
     ),
-    /** List Stacks belonging to the executing user. */
+    /** List Stacks of the Projects in which the executing user is owner or external member. */
     listSelfStacks: this.requestFunctionFactory(
       descriptors.containerListSelfStacks,
     ),
@@ -533,10 +553,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getDetailOfContractByDomain: this.requestFunctionFactory(
       descriptors.contractGetDetailOfContractByDomain,
     ),
-    /** Return the Contract for the given LeadFyndrProfile. */
-    getDetailOfContractByLeadFyndr: this.requestFunctionFactory(
-      descriptors.contractGetDetailOfContractByLeadFyndr,
-    ),
     /** Return the Contract for the given License. */
     getDetailOfContractByLicense: this.requestFunctionFactory(
       descriptors.contractGetDetailOfContractByLicense,
@@ -572,6 +588,14 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     deprecatedContractGetDetailOfContractByAiHosting:
       this.requestFunctionFactory(
         descriptors.deprecatedContractGetDetailOfContractByAiHosting,
+      ),
+    /**
+     * Return the Contract for the given LeadFyndrProfile.
+     * @deprecated
+     */
+    deprecatedContractGetDetailOfContractByLeadFyndr:
+      this.requestFunctionFactory(
+        descriptors.deprecatedContractGetDetailOfContractByLeadFyndr,
       ),
     /**
      * Return the next TerminationDate for the ContractItem with the given ID.
@@ -709,6 +733,13 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     contributorRotateSecretForExtensionInstance: this.requestFunctionFactory(
       descriptors.contributorRotateSecretForExtensionInstance,
     ),
+    /**
+     * Dry run a webhook with random or given values.
+     * @deprecated
+     */
+    deprecatedExtensionDryRunWebhook: this.requestFunctionFactory(
+      descriptors.deprecatedExtensionDryRunWebhook,
+    ),
     /** Authenticate your external application using the extensionInstanceSecret. */
     extensionAuthenticateInstance: this.requestFunctionFactory(
       descriptors.extensionAuthenticateInstance,
@@ -785,10 +816,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     extensionDisableExtensionInstance: this.requestFunctionFactory(
       descriptors.extensionDisableExtensionInstance,
     ),
-    /** Dry run a webhook with random or given values. */
-    extensionDryRunWebhook: this.requestFunctionFactory(
-      descriptors.extensionDryRunWebhook,
-    ),
     /** Enable an ExtensionInstance. */
     extensionEnableExtensionInstance: this.requestFunctionFactory(
       descriptors.extensionEnableExtensionInstance,
@@ -824,6 +851,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     /** Get an Extension. */
     extensionGetExtension: this.requestFunctionFactory(
       descriptors.extensionGetExtension,
+    ),
+    /** Get detailed statistics of an own Extension. */
+    extensionGetOwnExtensionStatistics: this.requestFunctionFactory(
+      descriptors.extensionGetOwnExtensionStatistics,
     ),
     /** Get all open extension orders for given project */
     extensionGetProjectExtensionInstanceOrders: this.requestFunctionFactory(
@@ -1001,6 +1032,14 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     ),
     /** Get a CronjobExecution. */
     getExecution: this.requestFunctionFactory(descriptors.cronjobGetExecution),
+    /** Resend the verification mail for the notification email of a Cronjob. */
+    resendNotificationEmailVerification: this.requestFunctionFactory(
+      descriptors.cronjobResendNotificationEmailVerification,
+    ),
+    /** Confirm the notification email of a Cronjob. */
+    verifyNotificationEmail: this.requestFunctionFactory(
+      descriptors.cronjobVerifyNotificationEmail,
+    ),
     /**
      * Update a Cronjob's app installation id.
      * @deprecated
@@ -1040,14 +1079,6 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     createCustomer: this.requestFunctionFactory(
       descriptors.customerCreateCustomer,
     ),
-    /** Lets us know your idea for our recommendation programm. */
-    createRecommendationSuggestion: this.requestFunctionFactory(
-      descriptors.customerCreateRecommendationSuggestion,
-    ),
-    /** Gets the Wallet of the Customer. */
-    getWallet: this.requestFunctionFactory(descriptors.customerGetWallet),
-    /** Create the Wallet for the Customer. */
-    createWallet: this.requestFunctionFactory(descriptors.customerCreateWallet),
     /** Decline a CustomerInvite. */
     declineCustomerInvite: this.requestFunctionFactory(
       descriptors.customerDeclineCustomerInvite,
@@ -1459,6 +1490,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     cancelScheduledDeletion: this.requestFunctionFactory(
       descriptors.domainCancelScheduledDeletion,
     ),
+    /** Check if a Domain is eligible for AuthInfo2. */
+    checkAuthinfo2: this.requestFunctionFactory(
+      descriptors.domainCheckAuthinfo2,
+    ),
     /** Check if a Domain is available to register. */
     checkDomainRegistrability: this.requestFunctionFactory(
       descriptors.domainCheckDomainRegistrability,
@@ -1497,7 +1532,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     migrationListMigrationsByProjectId: this.requestFunctionFactory(
       descriptors.domainMigrationListMigrationsByProjectId,
     ),
-    /** Resends a Contact-Verification email. */
+    /**
+     * Resends a Contact-Verification email.
+     * @deprecated
+     */
     resendContactVerificationEmail: this.requestFunctionFactory(
       descriptors.domainResendContactVerificationEmail,
     ),
@@ -1824,13 +1862,17 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     newsletterUnsubscribeUser: this.requestFunctionFactory(
       descriptors.newsletterUnsubscribeUser,
     ),
-    /** Adjust notification settings for message type. */
-    sadjustNotificationMessageTypeSettings: this.requestFunctionFactory(
-      descriptors.notificationsAdjustNotificationMessageTypeSettings,
-    ),
     /** Get the counts for unread notifications of the user. */
     scountUnreadNotifications: this.requestFunctionFactory(
       descriptors.notificationsCountUnreadNotifications,
+    ),
+    /** Get the notification settings the executing user adjusted. */
+    sgetNotificationSettingsOverrides: this.requestFunctionFactory(
+      descriptors.notificationsGetNotificationSettingsOverrides,
+    ),
+    /** Delete all notification settings overrides. */
+    sdeleteNotificationSettingsOverrides: this.requestFunctionFactory(
+      descriptors.notificationsDeleteNotificationSettingsOverrides,
     ),
     /** Get notification settings for a user. */
     sgetNotificationSettings: this.requestFunctionFactory(
@@ -1844,6 +1886,11 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     sreadAllNotifications: this.requestFunctionFactory(
       descriptors.notificationsReadAllNotifications,
     ),
+    /** Update the notification settings override of a message type. */
+    supdateNotificationSettingsOverrideForMessageType:
+      this.requestFunctionFactory(
+        descriptors.notificationsUpdateNotificationSettingsOverrideForMessageType,
+      ),
     /** Update a notification's read status. */
     supdateNotificationStatus: this.requestFunctionFactory(
       descriptors.notificationsUpdateNotificationStatus,
@@ -1853,11 +1900,33 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
   /** The project API allows you to manage your projects, and also any kinds of user memberships concerning these projects. */
   public readonly project = {
     /**
+     * Get a usage-metrics breakdown for a server.
+     * @deprecated
+     */
+    deprecatedProjectGetServerUsageMetricsBreakdown:
+      this.requestFunctionFactory(
+        descriptors.deprecatedProjectGetServerUsageMetricsBreakdown,
+      ),
+    /**
+     * Get a usage-metrics breakdown for a project.
+     * @deprecated
+     */
+    deprecatedProjectGetUsageMetricsBreakdown: this.requestFunctionFactory(
+      descriptors.deprecatedProjectGetUsageMetricsBreakdown,
+    ),
+    /**
      * Leave a Project.
      * @deprecated
      */
     deprecatedProjectLeaveProject: this.requestFunctionFactory(
       descriptors.deprecatedProjectLeaveProject,
+    ),
+    /**
+     * Removed metrics passthrough; use the usage-metrics routes instead.
+     * @deprecated
+     */
+    deprecatedProjectMetricsPassthrough: this.requestFunctionFactory(
+      descriptors.deprecatedProjectMetricsPassthrough,
     ),
     /**
      * Update a Project's description.
@@ -1963,10 +2032,18 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getSelfMembershipForProject: this.requestFunctionFactory(
       descriptors.projectGetSelfMembershipForProject,
     ),
+    /** Get usage metrics for a server. */
+    getServerUsageMetrics: this.requestFunctionFactory(
+      descriptors.projectGetServerUsageMetrics,
+    ),
     /** Get a Server. */
     getServer: this.requestFunctionFactory(descriptors.projectGetServer),
     /** Update a Server. */
     updateServer: this.requestFunctionFactory(descriptors.projectUpdateServer),
+    /** Get usage metrics for a project. */
+    getUsageMetrics: this.requestFunctionFactory(
+      descriptors.projectGetUsageMetrics,
+    ),
     /** List Projects belonging to a Customer. */
     listCustomerProjects: this.requestFunctionFactory(
       descriptors.projectListCustomerProjects,
@@ -2252,6 +2329,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     authenticateMfa: this.requestFunctionFactory(
       descriptors.userAuthenticateMfa,
     ),
+    /** Authenticate yourself with a passkey to get an access token. */
+    authenticatePasskey: this.requestFunctionFactory(
+      descriptors.userAuthenticatePasskey,
+    ),
     /** Authenticate yourself to get an access token. */
     authenticate: this.requestFunctionFactory(descriptors.userAuthenticate),
     /** Authenticate an user with an access token retrieval key. */
@@ -2284,6 +2365,22 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     createApiToken: this.requestFunctionFactory(descriptors.userCreateApiToken),
     /** Submit your user feedback. */
     createFeedback: this.requestFunctionFactory(descriptors.userCreateFeedback),
+    /** Create a challenge for a passkey login. */
+    createPasskeyChallenge: this.requestFunctionFactory(
+      descriptors.userCreatePasskeyChallenge,
+    ),
+    /** Create a challenge to confirm an action with a passkey. */
+    createPasskeyConfirmationChallenge: this.requestFunctionFactory(
+      descriptors.userCreatePasskeyConfirmationChallenge,
+    ),
+    /** Create a challenge to register a new passkey. */
+    createPasskeyRegistrationChallenge: this.requestFunctionFactory(
+      descriptors.userCreatePasskeyRegistrationChallenge,
+    ),
+    /** Get your registered passkeys. */
+    listPasskeys: this.requestFunctionFactory(descriptors.userListPasskeys),
+    /** Register a new passkey. */
+    createPasskey: this.requestFunctionFactory(descriptors.userCreatePasskey),
     /** Get your stored ssh-keys. */
     listSshKeys: this.requestFunctionFactory(descriptors.userListSshKeys),
     /** Store a new ssh-key. */
@@ -2294,6 +2391,10 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     editApiToken: this.requestFunctionFactory(descriptors.userEditApiToken),
     /** Deletes an ApiToken. */
     deleteApiToken: this.requestFunctionFactory(descriptors.userDeleteApiToken),
+    /** Delete a passkey. */
+    deletePasskey: this.requestFunctionFactory(descriptors.userDeletePasskey),
+    /** Rename a passkey. */
+    updatePasskey: this.requestFunctionFactory(descriptors.userUpdatePasskey),
     /** Get a specific stored ssh-key. */
     getSshKey: this.requestFunctionFactory(descriptors.userGetSshKey),
     /** Edit a stored ssh-key. */
@@ -2362,7 +2463,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     oauthGetAuthorization: this.requestFunctionFactory(
       descriptors.userOauthGetAuthorization,
     ),
-    /** Retrieve Access Token from Authorization Code. */
+    /** Retrieve an OAuth access token. */
     oauthRetrieveAccessToken: this.requestFunctionFactory(
       descriptors.userOauthRetrieveAccessToken,
     ),
@@ -2378,7 +2479,11 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     resendVerificationEmail: this.requestFunctionFactory(
       descriptors.userResendVerificationEmail,
     ),
-    /** Check if a password is leaked. */
+    /**
+ * Check if a password is leaked. Replaced by `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+
+ * @deprecated
+ */
     searchedLeakedPasswordsByRange: this.requestFunctionFactory(
       descriptors.userSearchedLeakedPasswordsByRange,
     ),
@@ -2402,61 +2507,11 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     ),
   };
 
-  /** The lead fyndr api allow you to manage you leads and your fyndr profile. */
-  public readonly leadFyndr = {
-    /** Get your LeadFyndr request. */
-    leadfyndrGetLeadFyndrProfileRequest: this.requestFunctionFactory(
-      descriptors.leadfyndrGetLeadFyndrProfileRequest,
-    ),
-    /** Create a new access request for LeadFyndr. */
-    leadfyndrCreateLeadFyndrAccessRequest: this.requestFunctionFactory(
-      descriptors.leadfyndrCreateLeadFyndrAccessRequest,
-    ),
-    /** Create an export of unlocked leads for the given customerId. */
-    leadfyndrCreateLeadsExport: this.requestFunctionFactory(
-      descriptors.leadfyndrCreateLeadsExport,
-    ),
-    /** Get cities in DACH. */
-    leadfyndrGetCities: this.requestFunctionFactory(
-      descriptors.leadfyndrGetCities,
-    ),
-    /** Get lead tariff options. How many leads did you unlock this month? */
-    leadfyndrGetLeadFyndrProfileTariffOptions: this.requestFunctionFactory(
-      descriptors.leadfyndrGetLeadFyndrProfileTariffOptions,
-    ),
-    /** Get your LeadFyndr profile. */
-    leadfyndrGetLeadFyndrProfile: this.requestFunctionFactory(
-      descriptors.leadfyndrGetLeadFyndrProfile,
-    ),
-    /** Get a simple lead. Use the unlocked route for more detail leads. */
-    leadfyndrGetLead: this.requestFunctionFactory(descriptors.leadfyndrGetLead),
-    /** Get unlocked leads export history for the given customerId. */
-    leadfyndrGetLeadsExportHistory: this.requestFunctionFactory(
-      descriptors.leadfyndrGetLeadsExportHistory,
-    ),
-    /** Get a detail of a unlocked lead. Organisation can unlock leads. */
-    leadfyndrGetUnlockedLead: this.requestFunctionFactory(
-      descriptors.leadfyndrGetUnlockedLead,
-    ),
-    /** Unlock a lead for the given customerId. */
-    leadfyndrUnlockLead: this.requestFunctionFactory(
-      descriptors.leadfyndrUnlockLead,
-    ),
-    /** Get all leads. Use the unlocked routes for more lead details. */
-    leadfyndrListLeads: this.requestFunctionFactory(
-      descriptors.leadfyndrListLeads,
-    ),
-    /** Get all unlocked leads. Organisation can unlock leads. */
-    leadfyndrListUnlockedLeads: this.requestFunctionFactory(
-      descriptors.leadfyndrListUnlockedLeads,
-    ),
-    /** Reserve a unlocked lead for the given customerId. */
-    leadfyndrReserveUnlockedLead: this.requestFunctionFactory(
-      descriptors.leadfyndrReserveUnlockedLead,
-    ),
-    /** Removes a reservation on a unlocked lead for the given customerId. */
-    leadfyndrRemoveUnlockedLeadReservation: this.requestFunctionFactory(
-      descriptors.leadfyndrRemoveUnlockedLeadReservation,
+  /** Look up compromised password hashes by SHA-1 prefix using k-anonymity ranges and manage mittwald's own list of compromised hashes. */
+  public readonly hibp = {
+    /** Get the leaked-password suffixes of a SHA-1 prefix. */
+    getCompromisedPasswordHashRange: this.requestFunctionFactory(
+      descriptors.hibpGetCompromisedPasswordHashRange,
     ),
   };
 

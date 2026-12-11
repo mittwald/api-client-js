@@ -88,6 +88,29 @@ const buildAiHostingApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.aiHostingProjectGetUsage,
     baseClient.aiHosting.projectGetUsage,
   ).getApiResource,
+  /** Get all ai hosting keys the authenticated user can access. */
+  userGetKeys: new ApiCallAsyncResourceFactory(
+    descriptors.aiHostingUserGetKeys,
+    baseClient.aiHosting.userGetKeys,
+  ).getApiResource,
+  /** Get all ai hosting plans the authenticated user can access. */
+  userGetPlans: new ApiCallAsyncResourceFactory(
+    descriptors.aiHostingUserGetPlans,
+    baseClient.aiHosting.userGetPlans,
+  ).getApiResource,
+});
+
+const buildAissistantApi = (baseClient: MittwaldAPIV2Client) => ({
+  /** Get one chat of the authenticated user. */
+  getChat: new ApiCallAsyncResourceFactory(
+    descriptors.aissistantGetChat,
+    baseClient.aissistant.getChat,
+  ).getApiResource,
+  /** List the chats of the authenticated user. */
+  listChats: new ApiCallAsyncResourceFactory(
+    descriptors.aissistantListChats,
+    baseClient.aissistant.listChats,
+  ).getApiResource,
 });
 
 const buildAppApi = (baseClient: MittwaldAPIV2Client) => ({
@@ -378,7 +401,7 @@ const buildContainerApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.containerListAccessibleServices,
     baseClient.container.listAccessibleServices,
   ).getApiResource,
-  /** List Stacks belonging to the executing user. */
+  /** List Stacks of the Projects in which the executing user is owner or external member. */
   listSelfStacks: new ApiCallAsyncResourceFactory(
     descriptors.containerListSelfStacks,
     baseClient.container.listSelfStacks,
@@ -442,11 +465,6 @@ const buildContractApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.contractGetDetailOfContractByDomain,
     baseClient.contract.getDetailOfContractByDomain,
   ).getApiResource,
-  /** Return the Contract for the given LeadFyndrProfile. */
-  getDetailOfContractByLeadFyndr: new ApiCallAsyncResourceFactory(
-    descriptors.contractGetDetailOfContractByLeadFyndr,
-    baseClient.contract.getDetailOfContractByLeadFyndr,
-  ).getApiResource,
   /** Return the Contract for the given License. */
   getDetailOfContractByLicense: new ApiCallAsyncResourceFactory(
     descriptors.contractGetDetailOfContractByLicense,
@@ -490,6 +508,15 @@ const buildContractApi = (baseClient: MittwaldAPIV2Client) => ({
     new ApiCallAsyncResourceFactory(
       descriptors.deprecatedContractGetDetailOfContractByAiHosting,
       baseClient.contract.deprecatedContractGetDetailOfContractByAiHosting,
+    ).getApiResource,
+  /**
+   * Return the Contract for the given LeadFyndrProfile.
+   * @deprecated
+   */
+  deprecatedContractGetDetailOfContractByLeadFyndr:
+    new ApiCallAsyncResourceFactory(
+      descriptors.deprecatedContractGetDetailOfContractByLeadFyndr,
+      baseClient.contract.deprecatedContractGetDetailOfContractByLeadFyndr,
     ).getApiResource,
   /**
    * Return the next TerminationDate for the ContractItem with the given ID.
@@ -641,6 +668,11 @@ const buildMarketplaceApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.extensionGetExtension,
     baseClient.marketplace.extensionGetExtension,
   ).getApiResource,
+  /** Get detailed statistics of an own Extension. */
+  extensionGetOwnExtensionStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.extensionGetOwnExtensionStatistics,
+    baseClient.marketplace.extensionGetOwnExtensionStatistics,
+  ).getApiResource,
   /** Get all open extension orders for given project */
   extensionGetProjectExtensionInstanceOrders: new ApiCallAsyncResourceFactory(
     descriptors.extensionGetProjectExtensionInstanceOrders,
@@ -773,11 +805,6 @@ const buildCustomerApi = (baseClient: MittwaldAPIV2Client) => ({
   listCustomers: new ApiCallAsyncResourceFactory(
     descriptors.customerListCustomers,
     baseClient.customer.listCustomers,
-  ).getApiResource,
-  /** Gets the Wallet of the Customer. */
-  getWallet: new ApiCallAsyncResourceFactory(
-    descriptors.customerGetWallet,
-    baseClient.customer.getWallet,
   ).getApiResource,
   /** Get a CustomerInvite. */
   getCustomerInvite: new ApiCallAsyncResourceFactory(
@@ -1077,6 +1104,124 @@ const buildFileApi = (baseClient: MittwaldAPIV2Client) => ({
   ).getApiResource,
 });
 
+const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
+  /**
+   * Get a usage-metrics breakdown for a server.
+   * @deprecated
+   */
+  deprecatedProjectGetServerUsageMetricsBreakdown:
+    new ApiCallAsyncResourceFactory(
+      descriptors.deprecatedProjectGetServerUsageMetricsBreakdown,
+      baseClient.project.deprecatedProjectGetServerUsageMetricsBreakdown,
+    ).getApiResource,
+  /**
+   * Get a usage-metrics breakdown for a project.
+   * @deprecated
+   */
+  deprecatedProjectGetUsageMetricsBreakdown: new ApiCallAsyncResourceFactory(
+    descriptors.deprecatedProjectGetUsageMetricsBreakdown,
+    baseClient.project.deprecatedProjectGetUsageMetricsBreakdown,
+  ).getApiResource,
+  /**
+   * Removed metrics passthrough; use the usage-metrics routes instead.
+   * @deprecated
+   */
+  deprecatedProjectMetricsPassthrough: new ApiCallAsyncResourceFactory(
+    descriptors.deprecatedProjectMetricsPassthrough,
+    baseClient.project.deprecatedProjectMetricsPassthrough,
+  ).getApiResource,
+  /** List Invites belonging to a Project. */
+  listInvitesForProject: new ApiCallAsyncResourceFactory(
+    descriptors.projectListInvitesForProject,
+    baseClient.project.listInvitesForProject,
+  ).getApiResource,
+  /** Get a ProjectInvite. */
+  getProjectInvite: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetProjectInvite,
+    baseClient.project.getProjectInvite,
+  ).getApiResource,
+  /** Get a ProjectMembership. */
+  getProjectMembership: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetProjectMembership,
+    baseClient.project.getProjectMembership,
+  ).getApiResource,
+  /** Get a Project. */
+  getProject: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetProject,
+    baseClient.project.getProject,
+  ).getApiResource,
+  /** Get a ProjectInvite by token. */
+  getProjectTokenInvite: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetProjectTokenInvite,
+    baseClient.project.getProjectTokenInvite,
+  ).getApiResource,
+  /** Get the executing user's membership in a Project. */
+  getSelfMembershipForProject: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetSelfMembershipForProject,
+    baseClient.project.getSelfMembershipForProject,
+  ).getApiResource,
+  /** Get usage metrics for a server. */
+  getServerUsageMetrics: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetServerUsageMetrics,
+    baseClient.project.getServerUsageMetrics,
+  ).getApiResource,
+  /** Get a Server. */
+  getServer: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetServer,
+    baseClient.project.getServer,
+  ).getApiResource,
+  /** Get usage metrics for a project. */
+  getUsageMetrics: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetUsageMetrics,
+    baseClient.project.getUsageMetrics,
+  ).getApiResource,
+  /** List Projects belonging to a Customer. */
+  listCustomerProjects: new ApiCallAsyncResourceFactory(
+    descriptors.projectListCustomerProjects,
+    baseClient.project.listCustomerProjects,
+  ).getApiResource,
+  /** List Memberships belonging to a Project. */
+  listMembershipsForProject: new ApiCallAsyncResourceFactory(
+    descriptors.projectListMembershipsForProject,
+    baseClient.project.listMembershipsForProject,
+  ).getApiResource,
+  /** Get the activities of a project. */
+  listProjectActivities: new ApiCallAsyncResourceFactory(
+    descriptors.projectListProjectActivities,
+    baseClient.project.listProjectActivities,
+  ).getApiResource,
+  /** List ProjectInvites belonging to the executing user. */
+  listProjectInvites: new ApiCallAsyncResourceFactory(
+    descriptors.projectListProjectInvites,
+    baseClient.project.listProjectInvites,
+  ).getApiResource,
+  /** List ProjectMemberships belonging to the executing user. */
+  listProjectMemberships: new ApiCallAsyncResourceFactory(
+    descriptors.projectListProjectMemberships,
+    baseClient.project.listProjectMemberships,
+  ).getApiResource,
+  /** List Projects belonging to the executing user. */
+  listProjects: new ApiCallAsyncResourceFactory(
+    descriptors.projectListProjects,
+    baseClient.project.listProjects,
+  ).getApiResource,
+  /** List Servers belonging to the executing user. */
+  listServers: new ApiCallAsyncResourceFactory(
+    descriptors.projectListServers,
+    baseClient.project.listServers,
+  ).getApiResource,
+  /** Get storage space Statistics belonging to a Project. */
+  storagespaceGetProjectStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.storagespaceGetProjectStatistics,
+    baseClient.project.storagespaceGetProjectStatistics,
+  ).getApiResource,
+  /** Get storage space Statistics belonging to a Server. */
+  storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.storagespaceGetServerStatistics,
+    baseClient.project.storagespaceGetServerStatistics,
+  ).getApiResource,
+});
+
 const buildUserApi = (baseClient: MittwaldAPIV2Client) => ({
   /**
    * Get your verified Email-Address.
@@ -1219,6 +1364,11 @@ const buildUserApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.userListApiTokens,
     baseClient.user.listApiTokens,
   ).getApiResource,
+  /** Get your registered passkeys. */
+  listPasskeys: new ApiCallAsyncResourceFactory(
+    descriptors.userListPasskeys,
+    baseClient.user.listPasskeys,
+  ).getApiResource,
   /**
    * Get your stored ssh-keys.
    * @deprecated
@@ -1292,7 +1442,11 @@ const buildUserApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.userOauthGetAuthorization,
     baseClient.user.oauthGetAuthorization,
   ).getApiResource,
-  /** Check if a password is leaked. */
+  /**
+ * Check if a password is leaked. Replaced by `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+
+ * @deprecated
+ */
   searchedLeakedPasswordsByRange: new ApiCallAsyncResourceFactory(
     descriptors.userSearchedLeakedPasswordsByRange,
     baseClient.user.searchedLeakedPasswordsByRange,
@@ -1320,217 +1474,11 @@ const buildUserApi = (baseClient: MittwaldAPIV2Client) => ({
   ).getApiResource,
 });
 
-const buildLeadFyndrApi = (baseClient: MittwaldAPIV2Client) => ({
-  /**
-   * Get your LeadFyndr request.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest,
-      baseClient.leadFyndr
-        .getExperimentalV2CustomersCustomerIdLeadFyndrProfileRequest,
-    ).getApiResource,
-  /**
-   * Get your LeadFyndr request.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest,
-      baseClient.leadFyndr
-        .getV2ExperimentalCustomersCustomerIdLeadFyndrProfileRequest,
-    ).getApiResource,
-  /** Get your LeadFyndr request. */
-  leadfyndrGetLeadFyndrProfileRequest: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfileRequest,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfileRequest,
-  ).getApiResource,
-  /**
-   * Get cities in DACH.
-   * @deprecated
-   */
-  getExperimentalV2Cities: new ApiCallAsyncResourceFactory(
-    descriptors.getExperimentalV2Cities,
-    baseClient.leadFyndr.getExperimentalV2Cities,
-  ).getApiResource,
-  /**
-   * Get cities in DACH.
-   * @deprecated
-   */
-  getV2ExperimentalCities: new ApiCallAsyncResourceFactory(
-    descriptors.getV2ExperimentalCities,
-    baseClient.leadFyndr.getV2ExperimentalCities,
-  ).getApiResource,
-  /** Get cities in DACH. */
-  leadfyndrGetCities: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetCities,
-    baseClient.leadFyndr.leadfyndrGetCities,
-  ).getApiResource,
-  /**
-   * Get lead tariff options. How many leads did you unlock this month?
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff,
-      baseClient.leadFyndr
-        .getExperimentalV2CustomersCustomerIdLeadFyndrProfileTariff,
-    ).getApiResource,
-  /**
-   * Get lead tariff options. How many leads did you unlock this month?
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff,
-      baseClient.leadFyndr
-        .getV2ExperimentalCustomersCustomerIdLeadFyndrProfileTariff,
-    ).getApiResource,
-  /** Get lead tariff options. How many leads did you unlock this month? */
-  leadfyndrGetLeadFyndrProfileTariffOptions: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfileTariffOptions,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfileTariffOptions,
-  ).getApiResource,
-  /**
-   * Get your LeadFyndr profile.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdLeadFyndrProfile:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdLeadFyndrProfile,
-      baseClient.leadFyndr.getExperimentalV2CustomersCustomerIdLeadFyndrProfile,
-    ).getApiResource,
-  /**
-   * Get your LeadFyndr profile.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdLeadFyndrProfile:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdLeadFyndrProfile,
-      baseClient.leadFyndr.getV2ExperimentalCustomersCustomerIdLeadFyndrProfile,
-    ).getApiResource,
-  /** Get your LeadFyndr profile. */
-  leadfyndrGetLeadFyndrProfile: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfile,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfile,
-  ).getApiResource,
-  /**
-   * Get a simple lead. Use the unlocked route for more detail leads.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdLeadsLeadId:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdLeadsLeadId,
-      baseClient.leadFyndr.getExperimentalV2CustomersCustomerIdLeadsLeadId,
-    ).getApiResource,
-  /**
-   * Get a simple lead. Use the unlocked route for more detail leads.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdLeadsLeadId:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdLeadsLeadId,
-      baseClient.leadFyndr.getV2ExperimentalCustomersCustomerIdLeadsLeadId,
-    ).getApiResource,
-  /** Get a simple lead. Use the unlocked route for more detail leads. */
-  leadfyndrGetLead: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLead,
-    baseClient.leadFyndr.leadfyndrGetLead,
-  ).getApiResource,
-  /**
-   * Get unlocked leads export history for the given customerId.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdUnlockedLeadsExports:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsExports,
-      baseClient.leadFyndr
-        .getExperimentalV2CustomersCustomerIdUnlockedLeadsExports,
-    ).getApiResource,
-  /**
-   * Get unlocked leads export history for the given customerId.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdUnlockedLeadsExports:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsExports,
-      baseClient.leadFyndr
-        .getV2ExperimentalCustomersCustomerIdUnlockedLeadsExports,
-    ).getApiResource,
-  /** Get unlocked leads export history for the given customerId. */
-  leadfyndrGetLeadsExportHistory: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadsExportHistory,
-    baseClient.leadFyndr.leadfyndrGetLeadsExportHistory,
-  ).getApiResource,
-  /**
-   * Get a detail of a unlocked lead. Organisation can unlock leads.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId,
-      baseClient.leadFyndr
-        .getExperimentalV2CustomersCustomerIdUnlockedLeadsLeadId,
-    ).getApiResource,
-  /**
-   * Get a detail of a unlocked lead. Organisation can unlock leads.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId,
-      baseClient.leadFyndr
-        .getV2ExperimentalCustomersCustomerIdUnlockedLeadsLeadId,
-    ).getApiResource,
-  /** Get a detail of a unlocked lead. Organisation can unlock leads. */
-  leadfyndrGetUnlockedLead: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetUnlockedLead,
-    baseClient.leadFyndr.leadfyndrGetUnlockedLead,
-  ).getApiResource,
-  /**
-   * Get all leads. Use the unlocked routes for more lead details.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdLeads: new ApiCallAsyncResourceFactory(
-    descriptors.getExperimentalV2CustomersCustomerIdLeads,
-    baseClient.leadFyndr.getExperimentalV2CustomersCustomerIdLeads,
-  ).getApiResource,
-  /**
-   * Get all leads. Use the unlocked routes for more lead details.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdLeads: new ApiCallAsyncResourceFactory(
-    descriptors.getV2ExperimentalCustomersCustomerIdLeads,
-    baseClient.leadFyndr.getV2ExperimentalCustomersCustomerIdLeads,
-  ).getApiResource,
-  /** Get all leads. Use the unlocked routes for more lead details. */
-  leadfyndrListLeads: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrListLeads,
-    baseClient.leadFyndr.leadfyndrListLeads,
-  ).getApiResource,
-  /**
-   * Get all unlocked leads. Organisation can unlock leads.
-   * @deprecated
-   */
-  getExperimentalV2CustomersCustomerIdUnlockedLeads:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getExperimentalV2CustomersCustomerIdUnlockedLeads,
-      baseClient.leadFyndr.getExperimentalV2CustomersCustomerIdUnlockedLeads,
-    ).getApiResource,
-  /**
-   * Get all unlocked leads. Organisation can unlock leads.
-   * @deprecated
-   */
-  getV2ExperimentalCustomersCustomerIdUnlockedLeads:
-    new ApiCallAsyncResourceFactory(
-      descriptors.getV2ExperimentalCustomersCustomerIdUnlockedLeads,
-      baseClient.leadFyndr.getV2ExperimentalCustomersCustomerIdUnlockedLeads,
-    ).getApiResource,
-  /** Get all unlocked leads. Organisation can unlock leads. */
-  leadfyndrListUnlockedLeads: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrListUnlockedLeads,
-    baseClient.leadFyndr.leadfyndrListUnlockedLeads,
+const buildHibpApi = (baseClient: MittwaldAPIV2Client) => ({
+  /** Get the leaked-password suffixes of a SHA-1 prefix. */
+  getCompromisedPasswordHashRange: new ApiCallAsyncResourceFactory(
+    descriptors.hibpGetCompromisedPasswordHashRange,
+    baseClient.hibp.getCompromisedPasswordHashRange,
   ).getApiResource,
 });
 
@@ -1662,6 +1610,11 @@ const buildNotificationApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.notificationsCountUnreadNotifications,
     baseClient.notification.scountUnreadNotifications,
   ).getApiResource,
+  /** Get the notification settings the executing user adjusted. */
+  sgetNotificationSettingsOverrides: new ApiCallAsyncResourceFactory(
+    descriptors.notificationsGetNotificationSettingsOverrides,
+    baseClient.notification.sgetNotificationSettingsOverrides,
+  ).getApiResource,
   /** Get notification settings for a user. */
   sgetNotificationSettings: new ApiCallAsyncResourceFactory(
     descriptors.notificationsGetNotificationSettings,
@@ -1705,89 +1658,6 @@ const buildPageInsightsApi = (baseClient: MittwaldAPIV2Client) => ({
   pageinsightsListPerformanceDataForProject: new ApiCallAsyncResourceFactory(
     descriptors.pageinsightsListPerformanceDataForProject,
     baseClient.pageInsights.pageinsightsListPerformanceDataForProject,
-  ).getApiResource,
-});
-
-const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
-  /** List Invites belonging to a Project. */
-  listInvitesForProject: new ApiCallAsyncResourceFactory(
-    descriptors.projectListInvitesForProject,
-    baseClient.project.listInvitesForProject,
-  ).getApiResource,
-  /** Get a ProjectInvite. */
-  getProjectInvite: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetProjectInvite,
-    baseClient.project.getProjectInvite,
-  ).getApiResource,
-  /** Get a ProjectMembership. */
-  getProjectMembership: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetProjectMembership,
-    baseClient.project.getProjectMembership,
-  ).getApiResource,
-  /** Get a Project. */
-  getProject: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetProject,
-    baseClient.project.getProject,
-  ).getApiResource,
-  /** Get a ProjectInvite by token. */
-  getProjectTokenInvite: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetProjectTokenInvite,
-    baseClient.project.getProjectTokenInvite,
-  ).getApiResource,
-  /** Get the executing user's membership in a Project. */
-  getSelfMembershipForProject: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetSelfMembershipForProject,
-    baseClient.project.getSelfMembershipForProject,
-  ).getApiResource,
-  /** Get a Server. */
-  getServer: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetServer,
-    baseClient.project.getServer,
-  ).getApiResource,
-  /** List Projects belonging to a Customer. */
-  listCustomerProjects: new ApiCallAsyncResourceFactory(
-    descriptors.projectListCustomerProjects,
-    baseClient.project.listCustomerProjects,
-  ).getApiResource,
-  /** List Memberships belonging to a Project. */
-  listMembershipsForProject: new ApiCallAsyncResourceFactory(
-    descriptors.projectListMembershipsForProject,
-    baseClient.project.listMembershipsForProject,
-  ).getApiResource,
-  /** Get the activities of a project. */
-  listProjectActivities: new ApiCallAsyncResourceFactory(
-    descriptors.projectListProjectActivities,
-    baseClient.project.listProjectActivities,
-  ).getApiResource,
-  /** List ProjectInvites belonging to the executing user. */
-  listProjectInvites: new ApiCallAsyncResourceFactory(
-    descriptors.projectListProjectInvites,
-    baseClient.project.listProjectInvites,
-  ).getApiResource,
-  /** List ProjectMemberships belonging to the executing user. */
-  listProjectMemberships: new ApiCallAsyncResourceFactory(
-    descriptors.projectListProjectMemberships,
-    baseClient.project.listProjectMemberships,
-  ).getApiResource,
-  /** List Projects belonging to the executing user. */
-  listProjects: new ApiCallAsyncResourceFactory(
-    descriptors.projectListProjects,
-    baseClient.project.listProjects,
-  ).getApiResource,
-  /** List Servers belonging to the executing user. */
-  listServers: new ApiCallAsyncResourceFactory(
-    descriptors.projectListServers,
-    baseClient.project.listServers,
-  ).getApiResource,
-  /** Get storage space Statistics belonging to a Project. */
-  storagespaceGetProjectStatistics: new ApiCallAsyncResourceFactory(
-    descriptors.storagespaceGetProjectStatistics,
-    baseClient.project.storagespaceGetProjectStatistics,
-  ).getApiResource,
-  /** Get storage space Statistics belonging to a Server. */
-  storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
-    descriptors.storagespaceGetServerStatistics,
-    baseClient.project.storagespaceGetServerStatistics,
   ).getApiResource,
 });
 
@@ -1886,6 +1756,9 @@ export class MittwaldAPIV2ClientReact {
   /** The AI hosting provides access to multiple large language and embedding models – GDPR compliant and hosted in Germany. */
   public readonly aiHosting: ReturnType<typeof buildAiHostingApi>;
 
+  /** The AIssistant API lets you chat with the mStudio assistant about mittwald products and manage your saved chats. */
+  public readonly aissistant: ReturnType<typeof buildAissistantApi>;
+
   /** The App API allows you to manage your apps within a project, and all the system softwares that are installed as dependencies. */
   public readonly app: ReturnType<typeof buildAppApi>;
 
@@ -1922,11 +1795,14 @@ export class MittwaldAPIV2ClientReact {
   /** The file API allows you to manage your files, for example for conversations attachments and avatar uploads. */
   public readonly file: ReturnType<typeof buildFileApi>;
 
+  /** The project API allows you to manage your projects, and also any kinds of user memberships concerning these projects. */
+  public readonly project: ReturnType<typeof buildProjectApi>;
+
   /** The user API allows you to manage your own user and access information of other users that might be visible to you. */
   public readonly user: ReturnType<typeof buildUserApi>;
 
-  /** The lead fyndr api allow you to manage you leads and your fyndr profile. */
-  public readonly leadFyndr: ReturnType<typeof buildLeadFyndrApi>;
+  /** Look up compromised password hashes by SHA-1 prefix using k-anonymity ranges and manage mittwald's own list of compromised hashes. */
+  public readonly hibp: ReturnType<typeof buildHibpApi>;
 
   /** The license API allows you to manage your paid licenses. */
   public readonly license: ReturnType<typeof buildLicenseApi>;
@@ -1943,9 +1819,6 @@ export class MittwaldAPIV2ClientReact {
   /** The page insights API allows you to get page insights information. */
   public readonly pageInsights: ReturnType<typeof buildPageInsightsApi>;
 
-  /** The project API allows you to manage your projects, and also any kinds of user memberships concerning these projects. */
-  public readonly project: ReturnType<typeof buildProjectApi>;
-
   /** The filesystem API allows you to directly access the filesystem of your project. */
   public readonly projectFileSystem: ReturnType<
     typeof buildProjectFileSystemApi
@@ -1956,6 +1829,8 @@ export class MittwaldAPIV2ClientReact {
 
   private constructor(baseClient: MittwaldAPIV2Client) {
     this.aiHosting = buildAiHostingApi(baseClient);
+
+    this.aissistant = buildAissistantApi(baseClient);
 
     this.app = buildAppApi(baseClient);
 
@@ -1981,9 +1856,11 @@ export class MittwaldAPIV2ClientReact {
 
     this.file = buildFileApi(baseClient);
 
+    this.project = buildProjectApi(baseClient);
+
     this.user = buildUserApi(baseClient);
 
-    this.leadFyndr = buildLeadFyndrApi(baseClient);
+    this.hibp = buildHibpApi(baseClient);
 
     this.license = buildLicenseApi(baseClient);
 
@@ -1994,8 +1871,6 @@ export class MittwaldAPIV2ClientReact {
     this.notification = buildNotificationApi(baseClient);
 
     this.pageInsights = buildPageInsightsApi(baseClient);
-
-    this.project = buildProjectApi(baseClient);
 
     this.projectFileSystem = buildProjectFileSystemApi(baseClient);
 
