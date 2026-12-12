@@ -4,6 +4,7 @@ import { asyncStringJoin } from "../../asyncStringJoin.js";
 import { Paths } from "./Paths.js";
 import { TypeCompilationOptions } from "../CodeGenerationModel.js";
 import { OpenAPIV3 } from "openapi-types";
+import { operationKeys } from "./operationKeys.js";
 
 export class Path {
   public readonly paths: Paths;
@@ -17,9 +18,11 @@ export class Path {
   ) {
     this.paths = paths;
     this.name = name;
-    this.operations = Object.values(OpenAPIV3.HttpMethods)
+    this.operations = operationKeys
       .map((method) => {
-        const operationDoc = operationsDoc[method];
+        const operationDoc = (
+          operationsDoc as Record<string, OpenAPIV3.OperationObject | undefined>
+        )[method];
         if (operationDoc && operationDoc.deprecated !== true) {
           return Operation.fromDoc(this, method, operationDoc);
         }

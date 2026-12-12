@@ -6,10 +6,12 @@ import openApiSchemaValidatorModule from "openapi-schema-validator";
 import type {
   IOpenAPISchemaValidator,
   OpenAPISchemaValidatorArgs,
+  OpenAPISchemaValidatorResult,
 } from "openapi-schema-validator";
 import { convert } from "swagger2openapi";
 import { ux } from "@oclif/core";
 import { openApiSchemaValidatorExtensions } from "./openApiSchemaValidatorExtensions.js";
+import { Validator as OpenAPI31Validator } from "@seriousme/openapi-schema-validator";
 
 type OpenAPISchemaValidatorConstructor = new (
   args: OpenAPISchemaValidatorArgs,
@@ -33,6 +35,37 @@ const validator = new OpenAPISchemaValidator({
   version: 3,
   extensions: openApiSchemaValidatorExtensions,
 });
+
+/**
+ * `openapi-schema-validator` only knows OpenAPI 2.0 and 3.0. Documents of
+ * OpenAPI 3.1 and 3.2 (JSON Schema 2020-12: `type` lists, `{type: "null"}`, the
+ * `query` operation of 3.2) are validated with
+ * `@seriousme/openapi-schema-validator` instead.
+ */
+const usesJsonSchema2020 = (version: string): boolean =>
+  /^3\.[12]\./.test(version);
+
+const validate = async (
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  doc: any,
+): Promise<OpenAPISchemaValidatorResult["errors"]> => {
+  if (!usesJsonSchema2020(String(doc.openapi))) {
+    return (await validator.validate(doc)).errors;
+  }
+
+  // The validator resolves refs into the document it is given, so it gets a copy.
+  const result = await new OpenAPI31Validator().validate(structuredClone(doc));
+  if (result.valid) {
+    return [];
+  }
+
+  // Both validators report Ajv error objects; a plain string means the document could not be read at all.
+  return (
+    Array.isArray(result.errors)
+      ? result.errors
+      : [{ message: result.errors ?? "invalid document" }]
+  ) as OpenAPISchemaValidatorResult["errors"];
+};
 
 interface ParserOptions {
   skipValidation?: boolean;
@@ -69,10 +102,10 @@ export class OpenApiSpec {
       const { skipValidation = false } = opts;
       doc = await OpenApiSpec.convertToOpenApi(doc);
 
-      const validationResult = await validator.validate(doc);
+      const validationErrors = await validate(doc);
 
-      if (validationResult.errors.length > 0 && !skipValidation) {
-        throw new OpenAPISchemaValidationError(validationResult.errors);
+      if (validationErrors.length > 0 && !skipValidation) {
+        throw new OpenAPISchemaValidationError(validationErrors);
       }
 
       return new OpenApiSpec(doc as OpenAPIV3.Document);

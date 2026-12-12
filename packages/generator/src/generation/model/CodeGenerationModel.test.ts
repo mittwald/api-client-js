@@ -412,3 +412,42 @@ describe("optional headers", () => {
     );
   });
 });
+
+describe("query operations (OpenAPI 3.2)", () => {
+  const docWithQuery = (): OpenAPIV3.Document => {
+    const doc = makePetstoreDoc();
+    (doc.paths["/pets"] as Record<string, unknown>).query = {
+      operationId: "searchPets",
+      tags: ["pet"],
+      requestBody: {
+        required: true,
+        content: {
+          "application/json": {
+            schema: {
+              type: "object",
+              properties: { name: { type: ["string", "null"] } },
+            },
+          },
+        },
+      },
+      responses: { "200": { description: "ok" } },
+    };
+    return doc;
+  };
+
+  test("emits a descriptor with the method QUERY", () => {
+    const descriptors = flat(
+      buildModel(docWithQuery()).paths.compileDescriptors(),
+    );
+
+    expect(descriptors).toContain("searchPets");
+    expect(descriptors).toContain('method: "QUERY"');
+  });
+
+  test("compiles the request body of a query operation with null types", async () => {
+    const types = flat(await compile(docWithQuery()));
+
+    expect(types).toContain("namespace Query");
+    expect(types).toContain("name?: string | null");
+  });
+});
