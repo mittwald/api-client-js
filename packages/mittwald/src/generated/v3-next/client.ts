@@ -1817,6 +1817,26 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
     ),
+    /** Get a ScopedToken of a Project. */
+    getScopedToken: this.requestFunctionFactory(
+      descriptors.projectGetScopedToken,
+    ),
+    /** Revoke a ScopedToken of a Project. */
+    deleteScopedToken: this.requestFunctionFactory(
+      descriptors.projectDeleteScopedToken,
+    ),
+    /** Update a ScopedToken of a Project. */
+    updateScopedToken: this.requestFunctionFactory(
+      descriptors.projectUpdateScopedToken,
+    ),
+    /** List the ScopedTokens of a Project. */
+    listScopedTokens: this.requestFunctionFactory(
+      descriptors.projectListScopedTokens,
+    ),
+    /** Create a ScopedToken for a Project. */
+    createScopedToken: this.requestFunctionFactory(
+      descriptors.projectCreateScopedToken,
+    ),
   };
 
   /** The filesystem API allows you to directly access the filesystem of your project. */

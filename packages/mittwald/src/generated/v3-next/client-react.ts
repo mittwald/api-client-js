@@ -1171,6 +1171,16 @@ const buildProjectApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
   ).getApiResource,
+  /** Get a ScopedToken of a Project. */
+  getScopedToken: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedToken,
+    baseClient.project.getScopedToken,
+  ).getApiResource,
+  /** List the ScopedTokens of a Project. */
+  listScopedTokens: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokens,
+    baseClient.project.listScopedTokens,
+  ).getApiResource,
 });
 
 const buildProjectFileSystemApi = (baseClient: MittwaldAPIV3NextClient) => ({

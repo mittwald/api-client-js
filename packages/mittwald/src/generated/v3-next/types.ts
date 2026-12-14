@@ -4945,6 +4945,58 @@ export declare namespace MittwaldAPIV3Next {
           TStatus
         >;
     }
+
+    namespace ProjectGetScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
+    }
+
+    namespace ProjectDeleteScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectDeleteScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectDeleteScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectUpdateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectUpdateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectUpdateScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectListScopedTokens {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListScopedTokens
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListScopedTokens,
+          TStatus
+        >;
+    }
+
+    namespace ProjectCreateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectCreateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectCreateScopedToken,
+          TStatus
+        >;
+    }
   }
 
   namespace Components {
@@ -7532,315 +7584,6 @@ export declare namespace MittwaldAPIV3Next {
          * Price in cents.
          */
         priceInCents: number;
-      }
-
-      export interface DeMittwaldCensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
-      }
-
-      /**
-       * A condition on an organization. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusCustomerCondition {
-        /**
-         * Not implemented yet.
-         */
-        agency?: {};
-        /**
-         * The organization has an active AI hosting key (not blocked, not deleted).
-         */
-        aiHosting?: {};
-        contractItem?: {
-          /**
-           * Empty means any article.
-           */
-          articleIds?: string[];
-          /**
-           * Only items with a price above 0.
-           */
-          onlyPaid?: boolean;
-        };
-        /**
-         * Not implemented yet.
-         */
-        contributor?: {
-          states?: ("registered" | "unregistered")[];
-        };
-        customerIds?: {
-          /**
-           * @minItems 1
-           */
-          customerIds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * Matches organizations for which the condition does not hold.
-         */
-        negate?: boolean;
-        projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
-       */
-      export interface DeMittwaldCensusCustomerFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-        }[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type DeMittwaldCensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
-
-      /**
-       * A project the project conditions of the filter hit (projectWith, not negated).
-       */
-      export interface DeMittwaldCensusMatchedProject {
-        /**
-         * The project's description in mStudio. Empty if it has none.
-         */
-        name: string;
-        projectId: string;
-        shortId: string;
-      }
-
-      /**
-       * A condition on a project. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusProjectCondition {
-        app?: {
-          appId: string;
-          /**
-           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
-           */
-          systemSoftware?: {
-            systemSoftwareId: string;
-            versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-          }[];
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        cluster?: {
-          /**
-           * @minItems 1
-           */
-          clusterIds: [string, ...string[]];
-        };
-        database?: {
-          type: "mysql" | "redis";
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        domain?: {
-          /**
-           * @minItems 1
-           */
-          tlds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension installed in this project.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * The project has at least `minCount` mail addresses (archived ones do not count).
-         */
-        mailAddress?: {
-          /**
-           * Count only mailboxes, not forwards.
-           */
-          mailboxesOnly?: boolean;
-          /**
-           * 0 counts as 1.
-           */
-          minCount?: number;
-        };
-        /**
-         * Matches projects for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * One of these projects, e.g. the projects affected by an incident.
-         */
-        projectIds?: {
-          /**
-           * @minItems 1
-           */
-          projectIds: [string, ...string[]];
-        };
-        /**
-         * One of these projects by short id, case does not matter.
-         */
-        projectShortIds?: {
-          /**
-           * @minItems 1
-           */
-          projectShortIds: [string, ...string[]];
-        };
-        server?: {
-          /**
-           * @minItems 1
-           */
-          serverIds: [string, ...string[]];
-        };
-        systemSoftware?: {
-          systemSoftwareId: string;
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
-       */
-      export type DeMittwaldCensusProjectRoles =
-        "notset" | "owner" | "emailadmin" | "external";
-
-      export interface DeMittwaldCensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface DeMittwaldCensusSelection {
-        authorId: string;
-        /**
-         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
-         */
-        automatic: boolean;
-        createdAt: string;
-        /**
-         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
-         */
-        deleted: boolean;
-        description: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
-         */
-        filter:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
-        name: string;
-        recipientSelectionId: string;
-        recipientType: "customer" | "user";
-        /**
-         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
-         */
-        updatedAt: string;
-      }
-
-      export interface DeMittwaldCensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
-        name: string;
-        /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
-         */
-        recipientType: "customer" | "user";
-      }
-
-      export interface DeMittwaldCensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        userId: string;
-      }
-
-      /**
-       * A condition on a user. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusUserCondition {
-        /**
-         * The user is a member of an organization with one of the roles, for which all conditions hold.
-         */
-        customerWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles[];
-        };
-        /**
-         * Matches users for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * The user is a member of a project with one of the roles, for which all conditions hold.
-         */
-        projectWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectRoles[];
-        };
-        userIds?: {
-          /**
-           * @minItems 1
-           */
-          userIds: [string, ...string[]];
-        };
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
       }
 
       export interface DeMittwaldContainerAddTemplateComponent {
@@ -15961,10 +15704,6 @@ export declare namespace MittwaldAPIV3Next {
       namespace DeMittwaldCustomerFailedPreconditionError {
         export type ApplicationJson =
           MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      namespace DeMittwaldDnsGenericResponse {
-        export interface ApplicationJson {}
       }
 
       namespace DeMittwaldDomainSuccessResponse {
@@ -46512,6 +46251,278 @@ export declare namespace MittwaldAPIV3Next {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokensScopedTokenId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export interface RequestBody {
+            description?: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokens {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            description: string;
+            /**
+             * Must lie in the future. Without it, the ScopedToken does not expire.
+             */
+            expiresAt?: string | Date;
+            /**
+             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
+             *
+             * @minItems 1
+             */
+            scopes: [string, ...string[]];
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                expiresAt?: string;
+                id: string;
+                token: string;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
