@@ -8182,6 +8182,10 @@ export declare namespace MittwaldAPIV3Next {
          * Id of the Template used to create this stack, if one was used.
          */
         templateId?: string;
+        /**
+         * Schedule for automatic image updates (`x-update-schedule` in `PATCH /v2/stacks/{stackId}`); absent if no schedule is set. A missing `timezone` means UTC.
+         *
+         */
         updateSchedule?: {
           cron: string;
           timezone?: string;
@@ -8363,6 +8367,9 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       export interface DeMittwaldContainerUpdateRegistry {
+        /**
+         * Set to `null` to remove the credentials; omit it to keep them unchanged.
+         */
         credentials?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerSetRegistryCredentials | null;
         description?: string;
         /**
@@ -9899,7 +9906,9 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldDomainmigrationDomainNotMigratableValidationError {
         context: {
           reason: MittwaldAPIV3Next.Components.Schemas.DeMittwaldDomainmigrationDomainNotMigratableReason;
-          [k: string]: string;
+          [k: string]:
+            | string
+            | MittwaldAPIV3Next.Components.Schemas.DeMittwaldDomainmigrationDomainNotMigratableReason;
         };
         message: string;
         /**
@@ -14363,6 +14372,11 @@ export declare namespace MittwaldAPIV3Next {
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogSignupScopedTokenRevoked
           | MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogGenericAction;
         aggregate: MittwaldAPIV3Next.Components.Schemas.DeMittwaldActivitylogAggregateReference;
+        /**
+         * Credential used to execute the action. Null for historical events or actions without
+         * request credentials. Clients must treat unknown kind values like unknown.
+         *
+         */
         credential?: {
           /**
            * Last known name of the API token, including removed or expired tokens.
@@ -21008,7 +21022,7 @@ export declare namespace MittwaldAPIV3Next {
                * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
-            };
+            } | null;
             /**
              * A set of named volumes that should exist in this stack, keyed by volume name (matching the same
              * pattern as service names, up to 800 characters). Missing
@@ -21042,7 +21056,7 @@ export declare namespace MittwaldAPIV3Next {
                * IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`.
                */
               timezone?: string;
-            };
+            } | null;
           }
 
           export type Header =
@@ -24053,10 +24067,10 @@ export declare namespace MittwaldAPIV3Next {
 
           export interface RequestBody {
             contactPersonUserId?: string;
-            descriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceLocalizedDescription;
-            deviatingContractOwner?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContractOwner;
+            descriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceLocalizedDescription | null;
+            deviatingContractOwner?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContractOwner | null;
             deviatingName?: string;
-            deviatingSupportInformation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
+            deviatingSupportInformation?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta | null;
             homepage?: string;
             imprint?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContributorImprint;
           }
@@ -29334,7 +29348,7 @@ export declare namespace MittwaldAPIV3Next {
               expiresAt?: string | Date;
               message: string;
               startsAt?: string | Date;
-            };
+            } | null;
           }
 
           export type Header =
@@ -32623,24 +32637,26 @@ export declare namespace MittwaldAPIV3Next {
             /**
              * Set to null to remove the English short description.
              */
-            descriptionEn?: string;
-            detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions;
-            externalFrontends?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExternalComponent[];
+            descriptionEn?: string | null;
+            detailedDescriptions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceDetailedDescriptions | null;
+            externalFrontends?:
+              | MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExternalComponent[]
+              | null;
             frontendFragments?: {
               [
                 k: string
               ]: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceFrontendFragment;
-            };
+            } | null;
             name?: string;
             /**
              * Set to null to remove the English name.
              */
-            nameEn?: string;
+            nameEn?: string | null;
             scopes?: string[];
             subTitle?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSubTitle;
             support?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceSupportMeta;
             tags?: string[];
-            webhookUrls?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceWebhookUrls;
+            webhookUrls?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceWebhookUrls | null;
           }
 
           export type Header =
@@ -38617,7 +38633,7 @@ export declare namespace MittwaldAPIV3Next {
                 metrics?: {
                   createdAt: string;
                   name: string;
-                  score?: number;
+                  score?: number | null;
                   value: number;
                 }[];
                 moreDataAvailable?: string[];
@@ -42368,7 +42384,7 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
-            notificationThresholdInBytes?: number;
+            notificationThresholdInBytes?: number | null;
           }
 
           export type Header =
@@ -42495,7 +42511,7 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
-            notificationThresholdInBytes?: number;
+            notificationThresholdInBytes?: number | null;
           }
 
           export type Header =
