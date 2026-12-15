@@ -1561,13 +1561,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
       descriptors.deprecatedDomainGetHandleFields,
     ),
     /**
-     * Get File Service Reference for a Screenshot of a domain.
-     * @deprecated
-     */
-    deprecatedDomainGetScreenshotForDomain: this.requestFunctionFactory(
-      descriptors.deprecatedDomainGetScreenshotForDomain,
-    ),
-    /**
      * List Domains belonging to a Project.
      * @deprecated
      */
@@ -1715,10 +1708,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Get a Contact-Verification. */
     getContactVerification: this.requestFunctionFactory(
       descriptors.domainGetContactVerification,
-    ),
-    /** Get the latest screenshot's FileReference belonging to a Domain. */
-    getLatestScreenshot: this.requestFunctionFactory(
-      descriptors.domainGetLatestScreenshot,
     ),
     /** List Contact-Verifications belonging to the executing user. */
     listContactVerifications: this.requestFunctionFactory(
@@ -2423,6 +2412,26 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
+    ),
+    /** Get a ScopedToken of a Project. */
+    getScopedToken: this.requestFunctionFactory(
+      descriptors.projectGetScopedToken,
+    ),
+    /** Revoke a ScopedToken of a Project. */
+    deleteScopedToken: this.requestFunctionFactory(
+      descriptors.projectDeleteScopedToken,
+    ),
+    /** Update a ScopedToken of a Project. */
+    updateScopedToken: this.requestFunctionFactory(
+      descriptors.projectUpdateScopedToken,
+    ),
+    /** List the ScopedTokens of a Project. */
+    listScopedTokens: this.requestFunctionFactory(
+      descriptors.projectListScopedTokens,
+    ),
+    /** Create a ScopedToken for a Project. */
+    createScopedToken: this.requestFunctionFactory(
+      descriptors.projectCreateScopedToken,
     ),
   };
 

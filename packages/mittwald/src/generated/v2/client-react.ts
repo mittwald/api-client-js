@@ -916,14 +916,6 @@ const buildDomainApi = (baseClient: MittwaldAPIV2Client) => ({
     baseClient.domain.deprecatedDomainGetHandleFields,
   ).getApiResource,
   /**
-   * Get File Service Reference for a Screenshot of a domain.
-   * @deprecated
-   */
-  deprecatedDomainGetScreenshotForDomain: new ApiCallAsyncResourceFactory(
-    descriptors.deprecatedDomainGetScreenshotForDomain,
-    baseClient.domain.deprecatedDomainGetScreenshotForDomain,
-  ).getApiResource,
-  /**
    * List Domains belonging to a Project.
    * @deprecated
    */
@@ -989,11 +981,6 @@ const buildDomainApi = (baseClient: MittwaldAPIV2Client) => ({
   getContactVerification: new ApiCallAsyncResourceFactory(
     descriptors.domainGetContactVerification,
     baseClient.domain.getContactVerification,
-  ).getApiResource,
-  /** Get the latest screenshot's FileReference belonging to a Domain. */
-  getLatestScreenshot: new ApiCallAsyncResourceFactory(
-    descriptors.domainGetLatestScreenshot,
-    baseClient.domain.getLatestScreenshot,
   ).getApiResource,
   /** List Contact-Verifications belonging to the executing user. */
   listContactVerifications: new ApiCallAsyncResourceFactory(
@@ -1219,6 +1206,16 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
   storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
+  ).getApiResource,
+  /** Get a ScopedToken of a Project. */
+  getScopedToken: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedToken,
+    baseClient.project.getScopedToken,
+  ).getApiResource,
+  /** List the ScopedTokens of a Project. */
+  listScopedTokens: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokens,
+    baseClient.project.listScopedTokens,
   ).getApiResource,
 });
 
