@@ -774,11 +774,6 @@ const buildDomainApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.domainGetContactVerification,
     baseClient.domain.getContactVerification,
   ).getApiResource,
-  /** Get the latest screenshot's FileReference belonging to a Domain. */
-  getLatestScreenshot: new ApiCallAsyncResourceFactory(
-    descriptors.domainGetLatestScreenshot,
-    baseClient.domain.getLatestScreenshot,
-  ).getApiResource,
   /** List Contact-Verifications belonging to the executing user. */
   listContactVerifications: new ApiCallAsyncResourceFactory(
     descriptors.domainListContactVerifications,
@@ -1175,6 +1170,16 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
   storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
+  ).getApiResource,
+  /** Get a ScopedToken of a Project. */
+  getScopedToken: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedToken,
+    baseClient.project.getScopedToken,
+  ).getApiResource,
+  /** List the ScopedTokens of a Project. */
+  listScopedTokens: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokens,
+    baseClient.project.listScopedTokens,
   ).getApiResource,
 });
 

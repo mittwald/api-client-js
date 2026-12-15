@@ -1158,10 +1158,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     getContactVerification: this.requestFunctionFactory(
       descriptors.domainGetContactVerification,
     ),
-    /** Get the latest screenshot's FileReference belonging to a Domain. */
-    getLatestScreenshot: this.requestFunctionFactory(
-      descriptors.domainGetLatestScreenshot,
-    ),
     /** List Contact-Verifications belonging to the executing user. */
     listContactVerifications: this.requestFunctionFactory(
       descriptors.domainListContactVerifications,
@@ -1820,6 +1816,26 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
+    ),
+    /** Get a ScopedToken of a Project. */
+    getScopedToken: this.requestFunctionFactory(
+      descriptors.projectGetScopedToken,
+    ),
+    /** Revoke a ScopedToken of a Project. */
+    deleteScopedToken: this.requestFunctionFactory(
+      descriptors.projectDeleteScopedToken,
+    ),
+    /** Update a ScopedToken of a Project. */
+    updateScopedToken: this.requestFunctionFactory(
+      descriptors.projectUpdateScopedToken,
+    ),
+    /** List the ScopedTokens of a Project. */
+    listScopedTokens: this.requestFunctionFactory(
+      descriptors.projectListScopedTokens,
+    ),
+    /** Create a ScopedToken for a Project. */
+    createScopedToken: this.requestFunctionFactory(
+      descriptors.projectCreateScopedToken,
     ),
   };
 

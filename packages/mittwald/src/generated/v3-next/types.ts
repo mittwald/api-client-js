@@ -2500,17 +2500,6 @@ export declare namespace MittwaldAPIV3Next {
         >;
     }
 
-    namespace DomainGetLatestScreenshot {
-      type RequestData = InferredRequestData<
-        typeof descriptors.domainGetLatestScreenshot
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.domainGetLatestScreenshot,
-          TStatus
-        >;
-    }
-
     namespace DomainListContactVerifications {
       type RequestData = InferredRequestData<
         typeof descriptors.domainListContactVerifications
@@ -4954,6 +4943,58 @@ export declare namespace MittwaldAPIV3Next {
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<
           typeof descriptors.verificationVerifyCompany,
+          TStatus
+        >;
+    }
+
+    namespace ProjectGetScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
+    }
+
+    namespace ProjectDeleteScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectDeleteScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectDeleteScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectUpdateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectUpdateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectUpdateScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectListScopedTokens {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListScopedTokens
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListScopedTokens,
+          TStatus
+        >;
+    }
+
+    namespace ProjectCreateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectCreateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectCreateScopedToken,
           TStatus
         >;
     }
@@ -7546,315 +7587,6 @@ export declare namespace MittwaldAPIV3Next {
         priceInCents: number;
       }
 
-      export interface DeMittwaldCensusCustomer {
-        customerId: string;
-        customerNumber: string;
-        name: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        /**
-         * Members with one of the requested roles.
-         */
-        recipients: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusRecipient[];
-      }
-
-      /**
-       * A condition on an organization. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusCustomerCondition {
-        /**
-         * Not implemented yet.
-         */
-        agency?: {};
-        /**
-         * The organization has an active AI hosting key (not blocked, not deleted).
-         */
-        aiHosting?: {};
-        contractItem?: {
-          /**
-           * Empty means any article.
-           */
-          articleIds?: string[];
-          /**
-           * Only items with a price above 0.
-           */
-          onlyPaid?: boolean;
-        };
-        /**
-         * Not implemented yet.
-         */
-        contributor?: {
-          states?: ("registered" | "unregistered")[];
-        };
-        customerIds?: {
-          /**
-           * @minItems 1
-           */
-          customerIds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension, installed in the organization or one of its projects. For a certain project, use the project condition `extension` in `projectWith`.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * Matches organizations for which the condition does not hold.
-         */
-        negate?: boolean;
-        projectWith?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectMatch;
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all organizations.
-       */
-      export interface DeMittwaldCensusCustomerFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-        }[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.CustomerRoles`.
-       */
-      export type DeMittwaldCensusCustomerRoles =
-        "notset" | "owner" | "member" | "accountant";
-
-      /**
-       * A project the project conditions of the filter hit (projectWith, not negated).
-       */
-      export interface DeMittwaldCensusMatchedProject {
-        /**
-         * The project's description in mStudio. Empty if it has none.
-         */
-        name: string;
-        projectId: string;
-        shortId: string;
-      }
-
-      /**
-       * A condition on a project. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusProjectCondition {
-        app?: {
-          appId: string;
-          /**
-           * System software of the same installation, all must hold (e.g. WordPress running PHP below 8.1). Empty means any installation of the app.
-           */
-          systemSoftware?: {
-            systemSoftwareId: string;
-            versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-          }[];
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        cluster?: {
-          /**
-           * @minItems 1
-           */
-          clusterIds: [string, ...string[]];
-        };
-        database?: {
-          type: "mysql" | "redis";
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-        domain?: {
-          /**
-           * @minItems 1
-           */
-          tlds: [string, ...string[]];
-        };
-        /**
-         * A marketplace extension installed in this project.
-         */
-        extension?: {
-          /**
-           * Empty means any extension.
-           */
-          extensionIds?: string[];
-        };
-        /**
-         * The project has at least `minCount` mail addresses (archived ones do not count).
-         */
-        mailAddress?: {
-          /**
-           * Count only mailboxes, not forwards.
-           */
-          mailboxesOnly?: boolean;
-          /**
-           * 0 counts as 1.
-           */
-          minCount?: number;
-        };
-        /**
-         * Matches projects for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * One of these projects, e.g. the projects affected by an incident.
-         */
-        projectIds?: {
-          /**
-           * @minItems 1
-           */
-          projectIds: [string, ...string[]];
-        };
-        /**
-         * One of these projects by short id, case does not matter.
-         */
-        projectShortIds?: {
-          /**
-           * @minItems 1
-           */
-          projectShortIds: [string, ...string[]];
-        };
-        server?: {
-          /**
-           * @minItems 1
-           */
-          serverIds: [string, ...string[]];
-        };
-        systemSoftware?: {
-          systemSoftwareId: string;
-          versions?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusVersionRange;
-        };
-      }
-
-      /**
-       * All conditions hold for the same project.
-       */
-      export interface DeMittwaldCensusProjectMatch {
-        allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-      }
-
-      /**
-       * Same values as `de.mittwald.v1.membership.ProjectRoles`.
-       */
-      export type DeMittwaldCensusProjectRoles =
-        "notset" | "owner" | "emailadmin" | "external";
-
-      export interface DeMittwaldCensusRecipient {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles;
-        userId: string;
-      }
-
-      export interface DeMittwaldCensusSelection {
-        authorId: string;
-        /**
-         * Saved on the way, e.g. when a selection is handed over to a mass mailing, not under a chosen name.
-         */
-        automatic: boolean;
-        createdAt: string;
-        /**
-         * Deleted selections are not listed and cannot be resolved, but can still be fetched by id.
-         */
-        deleted: boolean;
-        description: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`.
-         */
-        filter:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerFilter
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserFilter;
-        name: string;
-        recipientSelectionId: string;
-        recipientType: "customer" | "user";
-        /**
-         * Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed.
-         */
-        updatedAt: string;
-      }
-
-      export interface DeMittwaldCensusSelectionInput {
-        description?: string;
-        /**
-         * `CustomerFilter` for `recipientType: customer`, `UserFilter` for `recipientType: user`. Without a filter, all customers or users match.
-         */
-        filter?: {};
-        name: string;
-        /**
-         * Customers get a message through their owner contact. To reach members with certain roles, select users with a `customerWith` condition.
-         */
-        recipientType: "customer" | "user";
-      }
-
-      export interface DeMittwaldCensusUser {
-        /**
-         * Primary e-mail address, lower-cased. Empty if the user has none.
-         */
-        email: string;
-        firstName: string;
-        lastName: string;
-        /**
-         * Projects the project conditions of the filter hit; empty if it has none.
-         */
-        projects: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusMatchedProject[];
-        userId: string;
-      }
-
-      /**
-       * A condition on a user. Exactly one of the conditions must be set.
-       */
-      export interface DeMittwaldCensusUserCondition {
-        /**
-         * The user is a member of an organization with one of the roles, for which all conditions hold.
-         */
-        customerWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusCustomerRoles[];
-        };
-        /**
-         * Matches users for which the condition does not hold.
-         */
-        negate?: boolean;
-        /**
-         * The user is a member of a project with one of the roles, for which all conditions hold.
-         */
-        projectWith?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectCondition[];
-          /**
-           * Empty means any role.
-           */
-          roles?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusProjectRoles[];
-        };
-        userIds?: {
-          /**
-           * @minItems 1
-           */
-          userIds: [string, ...string[]];
-        };
-      }
-
-      /**
-       * Groups are combined with OR, the conditions within a group with AND. Empty matches all users.
-       */
-      export interface DeMittwaldCensusUserFilter {
-        anyOf?: {
-          allOf?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCensusUserCondition[];
-        }[];
-      }
-
-      /**
-       * Versions from `min` (inclusive) to `max` (exclusive). Each bound is optional.
-       */
-      export interface DeMittwaldCensusVersionRange {
-        max?: string;
-        min?: string;
-      }
-
       export interface DeMittwaldContainerAddTemplateComponent {
         /**
          * The Template's Services and Volumes are added to the Stack and its domains are configured afterwards. A Service whose name already exists in the Stack is added with the suffix `_` and six random characters; the response does not report the new name, but the added Services carry the Template's ID as `templateId`. A Service name that differs from an existing one only in case results in `400`. For Templates with `deliveryBoxes`, the Services are added asynchronously while the Stack's `status` is `templateInstalling`.
@@ -8068,6 +7800,7 @@ export declare namespace MittwaldAPIV3Next {
         envs?: {
           [k: string]: string;
         };
+        healthcheck?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerHealthcheck;
         /**
          * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
@@ -8080,6 +7813,28 @@ export declare namespace MittwaldAPIV3Next {
          * @maxItems 200
          */
         ports?: string[];
+        /**
+         * Command to run in the container right after it was started (equivalent to the [Docker Compose `post_start` field](https://docs.docker.com/reference/compose-file/services/#post_start)). At most one hook is supported, and only its `command`. The container's command runs at the same time. If the hook fails, the container is stopped and restarted according to `restart`.
+         *
+         *
+         * @maxItems 1
+         */
+        post_start?:
+          | []
+          | [
+              MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook,
+            ];
+        /**
+         * Command to run in the container before it is stopped (equivalent to the [Docker Compose `pre_stop` field](https://docs.docker.com/reference/compose-file/services/#pre_stop)). At most one hook is supported, and only its `command`. The container is stopped once the hook finished or the stop grace period has passed.
+         *
+         *
+         * @maxItems 1
+         */
+        pre_stop?:
+          | []
+          | [
+              MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook,
+            ];
         /**
          * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. Defaults to `on-failure`, so omitting it resets the restart policy of an existing service to `on-failure`.
          *
@@ -8103,6 +7858,57 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldContainerDeploy {
         resources?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerResources;
+      }
+
+      /**
+       * Health check of the container, using the [Docker Compose `healthcheck` field](https://docs.docker.com/reference/compose-file/services/#healthcheck). The check runs inside the container. As with Docker, a failing check only marks the container as unhealthy and never restarts it: while the check fails, the container counts as not ready and is not reachable through its service name or connected ingress resources. A check defined in the image (`HEALTHCHECK` instruction) is not used.
+       *
+       */
+      export interface DeMittwaldContainerHealthcheck {
+        /**
+         * Disables the check; equivalent to `test: ["NONE"]`.
+         *
+         */
+        disable?: boolean;
+        /**
+         * Time between two checks, as a duration like `30s` or `1m30s`, between `1s` and `1h`. `0s` or omitted means `30s`.
+         *
+         */
+        interval?: string;
+        /**
+         * Number of consecutive failed checks after which the container counts as unhealthy. `0` or omitted means `3`.
+         */
+        retries?: number;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied.
+         */
+        start_interval?: string;
+        /**
+         * Accepted for compatibility with Docker Compose files, but currently not applied. Until the check succeeds for the first time, the container counts as not ready anyway; it is not restarted, whether or not a start period is set.
+         *
+         */
+        start_period?: string;
+        /**
+         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` (or just the command as a string) runs it with `/bin/sh -c`, and `["NONE"]` disables the check. Required unless `disable` is `true`. At most 64 elements (including `CMD`/`CMD-SHELL`) with a total length of at most 4096 bytes.
+         *
+         */
+        test?: string | string[];
+        /**
+         * Time after which a single check counts as failed, between `1s` and `5m`. `0s` or omitted means `30s`.
+         *
+         */
+        timeout?: string;
+      }
+
+      export interface DeMittwaldContainerLifecycleHook {
+        /**
+         * The command to run inside the container, as executable and arguments. It is not run in a shell; use `["/bin/sh", "-c", "<command>"]` for shell syntax. The Compose string form (`command: nginx -s quit`) is not supported. At most 64 elements with a total length of at most 4096 bytes.
+         *
+         *
+         * @minItems 1
+         * @maxItems 64
+         */
+        command: [string, ...string[]];
       }
 
       export interface DeMittwaldContainerServiceLogsAnalysis {
@@ -8153,6 +7959,11 @@ export declare namespace MittwaldAPIV3Next {
           [k: string]: string;
         };
         /**
+         * Replaces the health check of the service. To turn it off, send `{"disable": true}`; `null` is not accepted, so that generated clients can omit the property.
+         *
+         */
+        healthcheck?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerHealthcheck;
+        /**
          * The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.
          *
          */
@@ -8164,6 +7975,28 @@ export declare namespace MittwaldAPIV3Next {
          * @maxItems 200
          */
         ports?: string[];
+        /**
+         * Command to run in the container right after it was started (equivalent to the [Docker Compose `post_start` field](https://docs.docker.com/reference/compose-file/services/#post_start)). At most one hook is supported, and only its `command`. The container's command runs at the same time. If the hook fails, the container is stopped and restarted according to `restart`. `[]` removes the hook.
+         *
+         *
+         * @maxItems 1
+         */
+        post_start?:
+          | []
+          | [
+              MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook,
+            ];
+        /**
+         * Command to run in the container before it is stopped (equivalent to the [Docker Compose `pre_stop` field](https://docs.docker.com/reference/compose-file/services/#pre_stop)). At most one hook is supported, and only its `command`. The container is stopped once the hook finished or the stop grace period has passed. `[]` removes the hook.
+         *
+         *
+         * @maxItems 1
+         */
+        pre_stop?:
+          | []
+          | [
+              MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook,
+            ];
         /**
          * Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. When creating a new service, it defaults to `on-failure`; when omitted for an existing service, it is left unchanged.
          *
@@ -8211,6 +8044,7 @@ export declare namespace MittwaldAPIV3Next {
          *
          */
         description: string;
+        healthcheck?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerHealthcheck;
         id: string;
         /**
          * Message explaining the current state of the container. This may contain information about the current state of the container, or errors that occurred during deployment.
@@ -8218,14 +8052,22 @@ export declare namespace MittwaldAPIV3Next {
          */
         message?: string;
         pendingState: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerServiceState;
+        /**
+         * Command run in the container right after it was started.
+         */
+        post_start?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook[];
+        /**
+         * Command run in the container before it is stopped.
+         */
+        pre_stop?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerLifecycleHook[];
         projectId: string;
         /**
-         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.
+         * Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command, resource limits, restart policy) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest. The top-level `deploy` and `restartPolicy` are the values of `pendingState`.
          *
          */
         requiresRecreate: boolean;
         /**
-         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
+         * Configured restart policy of the container (`restart` in requests), equal to `pendingState.restartPolicy`; `deployedState.restartPolicy` is the one in effect. `unless-stopped` currently behaves like `on-failure`.
          *
          */
         restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
@@ -8250,6 +8092,7 @@ export declare namespace MittwaldAPIV3Next {
          *
          */
         command?: string[];
+        deploy?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerDeploy;
         /**
          * The container entrypoint (equivalent to the [Docker entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint)). When omitted, this defaults to the entrypoint defined in the image.
          *
@@ -8277,6 +8120,11 @@ export declare namespace MittwaldAPIV3Next {
          *
          */
         ports?: string[];
+        /**
+         * Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.
+         *
+         */
+        restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
         /**
          * Volume mounts of this container in the format `<source>:<target>[:ro]`, where `<source>` is either the name of a Volume of this Stack or an absolute path in the project file system, and `<target>` is an absolute path inside the container. Read-only mounts are shown with an `:ro` suffix; requests currently cannot create them, but existing Services may contain them.
          *
@@ -8320,7 +8168,7 @@ export declare namespace MittwaldAPIV3Next {
         disabled: boolean;
         id: string;
         /**
-         * Generated, immutable identifier of the Stack (e.g. `st-XXXXXX`). Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
+         * Generated, immutable identifier of the Stack: `st-XXXXXX` for Stacks created through the API; the legacy default Stack of a Project (whose `id` equals the Project's `id`) uses the Project's short ID (`p-XXXXXX`) instead. Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
          *
          */
         prefix: string;
@@ -8643,6 +8491,14 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldContractError {
         message: string;
         type: string;
+      }
+
+      /**
+       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       */
+      export interface DeMittwaldContractPendingPriceChange {
+        newArticles: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContractArticle[];
+        targetDate: string;
       }
 
       export interface DeMittwaldContractPrice {
@@ -10112,11 +9968,11 @@ export declare namespace MittwaldAPIV3Next {
       }
 
       /**
-       * Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified.
+       * Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified. With reason registryVerification it is the status of the registry's check of the holder data instead, which ends when the registry no longer reports it.
        */
       export interface DeMittwaldDomainOwnerVerification {
         /**
-         * The date by which the owner has to confirm the e-mail address. pending: After the deadline the domain is suspended or, for some domains, the status changes to failed first. failed: The date on which the domain gets suspended unless the owner has confirmed the address by then. suspended: The date on which the suspension was due. Not set once the owner has verified the address.
+         * The date by which the owner has to confirm the e-mail address. pending: After the deadline the domain is suspended or, for some domains, the status changes to failed first. failed: The date on which the domain gets suspended unless the owner has confirmed the address by then. suspended: The date on which the suspension was due. Not set once the owner has verified the address. With reason registryVerification it is the date on which the registry suspends the domain (pending). For suspended the registry reports no date; only the date of a preceding pending state may remain.
          */
         deadline?: string;
         /**
@@ -10124,7 +9980,15 @@ export declare namespace MittwaldAPIV3Next {
          */
         lastEmailSentAt?: string;
         /**
-         * pending: The owner has to confirm the e-mail address until the deadline. verified: The owner has confirmed the e-mail address. failed: The owner did not confirm the e-mail address until the deadline, but the domain is not suspended yet. The owner can still prevent the suspension by confirming the address until the new deadline. Only some domains pass through this status; the others change from pending directly to suspended. suspended: The domain is suspended because the owner did not confirm the e-mail address in time. It is reactivated after the owner has confirmed the address.
+         * Not set: e-mail verification. registryVerification: The registry checks the holder data (e.g. nic.at); resending the e-mail does not help.
+         */
+        reason?: "registryVerification";
+        /**
+         * When the registry revokes the suspended domain unless the holder is verified by then.
+         */
+        revocationDate?: string;
+        /**
+         * pending: The owner has to confirm the e-mail address until the deadline. verified: The owner has confirmed the e-mail address. failed: The owner did not confirm the e-mail address until the deadline, but the domain is not suspended yet. The owner can still prevent the suspension by confirming the address until the new deadline. Only some domains pass through this status; the others change from pending directly to suspended. suspended: The domain is suspended because the owner did not confirm the e-mail address in time. It is reactivated after the owner has confirmed the address. With reason registryVerification, pending means that the registry waits for the holder's proof and suspended that the registry has suspended the domain until the holder is verified.
          */
         status: "pending" | "verified" | "failed" | "suspended";
       }
@@ -10286,6 +10150,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         createdAt: string;
@@ -10597,6 +10462,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked?: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         createdAt?: string;
@@ -10642,6 +10508,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         publishedAt?: string;
         requestedChanges?: {
+          category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
           context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
           purgeScopes?: boolean;
           purgeWebhookUrls?: boolean;
@@ -10737,6 +10604,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         deletionDeadline?: string;
@@ -13910,12 +13778,8 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldActivitylogGenericAction {
         changes: {
           [k: string]: {
-            after?: {
-              [k: string]: unknown;
-            };
-            before?: {
-              [k: string]: unknown;
-            };
+            after?: unknown;
+            before?: unknown;
           };
         };
         name: string;
@@ -14706,34 +14570,6 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldRedirectusEmailInbox {
         email: string;
         password: string;
-      }
-
-      export interface DeMittwaldScreenshotTarget {
-        domain: string;
-        path?: string;
-        scheme: "http" | "https";
-      }
-
-      export interface DeMittwaldScreenshotTask {
-        executedAt?: string;
-        fileReference?: string;
-        id: string;
-        priority: number;
-        settings: MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotScreenshotSettings;
-        target: MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotTarget;
-        taskState?:
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldScreenshotLifecycleState
-          | MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      export type DeMittwaldScreenshotLifecycleState = string;
-
-      export interface DeMittwaldScreenshotScreenshotSettings {
-        dataType: "jpeg" | "png" | "webp";
-        delay: number;
-        height: number;
-        quality: number;
-        width: number;
       }
 
       export type DeMittwaldSshuserEntityTypes = "ssh" | "sftp";
@@ -15700,12 +15536,16 @@ export declare namespace MittwaldAPIV3Next {
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
 
       /**
-       * A confirmed price change for this contract item. It cannot be cancelled like a regular tariff change.
+       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
        */
-      export interface DeMittwaldContractPendingPriceChange {
-        newArticles: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContractArticle[];
-        targetDate: string;
-      }
+      export type DeMittwaldMarketplaceExtensionCategory =
+        | "ai"
+        | "development"
+        | "compliance"
+        | "productivity"
+        | "security"
+        | "performance"
+        | "agency";
 
       export interface DeMittwaldCommonsAddress {
         street: string;
@@ -15877,10 +15717,6 @@ export declare namespace MittwaldAPIV3Next {
       namespace DeMittwaldCustomerFailedPreconditionError {
         export type ApplicationJson =
           MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      namespace DeMittwaldDnsGenericResponse {
-        export interface ApplicationJson {}
       }
 
       namespace DeMittwaldDomainSuccessResponse {
@@ -21215,6 +21051,7 @@ export declare namespace MittwaldAPIV3Next {
 
           export type Query = {
             recreate?: boolean;
+            deferRollout?: boolean;
           };
         }
         namespace Responses {
@@ -29334,8 +29171,6 @@ export declare namespace MittwaldAPIV3Next {
 
     namespace V3NextDomainsHandleSchemaDomainName {}
 
-    namespace V3NextDomainsDomainIdScreenshotsNewest {}
-
     namespace V3NextProjectsProjectIdDomains {}
 
     namespace V3NextContributorsContributorIdExtensionsExtensionIdExtensionInstancesExtensionInstanceIdActionsDryRunWebhookKind {}
@@ -31315,54 +31150,6 @@ export declare namespace MittwaldAPIV3Next {
       }
     }
 
-    namespace V3NextDomainsLatestScreenshot {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {};
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {
-            domainName: string;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export interface ApplicationJson {
-                reference?: string;
-              }
-            }
-          }
-
-          namespace $404 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
     namespace V3NextContactVerifications {
       namespace Get {
         namespace Parameters {
@@ -32828,6 +32615,10 @@ export declare namespace MittwaldAPIV3Next {
              * Used to patch asset order.
              */
             assets?: string[];
+            /**
+             * For an extension that is verified or awaiting verification, the change becomes a request (`requestedChanges.category`) that mittwald reviews.
+             */
+            category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
             deprecation?: MittwaldAPIV3Next.Components.RequestSchemas.DeMittwaldMarketplaceExtensionDeprecation;
             description?: string;
             /**
@@ -33770,6 +33561,7 @@ export declare namespace MittwaldAPIV3Next {
           export type Query = {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             searchTerm?: string;
+            categories?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory[];
             includeDeprecated?: boolean;
             includeFree?: boolean;
             includeChargeable?: boolean;
@@ -33856,6 +33648,10 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
+            /**
+             * The marketplace category. It is required to request verification.
+             */
+            category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             description?: string;
             descriptionEn?: string;
@@ -35266,6 +35062,14 @@ export declare namespace MittwaldAPIV3Next {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressIngress;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
@@ -46513,6 +46317,278 @@ export declare namespace MittwaldAPIV3Next {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokensScopedTokenId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export interface RequestBody {
+            description?: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokens {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            description: string;
+            /**
+             * Must lie in the future. Without it, the ScopedToken does not expire.
+             */
+            expiresAt?: string | Date;
+            /**
+             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
+             *
+             * @minItems 1
+             */
+            scopes: [string, ...string[]];
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                expiresAt?: string;
+                id: string;
+                token: string;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
