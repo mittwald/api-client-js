@@ -11,7 +11,7 @@ import type {
 import { convert } from "swagger2openapi";
 import { ux } from "@oclif/core";
 import { openApiSchemaValidatorExtensions } from "./openApiSchemaValidatorExtensions.js";
-import { Validator as OpenAPI31Validator } from "@seriousme/openapi-schema-validator";
+import { Validator as OpenAPI32Validator } from "@seriousme/openapi-schema-validator";
 
 type OpenAPISchemaValidatorConstructor = new (
   args: OpenAPISchemaValidatorArgs,
@@ -38,23 +38,23 @@ const validator = new OpenAPISchemaValidator({
 
 /**
  * `openapi-schema-validator` only knows OpenAPI 2.0 and 3.0. Documents of
- * OpenAPI 3.1 and 3.2 (JSON Schema 2020-12: `type` lists, `{type: "null"}`, the
- * `query` operation of 3.2) are validated with
- * `@seriousme/openapi-schema-validator` instead.
+ * OpenAPI 3.2 (JSON Schema 2020-12: `type` lists, `{type: "null"}`, the `query`
+ * operation) are validated with `@seriousme/openapi-schema-validator` instead.
+ * OpenAPI 3.1 is not supported: the mittwald API spec goes from 3.0 to 3.2, so
+ * a 3.1 document still meets the 3.0 validator and is rejected.
  */
-const usesJsonSchema2020 = (version: string): boolean =>
-  /^3\.[12]\./.test(version);
+const isOpenAPI32 = (version: string): boolean => /^3\.2\./.test(version);
 
 const validate = async (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   doc: any,
 ): Promise<OpenAPISchemaValidatorResult["errors"]> => {
-  if (!usesJsonSchema2020(String(doc.openapi))) {
+  if (!isOpenAPI32(String(doc.openapi))) {
     return (await validator.validate(doc)).errors;
   }
 
   // The validator resolves refs into the document it is given, so it gets a copy.
-  const result = await new OpenAPI31Validator().validate(structuredClone(doc));
+  const result = await new OpenAPI32Validator().validate(structuredClone(doc));
   if (result.valid) {
     return [];
   }

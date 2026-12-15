@@ -250,7 +250,7 @@ describe("malformed input", () => {
   });
 });
 
-describe("OpenAPI 3.1 and 3.2 documents", () => {
+describe("OpenAPI 3.2 documents", () => {
   const document32 = {
     openapi: "3.2.0",
     info: { title: "Test", version: "1.0.0" },
@@ -276,7 +276,8 @@ describe("OpenAPI 3.1 and 3.2 documents", () => {
     },
   };
 
-  // The same document without the query operation, which only OpenAPI 3.2 has.
+  // The same document without the query operation, which only OpenAPI 3.2 has, so
+  // that only the version and the type lists can make it invalid.
   const { query: searchOperation } = document32.paths["/search"];
   const documentWithoutQuery = {
     ...document32,
@@ -289,18 +290,9 @@ describe("OpenAPI 3.1 and 3.2 documents", () => {
     expect(spec.document.openapi).toBe("3.2.0");
   });
 
-  test("a 3.1.0 document with type lists and null types validates", async () => {
-    const spec = await OpenApiSpec.parse({
-      ...documentWithoutQuery,
-      openapi: "3.1.0",
-    });
-
-    expect(spec.document.openapi).toBe("3.1.0");
-  });
-
-  test("a 3.1.0 document with a query operation is rejected", async () => {
+  test("a 3.1.0 document is rejected", async () => {
     await expect(
-      OpenApiSpec.parse({ ...document32, openapi: "3.1.0" }),
+      OpenApiSpec.parse({ ...documentWithoutQuery, openapi: "3.1.0" }),
     ).rejects.toThrow("Failed parsing OpenAPISpec");
   });
 
