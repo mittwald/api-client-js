@@ -10124,6 +10124,7 @@ export declare namespace MittwaldAPIV2 {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
         context: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
         contributorId: string;
         createdAt: string;
@@ -10435,6 +10436,7 @@ export declare namespace MittwaldAPIV2 {
          * @deprecated
          */
         blocked?: boolean;
+        category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
         context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
         contributorId: string;
         createdAt?: string;
@@ -10480,6 +10482,7 @@ export declare namespace MittwaldAPIV2 {
          */
         publishedAt?: string;
         requestedChanges?: {
+          category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
           context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
           purgeScopes?: boolean;
           purgeWebhookUrls?: boolean;
@@ -10572,6 +10575,7 @@ export declare namespace MittwaldAPIV2 {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
         context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
         contributorId: string;
         deletionDeadline?: string;
@@ -13745,12 +13749,8 @@ export declare namespace MittwaldAPIV2 {
       export interface ActivitylogGenericAction {
         changes: {
           [k: string]: {
-            after?: {
-              [k: string]: unknown;
-            };
-            before?: {
-              [k: string]: unknown;
-            };
+            after?: unknown;
+            before?: unknown;
           };
         };
         name: string;
@@ -15500,6 +15500,18 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
+       */
+      export type MarketplaceExtensionCategory =
+        | "ai"
+        | "development"
+        | "compliance"
+        | "productivity"
+        | "security"
+        | "performance"
+        | "agency";
 
       export interface CommonsAddress {
         street: string;
@@ -32629,6 +32641,10 @@ export declare namespace MittwaldAPIV2 {
              * Used to patch asset order.
              */
             assets?: string[];
+            /**
+             * For an extension that is verified or awaiting verification, the change becomes a request (`requestedChanges.category`) that mittwald reviews.
+             */
+            category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
             deprecation?: MittwaldAPIV2.Components.RequestSchemas.MarketplaceExtensionDeprecation;
             description?: string;
             /**
@@ -33573,6 +33589,7 @@ export declare namespace MittwaldAPIV2 {
           export type Query = {
             context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
             searchTerm?: string;
+            categories?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory[];
             includeDeprecated?: boolean;
             includeFree?: boolean;
             includeChargeable?: boolean;
@@ -33659,6 +33676,10 @@ export declare namespace MittwaldAPIV2 {
           };
 
           export interface RequestBody {
+            /**
+             * The marketplace category. It is required to request verification.
+             */
+            category?: MittwaldAPIV2.Components.Schemas.MarketplaceExtensionCategory;
             context?: MittwaldAPIV2.Components.Schemas.MarketplaceContext;
             description?: string;
             descriptionEn?: string;
@@ -35069,6 +35090,14 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.IngressIngress;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
             }
           }
 
