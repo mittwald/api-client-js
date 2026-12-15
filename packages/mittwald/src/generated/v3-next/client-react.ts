@@ -72,6 +72,29 @@ const buildAiHostingApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.aiHostingProjectGetPlans,
     baseClient.aiHosting.projectGetPlans,
   ).getApiResource,
+  /** Get all ai hosting keys the authenticated user can access. */
+  userGetKeys: new ApiCallAsyncResourceFactory(
+    descriptors.aiHostingUserGetKeys,
+    baseClient.aiHosting.userGetKeys,
+  ).getApiResource,
+  /** Get all ai hosting plans the authenticated user can access. */
+  userGetPlans: new ApiCallAsyncResourceFactory(
+    descriptors.aiHostingUserGetPlans,
+    baseClient.aiHosting.userGetPlans,
+  ).getApiResource,
+});
+
+const buildAissistantApi = (baseClient: MittwaldAPIV3NextClient) => ({
+  /** Get one chat of the authenticated user. */
+  getChat: new ApiCallAsyncResourceFactory(
+    descriptors.aissistantGetChat,
+    baseClient.aissistant.getChat,
+  ).getApiResource,
+  /** List the chats of the authenticated user. */
+  listChats: new ApiCallAsyncResourceFactory(
+    descriptors.aissistantListChats,
+    baseClient.aissistant.listChats,
+  ).getApiResource,
 });
 
 const buildAppApi = (baseClient: MittwaldAPIV3NextClient) => ({
@@ -269,7 +292,7 @@ const buildContainerApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.containerListAccessibleServices,
     baseClient.container.listAccessibleServices,
   ).getApiResource,
-  /** List Stacks belonging to the executing user. */
+  /** List Stacks of the Projects in which the executing user is owner or external member. */
   listSelfStacks: new ApiCallAsyncResourceFactory(
     descriptors.containerListSelfStacks,
     baseClient.container.listSelfStacks,
@@ -316,11 +339,6 @@ const buildContractApi = (baseClient: MittwaldAPIV3NextClient) => ({
   getDetailOfContractByDomain: new ApiCallAsyncResourceFactory(
     descriptors.contractGetDetailOfContractByDomain,
     baseClient.contract.getDetailOfContractByDomain,
-  ).getApiResource,
-  /** Return the Contract for the given LeadFyndrProfile. */
-  getDetailOfContractByLeadFyndr: new ApiCallAsyncResourceFactory(
-    descriptors.contractGetDetailOfContractByLeadFyndr,
-    baseClient.contract.getDetailOfContractByLeadFyndr,
   ).getApiResource,
   /** Return the Contract for the given License. */
   getDetailOfContractByLicense: new ApiCallAsyncResourceFactory(
@@ -490,6 +508,11 @@ const buildMarketplaceApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.extensionGetExtension,
     baseClient.marketplace.extensionGetExtension,
   ).getApiResource,
+  /** Get detailed statistics of an own Extension. */
+  extensionGetOwnExtensionStatistics: new ApiCallAsyncResourceFactory(
+    descriptors.extensionGetOwnExtensionStatistics,
+    baseClient.marketplace.extensionGetOwnExtensionStatistics,
+  ).getApiResource,
   /** Get all open extension orders for given project */
   extensionGetProjectExtensionInstanceOrders: new ApiCallAsyncResourceFactory(
     descriptors.extensionGetProjectExtensionInstanceOrders,
@@ -614,11 +637,6 @@ const buildCustomerApi = (baseClient: MittwaldAPIV3NextClient) => ({
   listCustomers: new ApiCallAsyncResourceFactory(
     descriptors.customerListCustomers,
     baseClient.customer.listCustomers,
-  ).getApiResource,
-  /** Gets the Wallet of the Customer. */
-  getWallet: new ApiCallAsyncResourceFactory(
-    descriptors.customerGetWallet,
-    baseClient.customer.getWallet,
   ).getApiResource,
   /** Get a CustomerInvite. */
   getCustomerInvite: new ApiCallAsyncResourceFactory(
@@ -756,11 +774,6 @@ const buildDomainApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.domainGetContactVerification,
     baseClient.domain.getContactVerification,
   ).getApiResource,
-  /** Get the latest screenshot's FileReference belonging to a Domain. */
-  getLatestScreenshot: new ApiCallAsyncResourceFactory(
-    descriptors.domainGetLatestScreenshot,
-    baseClient.domain.getLatestScreenshot,
-  ).getApiResource,
   /** List Contact-Verifications belonging to the executing user. */
   listContactVerifications: new ApiCallAsyncResourceFactory(
     descriptors.domainListContactVerifications,
@@ -846,51 +859,11 @@ const buildFileApi = (baseClient: MittwaldAPIV3NextClient) => ({
   ).getApiResource,
 });
 
-const buildLeadFyndrApi = (baseClient: MittwaldAPIV3NextClient) => ({
-  /** Get your LeadFyndr request. */
-  leadfyndrGetLeadFyndrProfileRequest: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfileRequest,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfileRequest,
-  ).getApiResource,
-  /** Get cities in DACH. */
-  leadfyndrGetCities: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetCities,
-    baseClient.leadFyndr.leadfyndrGetCities,
-  ).getApiResource,
-  /** Get lead tariff options. How many leads did you unlock this month? */
-  leadfyndrGetLeadFyndrProfileTariffOptions: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfileTariffOptions,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfileTariffOptions,
-  ).getApiResource,
-  /** Get your LeadFyndr profile. */
-  leadfyndrGetLeadFyndrProfile: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadFyndrProfile,
-    baseClient.leadFyndr.leadfyndrGetLeadFyndrProfile,
-  ).getApiResource,
-  /** Get a simple lead. Use the unlocked route for more detail leads. */
-  leadfyndrGetLead: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLead,
-    baseClient.leadFyndr.leadfyndrGetLead,
-  ).getApiResource,
-  /** Get unlocked leads export history for the given customerId. */
-  leadfyndrGetLeadsExportHistory: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetLeadsExportHistory,
-    baseClient.leadFyndr.leadfyndrGetLeadsExportHistory,
-  ).getApiResource,
-  /** Get a detail of a unlocked lead. Organisation can unlock leads. */
-  leadfyndrGetUnlockedLead: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrGetUnlockedLead,
-    baseClient.leadFyndr.leadfyndrGetUnlockedLead,
-  ).getApiResource,
-  /** Get all leads. Use the unlocked routes for more lead details. */
-  leadfyndrListLeads: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrListLeads,
-    baseClient.leadFyndr.leadfyndrListLeads,
-  ).getApiResource,
-  /** Get all unlocked leads. Organisation can unlock leads. */
-  leadfyndrListUnlockedLeads: new ApiCallAsyncResourceFactory(
-    descriptors.leadfyndrListUnlockedLeads,
-    baseClient.leadFyndr.leadfyndrListUnlockedLeads,
+const buildHibpApi = (baseClient: MittwaldAPIV3NextClient) => ({
+  /** Get the leaked-password suffixes of a SHA-1 prefix. */
+  getCompromisedPasswordHashRange: new ApiCallAsyncResourceFactory(
+    descriptors.hibpGetCompromisedPasswordHashRange,
+    baseClient.hibp.getCompromisedPasswordHashRange,
   ).getApiResource,
 });
 
@@ -974,6 +947,16 @@ const buildNotificationApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.notificationsCountUnreadNotifications,
     baseClient.notification.scountUnreadNotifications,
   ).getApiResource,
+  /** Get the notification settings the executing user adjusted. */
+  sgetNotificationSettingsOverrides: new ApiCallAsyncResourceFactory(
+    descriptors.notificationsGetNotificationSettingsOverrides,
+    baseClient.notification.sgetNotificationSettingsOverrides,
+  ).getApiResource,
+  /** Get notification settings for a user. */
+  sgetNotificationSettings: new ApiCallAsyncResourceFactory(
+    descriptors.notificationsGetNotificationSettings,
+    baseClient.notification.sgetNotificationSettings,
+  ).getApiResource,
   /** List all unread notifications. */
   slistNotifications: new ApiCallAsyncResourceFactory(
     descriptors.notificationsListNotifications,
@@ -1019,6 +1002,11 @@ const buildUserApi = (baseClient: MittwaldAPIV3NextClient) => ({
   listApiTokens: new ApiCallAsyncResourceFactory(
     descriptors.userListApiTokens,
     baseClient.user.listApiTokens,
+  ).getApiResource,
+  /** Get your registered passkeys. */
+  listPasskeys: new ApiCallAsyncResourceFactory(
+    descriptors.userListPasskeys,
+    baseClient.user.listPasskeys,
   ).getApiResource,
   /** Get your stored ssh-keys. */
   listSshKeys: new ApiCallAsyncResourceFactory(
@@ -1085,11 +1073,6 @@ const buildUserApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.userOauthGetAuthorization,
     baseClient.user.oauthGetAuthorization,
   ).getApiResource,
-  /** Check if a password is leaked. */
-  searchedLeakedPasswordsByRange: new ApiCallAsyncResourceFactory(
-    descriptors.userSearchedLeakedPasswordsByRange,
-    baseClient.user.searchedLeakedPasswordsByRange,
-  ).getApiResource,
   /** Request a support code. */
   supportCodeRequest: new ApiCallAsyncResourceFactory(
     descriptors.userSupportCodeRequest,
@@ -1128,10 +1111,20 @@ const buildProjectApi = (baseClient: MittwaldAPIV3NextClient) => ({
     descriptors.projectGetSelfMembershipForProject,
     baseClient.project.getSelfMembershipForProject,
   ).getApiResource,
+  /** Get usage metrics for a server. */
+  getServerUsageMetrics: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetServerUsageMetrics,
+    baseClient.project.getServerUsageMetrics,
+  ).getApiResource,
   /** Get a Server. */
   getServer: new ApiCallAsyncResourceFactory(
     descriptors.projectGetServer,
     baseClient.project.getServer,
+  ).getApiResource,
+  /** Get usage metrics for a project. */
+  getUsageMetrics: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetUsageMetrics,
+    baseClient.project.getUsageMetrics,
   ).getApiResource,
   /** List Projects belonging to a Customer. */
   listCustomerProjects: new ApiCallAsyncResourceFactory(
@@ -1177,6 +1170,16 @@ const buildProjectApi = (baseClient: MittwaldAPIV3NextClient) => ({
   storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
+  ).getApiResource,
+  /** Get a ScopedToken of a Project. */
+  getScopedToken: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedToken,
+    baseClient.project.getScopedToken,
+  ).getApiResource,
+  /** List the ScopedTokens of a Project. */
+  listScopedTokens: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokens,
+    baseClient.project.listScopedTokens,
   ).getApiResource,
 });
 
@@ -1235,6 +1238,9 @@ export class MittwaldAPIV3NextClientReact {
   /** The AI hosting provides access to multiple large language and embedding models – GDPR compliant and hosted in Germany. */
   public readonly aiHosting: ReturnType<typeof buildAiHostingApi>;
 
+  /** The AIssistant API lets you chat with the mStudio assistant about mittwald products and manage your saved chats. */
+  public readonly aissistant: ReturnType<typeof buildAissistantApi>;
+
   /** The App API allows you to manage your apps within a project, and all the system softwares that are installed as dependencies. */
   public readonly app: ReturnType<typeof buildAppApi>;
 
@@ -1271,8 +1277,8 @@ export class MittwaldAPIV3NextClientReact {
   /** The file API allows you to manage your files, for example for conversations attachments and avatar uploads. */
   public readonly file: ReturnType<typeof buildFileApi>;
 
-  /** The lead fyndr api allow you to manage you leads and your fyndr profile. */
-  public readonly leadFyndr: ReturnType<typeof buildLeadFyndrApi>;
+  /** Look up compromised password hashes by SHA-1 prefix using k-anonymity ranges and manage mittwald's own list of compromised hashes. */
+  public readonly hibp: ReturnType<typeof buildHibpApi>;
 
   /** The license API allows you to manage your paid licenses. */
   public readonly license: ReturnType<typeof buildLicenseApi>;
@@ -1306,6 +1312,8 @@ export class MittwaldAPIV3NextClientReact {
   private constructor(baseClient: MittwaldAPIV3NextClient) {
     this.aiHosting = buildAiHostingApi(baseClient);
 
+    this.aissistant = buildAissistantApi(baseClient);
+
     this.app = buildAppApi(baseClient);
 
     this.article = buildArticleApi(baseClient);
@@ -1330,7 +1338,7 @@ export class MittwaldAPIV3NextClientReact {
 
     this.file = buildFileApi(baseClient);
 
-    this.leadFyndr = buildLeadFyndrApi(baseClient);
+    this.hibp = buildHibpApi(baseClient);
 
     this.license = buildLicenseApi(baseClient);
 
