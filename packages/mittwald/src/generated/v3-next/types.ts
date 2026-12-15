@@ -10149,6 +10149,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         createdAt: string;
@@ -10460,6 +10461,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked?: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         createdAt?: string;
@@ -10505,6 +10507,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         publishedAt?: string;
         requestedChanges?: {
+          category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
           context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
           purgeScopes?: boolean;
           purgeWebhookUrls?: boolean;
@@ -10600,6 +10603,7 @@ export declare namespace MittwaldAPIV3Next {
          * @deprecated
          */
         blocked: boolean;
+        category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
         context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
         contributorId: string;
         deletionDeadline?: string;
@@ -13773,12 +13777,8 @@ export declare namespace MittwaldAPIV3Next {
       export interface DeMittwaldActivitylogGenericAction {
         changes: {
           [k: string]: {
-            after?: {
-              [k: string]: unknown;
-            };
-            before?: {
-              [k: string]: unknown;
-            };
+            after?: unknown;
+            before?: unknown;
           };
         };
         name: string;
@@ -15533,6 +15533,18 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
+       */
+      export type DeMittwaldMarketplaceExtensionCategory =
+        | "ai"
+        | "development"
+        | "compliance"
+        | "productivity"
+        | "security"
+        | "performance"
+        | "agency";
 
       export interface DeMittwaldCommonsAddress {
         street: string;
@@ -31429,6 +31441,10 @@ export declare namespace MittwaldAPIV3Next {
              * Used to patch asset order.
              */
             assets?: string[];
+            /**
+             * For an extension that is verified or awaiting verification, the change becomes a request (`requestedChanges.category`) that mittwald reviews.
+             */
+            category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
             deprecation?: MittwaldAPIV3Next.Components.RequestSchemas.DeMittwaldMarketplaceExtensionDeprecation;
             description?: string;
             /**
@@ -32310,6 +32326,7 @@ export declare namespace MittwaldAPIV3Next {
           export type Query = {
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             searchTerm?: string;
+            categories?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory[];
             includeDeprecated?: boolean;
             includeFree?: boolean;
             includeChargeable?: boolean;
@@ -32392,6 +32409,10 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
+            /**
+             * The marketplace category. It is required to request verification.
+             */
+            category?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceExtensionCategory;
             context?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceContext;
             description?: string;
             descriptionEn?: string;
@@ -33712,6 +33733,13 @@ export declare namespace MittwaldAPIV3Next {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV3Next.Components.Schemas.DeMittwaldIngressIngress;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
             }
           }
 
