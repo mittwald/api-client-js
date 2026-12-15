@@ -20,7 +20,7 @@ import {
   containerMaxTextLength,
 } from "./types.js";
 import { ContainerVolumeRelation } from "./ContainerVolumeRelation.js";
-import { ContainerEnvVariableList } from "./ContainerEnvVariable.js";
+import { parseComposeEnvironmentList } from "../lib/composeEnvironment.js";
 import { shellSplit } from "../lib/shellwords.js";
 import { Container } from "./Container.js";
 import {
@@ -398,9 +398,7 @@ const toEnvironmentRecord = (
   }
 
   if (Array.isArray(environment)) {
-    return ContainerEnvVariableList.fromText(
-      environment.join("\n"),
-    ).toApiDataObject();
+    return parseComposeEnvironmentList(environment);
   }
 
   return Object.fromEntries(
