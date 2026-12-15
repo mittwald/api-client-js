@@ -44,6 +44,14 @@ const appendFormDataValue = (
     return;
   }
 
+  // Not part of the BinaryData type, but uploaded as binary parts by axios'
+  // own multipart conversion before. Keep that working at runtime instead of
+  // JSON-stringifying the bytes into the field.
+  if (value instanceof ArrayBuffer || ArrayBuffer.isView(value)) {
+    formData.append(key, new Blob([value as BlobPart]));
+    return;
+  }
+
   if (
     typeof value === "string" ||
     typeof value === "number" ||

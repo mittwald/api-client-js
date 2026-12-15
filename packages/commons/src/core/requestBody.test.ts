@@ -80,6 +80,19 @@ describe("multipart/form-data request bodies", () => {
     expect((value as Blob).type).toBe("text/plain");
   });
 
+  test.each([
+    ["a Buffer", Buffer.from("hello")],
+    ["a Uint8Array", new TextEncoder().encode("hello")],
+    ["an ArrayBuffer", new TextEncoder().encode("hello").buffer],
+  ])("%s is appended as a binary part, not stringified", async (_, bytes) => {
+    const config = buildConfig("multipart/form-data", { file: bytes });
+
+    const [[key, value]] = formDataEntries(config.data);
+    expect(key).toBe("file");
+    expect(value).toBeInstanceOf(Blob);
+    await expect((value as Blob).text()).resolves.toBe("hello");
+  });
+
   test("files keep their file name", async () => {
     const file = new File(["hello"], "mail.eml", { type: "message/rfc822" });
     const config = buildConfig("multipart/form-data", { emailEml: file });

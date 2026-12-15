@@ -9,8 +9,9 @@
  * v18 / v20 respectively.
  *
  * Node.js values that are _not_ `Blob`s (`Buffer`, `Uint8Array`,
- * `ReadableStream`) are intentionally not part of this type: the multipart
- * serialization used by the API client can only attach `Blob`s without silently
- * mangling the payload. Wrap them explicitly, e.g. `new Blob([buffer])`.
+ * `ReadableStream`) are intentionally not part of this type; wrap them
+ * explicitly, e.g. `new Blob([buffer])`. At runtime the multipart serialization
+ * still converts `Buffer`s, typed arrays and `ArrayBuffer`s into binary parts,
+ * so existing untyped callers keep working.
  */
 export type BinaryData = Blob;
