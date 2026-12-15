@@ -276,14 +276,33 @@ describe("OpenAPI 3.1 and 3.2 documents", () => {
     },
   };
 
-  test.each(["3.1.0", "3.2.0"])(
-    "a %s document with type lists and null types validates",
-    async (version) => {
-      const spec = await OpenApiSpec.parse({ ...document32, openapi: version });
+  // The same document without the query operation, which only OpenAPI 3.2 has.
+  const { query: searchOperation } = document32.paths["/search"];
+  const documentWithoutQuery = {
+    ...document32,
+    paths: { "/search": { post: searchOperation } },
+  };
 
-      expect(spec.document.openapi).toBe(version);
-    },
-  );
+  test("a 3.2.0 document with a query operation, type lists and null types validates", async () => {
+    const spec = await OpenApiSpec.parse(document32);
+
+    expect(spec.document.openapi).toBe("3.2.0");
+  });
+
+  test("a 3.1.0 document with type lists and null types validates", async () => {
+    const spec = await OpenApiSpec.parse({
+      ...documentWithoutQuery,
+      openapi: "3.1.0",
+    });
+
+    expect(spec.document.openapi).toBe("3.1.0");
+  });
+
+  test("a 3.1.0 document with a query operation is rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...document32, openapi: "3.1.0" }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
 
   test("the document is not modified by the validation", async () => {
     const input = structuredClone(document32);
@@ -301,7 +320,7 @@ describe("OpenAPI 3.1 and 3.2 documents", () => {
 
   test("a 3.0 document using a type list is still rejected", async () => {
     await expect(
-      OpenApiSpec.parse({ ...document32, openapi: "3.0.3" }),
+      OpenApiSpec.parse({ ...documentWithoutQuery, openapi: "3.0.3" }),
     ).rejects.toThrow("Failed parsing OpenAPISpec");
   });
 });
