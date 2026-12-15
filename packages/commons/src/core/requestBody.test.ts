@@ -1,3 +1,4 @@
+import { Readable } from "node:stream";
 import Request from "./Request.js";
 import { AxiosInstance } from "axios";
 import { jest } from "@jest/globals";
@@ -91,6 +92,17 @@ describe("multipart/form-data request bodies", () => {
     expect(key).toBe("file");
     expect(value).toBeInstanceOf(Blob);
     await expect((value as Blob).text()).resolves.toBe("hello");
+  });
+
+  test("node streams are left to axios' own multipart conversion", () => {
+    const stream = Readable.from(["hello"]);
+    const config = buildConfig("multipart/form-data", {
+      file: stream,
+      name: "upload",
+    });
+
+    expect(config.data).toEqual({ file: stream, name: "upload" });
+    expect(config.headers).toEqual({ "Content-Type": "multipart/form-data" });
   });
 
   test("files keep their file name", async () => {

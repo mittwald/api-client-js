@@ -27,6 +27,11 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> => {
   return prototype === Object.prototype || prototype === null;
 };
 
+const isNodeStream = (value: unknown): boolean =>
+  typeof value === "object" &&
+  value !== null &&
+  typeof (value as { pipe?: unknown }).pipe === "function";
+
 const isBlob = (value: unknown): value is Blob =>
   typeof Blob !== "undefined" && value instanceof Blob;
 
@@ -114,6 +119,11 @@ export const serializeRequestBody = (
   }
 
   if (contentType.startsWith(multipartMediaType)) {
+    // The global FormData cannot stream. Node streams keep going through
+    // axios' own multipart conversion, which uploads them as file parts.
+    if (Object.values(data).some(isNodeStream)) {
+      return { data, contentType };
+    }
     return { data: buildFormData(data) };
   }
 
