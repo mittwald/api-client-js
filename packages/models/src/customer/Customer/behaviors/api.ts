@@ -135,15 +135,6 @@ export const apiCustomerBehaviors = (
     };
   },
 
-  createRecommendationSuggestion: async (customerId, suggestion) => {
-    const response = await client.customer.createRecommendationSuggestion({
-      data: { suggestion },
-      customerId,
-    });
-
-    validateResponse(response, 201);
-  },
-
   delete: async (customerId) => {
     const response = await client.customer.deleteCustomer({
       customerId,

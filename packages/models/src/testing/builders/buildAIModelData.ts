@@ -9,6 +9,9 @@ export function buildAIModelData(
     displayName: "GPT Test",
     name: "gpt-test",
     label: "stable",
+    activeAt: "2024-01-01T00:00:00.000Z",
+    replacesModelNames: [],
+    status: "active",
     tokenFactor: 1,
     ...overrides,
   };

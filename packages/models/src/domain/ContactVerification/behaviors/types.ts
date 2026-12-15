@@ -12,5 +12,5 @@ export interface ContactVerificationBehaviors {
   find: (
     contactVerificationId: string,
   ) => Promise<ContactVerificationData | undefined>;
-  resendVerificationEmail: (contactVerificationId: string) => Promise<void>;
+  resendVerificationEmail: (domainId: string) => Promise<void>;
 }

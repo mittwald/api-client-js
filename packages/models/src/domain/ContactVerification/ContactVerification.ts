@@ -104,10 +104,10 @@ export class ContactVerificationCommon extends WithData<ContactVerificationData>
     return (isArray(status) ? status : [status]).includes(this.status);
   }
 
-  public async resendVerificationMail() {
+  public async resendVerificationMail(domainId: string) {
     if (this.typeData.type === "email") {
       await config.behaviors.contactVerification.resendVerificationEmail(
-        this.id,
+        domainId,
       );
     }
   }

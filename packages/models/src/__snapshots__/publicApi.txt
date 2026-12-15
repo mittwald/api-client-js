@@ -47,7 +47,6 @@ AITokenStatistics
 type AITokenUsageData
 type AITokenUsageKeyData
 type AITokenUsageRange
-type AnyLeadCommon
 ApiToken
 ApiTokenCommon
 type ApiTokenCreateRequestData
@@ -207,13 +206,6 @@ type CertificateSettings
 type CertificateType
 CertificateTypes
 type CheckReplaceChanges
-type CitiesListItemData
-type CitiesListQueryData
-City
-CityCommon
-CityList
-CityListItem
-CityListQuery
 type CnameRecordListItem
 type CompleteOrderRequestData
 type ConfirmMfaResponseData
@@ -741,28 +733,6 @@ type FileUploadRules
 FileUploadToken
 type FileUploadTokenData
 type FileUploadType
-FinderProfile
-FinderProfileCommon
-type FinderProfileData
-FinderProfileDetailed
-FinderProfileList
-FinderProfileListItem
-type FinderProfileListItemData
-type FinderProfileListModelQueryData
-FinderProfileListQuery
-type FinderProfilePlanOptions
-FinderProfileRequest
-FinderProfileRequestCommon
-type FinderProfileRequestData
-FinderProfileRequestDetailed
-FinderProfileRequestList
-FinderProfileRequestListItem
-type FinderProfileRequestListItemData
-type FinderProfileRequestListModelQueryData
-FinderProfileRequestListQuery
-type FinderProfileRequestRequestData
-type FinderProfileRequestStatus
-type FinderProfileTariffOptionsData
 formatRamLimit
 formatTokenUsage
 type ForwardRequestData
@@ -858,39 +828,12 @@ isTranslatableValue
 isValidationErrorsApiData
 type KnownActionName
 type KnownRegistryMeta
-Lead
-LeadCommon
-type LeadCompanyData
-type LeadData
-LeadDetailed
-type LeadFilterType
-LeadFyndr
 LeadFyndrArticleTemplate
 LeadFyndrOrderPreview
 type LeadFyndrOrderPreviewData
 type LeadFyndrOrderPreviewRequestData
 LeadFyndrOrderRequest
 type LeadFyndrOrderRequestData
-type LeadHosterInformationData
-LeadList
-LeadListItem
-type LeadListItemData
-LeadListQuery
-type LeadListQueryData
-type LeadMetricsData
-LeadsExport
-LeadsExportCommon
-type LeadsExportData
-LeadsExportDetailed
-type LeadsExportExportableField
-type LeadsExportExporter
-LeadsExportList
-LeadsExportListItem
-type LeadsExportListItemData
-LeadsExportListQuery
-type LeadsExportListQueryData
-type LeadsExportRequestData
-type LeadTechnologyData
 License
 LicenseCommon
 type LicenseData
@@ -913,7 +856,6 @@ LocalizedText
 type LocalizedTextData
 type LocalizedTextLanguage
 localizeTemplateText
-LOCATION_DACH_ZIP_CODE
 MachineTypeSpecs
 MailAddress
 MailAddressBackup
@@ -1344,20 +1286,6 @@ translatable
 tryResolveAggregateReference
 type TxtRecordListItem
 Typo3LicenseArticleTemplate
-UnlockedLead
-UnlockedLeadCommon
-type UnlockedLeadCompanyData
-type UnlockedLeadContactData
-type UnlockedLeadData
-UnlockedLeadDetailed
-type UnlockedLeadHosterInformationData
-UnlockedLeadList
-UnlockedLeadListItem
-type UnlockedLeadListItemData
-UnlockedLeadListQuery
-type UnlockedLeadListQueryData
-type UnlockedLeadMetricsData
-type UnlockedLeadSocialMediaData
 type UpdatePricingResponseData
 User
 UserCommon

@@ -150,15 +150,6 @@ export const apiDomainBehaviors = (
       items: response.data,
     };
   },
-  getLatestScreenshot: async (domainName) => {
-    const response = await client.domain.getLatestScreenshot({
-      queryParameters: {
-        domainName,
-      },
-    });
-    validateResponse(response, 200);
-    return response.data;
-  },
   delete: async (domainId, transit, deleteIngresses) => {
     const response = await client.domain.deleteDomain({
       queryParameters: { deleteIngresses, transit },

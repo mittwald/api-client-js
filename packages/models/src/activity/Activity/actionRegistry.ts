@@ -81,6 +81,20 @@ const actionRegistry: {
   "app.version-set": AppVersionSetAction,
   "app.version-updated": AppVersionUpdatedAction,
 
+  // backup (not modelled yet)
+  "backup.created": UnmodelledAction,
+  "backup.deleted": UnmodelledAction,
+  "backup.description-updated": UnmodelledAction,
+  "backup.expiration-updated": UnmodelledAction,
+  "backup.export-deleted": UnmodelledAction,
+  "backup.export-requested": UnmodelledAction,
+  "backup.restore-requested": UnmodelledAction,
+  "backup.schedule-created": UnmodelledAction,
+  "backup.schedule-deleted": UnmodelledAction,
+  "backup.schedule-description-updated": UnmodelledAction,
+  "backup.schedule-interval-updated": UnmodelledAction,
+  "backup.schedule-ttl-updated": UnmodelledAction,
+
   // container (not modelled yet)
   "container.command-updated": UnmodelledAction,
   "container.created": UnmodelledAction,
@@ -125,6 +139,9 @@ const actionRegistry: {
   "cronjob.interval-updated": UnmodelledAction,
   "cronjob.notification-email-removed": UnmodelledAction,
   "cronjob.notification-email-updated": UnmodelledAction,
+  "cronjob.notification-email-verification-cancelled": UnmodelledAction,
+  "cronjob.notification-email-verification-requested": UnmodelledAction,
+  "cronjob.notification-email-verified": UnmodelledAction,
   "cronjob.service-reference-updated": UnmodelledAction,
   "cronjob.target-updated": UnmodelledAction,
   "cronjob.time-zone-updated": UnmodelledAction,
@@ -178,6 +195,12 @@ const actionRegistry: {
   // project (not modelled yet)
   "project.created": UnmodelledAction,
   "project.description-updated": UnmodelledAction,
+
+  // signup (not modelled yet)
+  "signup.scoped-token-created": UnmodelledAction,
+  "signup.scoped-token-description-updated": UnmodelledAction,
+  "signup.scoped-token-expired": UnmodelledAction,
+  "signup.scoped-token-revoked": UnmodelledAction,
 
   // sshuser (not modelled yet)
   "sshuser.sftp-user-access-level-updated": UnmodelledAction,

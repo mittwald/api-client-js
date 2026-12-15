@@ -247,13 +247,6 @@ export class Customer extends ReferenceModel {
     return response.token;
   }
 
-  public async suggestReward(suggestion: string) {
-    await config.behaviors.customer.createRecommendationSuggestion(
-      this.id,
-      suggestion,
-    );
-  }
-
   public async update(data: {
     owner?: ContractPartnerModelData;
     vatId?: string;

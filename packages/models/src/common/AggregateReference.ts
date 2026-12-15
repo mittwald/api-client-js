@@ -1,4 +1,3 @@
-import { FinderProfileRequest, FinderProfile } from "../fyndr/index.js";
 import { ExtensionInstance, Extension } from "../marketplace/index.js";
 import { CustomerInvite, Customer } from "../customer/index.js";
 import { MySqlUser, MySql, Redis } from "../database/index.js";
@@ -25,13 +24,11 @@ interface AggregateReferenceData {
   id: string;
 }
 export type AggregateReference =
-  | FinderProfileRequest
   | ExtensionInstance
   | AppInstallation
   | CustomerInvite
   | CustomerAIPlan
   | ProjectInvite
-  | FinderProfile
   | Conversation
   | MailAddress
   | Certificate
@@ -175,20 +172,6 @@ export function tryResolveAggregateReference(
     aggregate === Registry.aggregateMetaData.aggregate
   ) {
     return Registry.ofId(id);
-  }
-
-  if (
-    domain === FinderProfile.aggregateMetaData.domain &&
-    aggregate === FinderProfile.aggregateMetaData.aggregate
-  ) {
-    return FinderProfile.ofCustomerId(id);
-  }
-
-  if (
-    domain === FinderProfileRequest.aggregateMetaData.domain &&
-    aggregate === FinderProfileRequest.aggregateMetaData.aggregate
-  ) {
-    return FinderProfileRequest.ofCustomer(id);
   }
 
   if (

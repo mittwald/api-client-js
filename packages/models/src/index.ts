@@ -26,7 +26,6 @@ export * from "./dns/index.js";
 export * from "./domain/index.js";
 export * from "./errors/index.js";
 export * from "./file/index.js";
-export * from "./fyndr/index.js";
 export * from "./ingress/index.js";
 export * from "./invoice/index.js";
 export type { ExplicitAny } from "./lib/types.js";

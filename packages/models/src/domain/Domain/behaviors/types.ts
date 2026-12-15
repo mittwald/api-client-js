@@ -53,7 +53,6 @@ export interface DomainBehaviors {
     domain: string,
   ) => Promise<DomainRegistrableResponse>;
   updateNameservers: (domainId: string, nameservers: string[]) => Promise<void>;
-  getLatestScreenshot: (domainName: string) => Promise<{ reference?: string }>;
   updateProjectId: (domainId: string, projectId: string) => Promise<void>;
   verifyAddress: (address: VerifyAddressRequest) => Promise<boolean>;
   getDomainContract: (domainId: string) => Promise<ContractData>;

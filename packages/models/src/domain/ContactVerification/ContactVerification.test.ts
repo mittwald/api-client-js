@@ -151,9 +151,9 @@ describe("ContactVerification", () => {
       buildContactVerificationData({ id: "cv-email" }),
     );
 
-    await verification.resendVerificationMail();
+    await verification.resendVerificationMail("example.com");
 
-    expect(resendVerificationEmail).toHaveBeenCalledWith("cv-email");
+    expect(resendVerificationEmail).toHaveBeenCalledWith("example.com");
   });
 
   test("preserves the list item identity chain", () => {

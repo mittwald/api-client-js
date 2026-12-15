@@ -2,7 +2,6 @@ import type { PerformanceTtfbAnalysisBehaviors } from "../performance/Performanc
 import type { ContributorExtensionBehaviors } from "../marketplace/ContributorExtension/behaviors/index.js";
 import type { CertificateRequestBehaviors } from "../certificate/CertificateRequest/behaviors/index.js";
 import type { SystemSoftwareVersionBehaviors } from "../app/SystemSoftwareVersion/behaviors/index.js";
-import type { FinderProfileRequestBehaviors } from "../fyndr/FinderProfileRequest/behaviors/index.js";
 import type { ExtensionInstanceBehaviors } from "../marketplace/ExtensionInstance/behaviors/index.js";
 import type { CustomerMembershipBehaviors } from "../customer/CustomerMembership/behaviors/index.js";
 import type { ContactVerificationBehaviors } from "../domain/ContactVerification/behaviors/index.js";
@@ -29,13 +28,11 @@ import type { CustomerAIModelBehaviors } from "../ai/CustomerAIModel/behaviors/i
 import type { ProjectAIApiKeyBehaviors } from "../ai/ProjectAIApiKey/behaviors/index.js";
 import type { ContractItemBehaviors } from "../contract/ContractItem/behaviors/index.js";
 import type { SystemSoftwareBehaviors } from "../app/SystemSoftware/behaviors/index.js";
-import type { FinderProfileBehaviors } from "../fyndr/FinderProfile/behaviors/index.js";
 import type { ProjectAIModelBehaviors } from "../ai/ProjectAIModel/behaviors/index.js";
 import type { MailRateLimitBehaviors } from "../mail/MailRateLimit/behaviors/index.js";
 import type { NewsletterBehaviors } from "../newsletter/Newsletter/behaviors/index.js";
 import type { ExtensionBehaviors } from "../marketplace/Extension/behaviors/index.js";
 import type { RegistrationBehaviors } from "../auth/Registration/behaviors/index.js";
-import type { UnlockedLeadBehaviors } from "../fyndr/UnlockedLead/behavior/index.js";
 import type { MailSettingsBehaviors } from "../mail/MailSettings/behaviors/index.js";
 import type { ContainerBehaviors } from "../container/Container/behaviors/index.js";
 import type { ProjectAIPlanBehavior } from "../ai/ProjectAIPlan/behavior/index.js";
@@ -44,7 +41,6 @@ import type { DeliveryBoxBehaviors } from "../mail/DeliveryBox/behaviors/index.j
 import type { MailAddressBehaviors } from "../mail/MailAddress/behaviors/index.js";
 import type { SupportCodeBehaviors } from "../user/SupportCode/behaviors/index.js";
 import type { RegistryBehaviors } from "../container/Registry/behaviors/index.js";
-import type { LeadsExportBehavior } from "../fyndr/LeadsExport/behavior/index.js";
 import type { ContractBehaviors } from "../contract/Contract/behaviors/index.js";
 import type { CustomerBehaviors } from "../customer/Customer/behaviors/index.js";
 import type { ActivityBehaviors } from "../activity/Activity/behaviors/index.js";
@@ -74,8 +70,6 @@ import type { SshKeyBehaviors } from "../user/SshKey/behaviors/index.js";
 import type { OrderBehaviors } from "../order/Order/behaviors/index.js";
 import type { TldBehaviors } from "../domain/Tld/behaviors/index.js";
 import type { FileBehaviors } from "../file/File/behaviors/index.js";
-import type { CityBehaviors } from "../fyndr/City/behavior/index.js";
-import type { LeadBehaviors } from "../fyndr/Lead/behavior/index.js";
 import type { UserBehaviors } from "../user/User/behaviors/index.js";
 import type { MfaBehaviors } from "../auth/Mfa/behaviors/index.js";
 import type { AppBehaviors } from "../app/App/behaviors/index.js";
@@ -85,7 +79,6 @@ export interface Behaviors {
   performanceTtfbAnalysis: PerformanceTtfbAnalysisBehaviors;
   systemSoftwareVersion: SystemSoftwareVersionBehaviors;
   contributorExtension: ContributorExtensionBehaviors;
-  finderProfileRequest: FinderProfileRequestBehaviors;
   contactVerification: ContactVerificationBehaviors;
   certificateRequest: CertificateRequestBehaviors;
   customerMembership: CustomerMembershipBehaviors;
@@ -106,7 +99,6 @@ export interface Behaviors {
   projectAIModel: ProjectAIModelBehaviors;
   customerAiPlan: CustomerAIPlanBehavior;
   projectInvite: ProjectInviteBehaviors;
-  finderProfile: FinderProfileBehaviors;
   mailRateLimit: MailRateLimitBehaviors;
   projectAiPlan: ProjectAIPlanBehavior;
   contractItem: ContractItemBehaviors;
@@ -115,14 +107,12 @@ export interface Behaviors {
   notification: NotificationBehaviors;
   registration: RegistrationBehaviors;
   usageMetrics: UsageMetricsBehaviors;
-  unlockedLead: UnlockedLeadBehaviors;
   certificate: CertificateBehaviors;
   contributor: ContributorBehaviors;
   deliveryBox: DeliveryBoxBehaviors;
   mailAddress: MailAddressBehaviors;
   performance: PerformanceBehaviors;
   supportCode: SupportCodeBehaviors;
-  leadsExport: LeadsExportBehavior;
   appVersion: AppVersionBehaviors;
   newsletter: NewsletterBehaviors;
   relocation: RelocationBehaviors;
@@ -158,8 +148,6 @@ export interface Behaviors {
   auth: AuthBehaviors;
   file: FileBehaviors;
   user: UserBehaviors;
-  lead: LeadBehaviors;
-  city: CityBehaviors;
   app: AppBehaviors;
   mfa: MfaBehaviors;
   tld: TldBehaviors;

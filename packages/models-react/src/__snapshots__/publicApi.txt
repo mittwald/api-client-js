@@ -3,7 +3,6 @@ ActivityListQueryGhost
 AIModelGhost
 AIModelListQueryGhost
 AITokenStatisticsGhost
-type AnyLeadGhost
 ApiTokenGhost
 ApiTokenListQueryGhost
 AppGhost
@@ -23,8 +22,6 @@ CertificateGhost
 CertificateListQueryGhost
 CertificateRequestGhost
 CertificateRequestListQueryGhost
-CityGhost
-CityListQueryGhost
 ContactVerificationGhost
 ContactVerificationListQueryGhost
 ContainerGhost
@@ -76,10 +73,6 @@ ExtensionListQueryGhost
 ExternalCertificateOrderRequestGhost
 FeedbackGhost
 FileGhost
-FinderProfileGhost
-FinderProfileListQueryGhost
-FinderProfileRequestGhost
-FinderProfileRequestListQueryGhost
 HostingArticleGhost
 HostingContractItemGhost
 HostingOrderRequestGhost
@@ -90,11 +83,6 @@ IngressListQueryGhost
 InvoiceGhost
 InvoiceListQueryGhost
 InvoiceSettingsGhost
-LeadFyndrGhost
-LeadGhost
-LeadListQueryGhost
-LeadsExportGhost
-LeadsExportListQueryGhost
 LicenseGhost
 LicenseListQueryGhost
 LicenseOrderRequestGhost
@@ -150,8 +138,6 @@ SystemSoftwareVersionListQueryGhost
 TldGhost
 TldListQueryGhost
 TldPriceGhost
-UnlockedLeadGhost
-UnlockedLeadListQueryGhost
 UserGhost
 VolumeGhost
 VolumeListQueryGhost

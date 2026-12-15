@@ -24,9 +24,9 @@ const resolveResendEmailError = (message: string): string => {
 export const apiContactVerificationBehaviors = (
   client: MittwaldAPIV2Client,
 ): ContactVerificationBehaviors => ({
-  resendVerificationEmail: async (contactVerificationId: string) => {
-    const response = await client.domain.resendContactVerificationEmail({
-      contactVerificationId,
+  resendVerificationEmail: async (domainId: string) => {
+    const response = await client.domain.resendDomainEmail({
+      domainId,
     });
     if (response.status === 412) {
       const message =

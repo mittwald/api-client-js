@@ -6,7 +6,6 @@ import { apiPerformanceTtfbAnalysisBehaviors } from "../performance/PerformanceT
 import { apiContributorExtensionBehaviors } from "../marketplace/ContributorExtension/behaviors/index.js";
 import { apiCertificateRequestBehaviors } from "../certificate/CertificateRequest/behaviors/index.js";
 import { apiSystemSoftwareVersionBehaviors } from "../app/SystemSoftwareVersion/behaviors/index.js";
-import { apiFinderProfileRequestBehaviors } from "../fyndr/FinderProfileRequest/behaviors/index.js";
 import { apiExtensionInstanceBehaviors } from "../marketplace/ExtensionInstance/behaviors/index.js";
 import { apiCustomerMembershipBehaviors } from "../customer/CustomerMembership/behaviors/index.js";
 import { apiContactVerificationBehaviors } from "../domain/ContactVerification/behaviors/index.js";
@@ -33,13 +32,11 @@ import { apiCustomerAIModelBehaviors } from "../ai/CustomerAIModel/behaviors/ind
 import { apiProjectAIApiKeyBehaviors } from "../ai/ProjectAIApiKey/behaviors/index.js";
 import { apiContractItemBehaviors } from "../contract/ContractItem/behaviors/index.js";
 import { apiSystemSoftwareBehaviors } from "../app/SystemSoftware/behaviors/index.js";
-import { apiFinderProfileBehaviors } from "../fyndr/FinderProfile/behaviors/index.js";
 import { apiProjectAIModelBehaviors } from "../ai/ProjectAIModel/behaviors/index.js";
 import { apiMailRateLimitBehaviors } from "../mail/MailRateLimit/behaviors/index.js";
 import { apiNewsletterBehaviors } from "../newsletter/Newsletter/behaviors/index.js";
 import { apiExtensionBehaviors } from "../marketplace/Extension/behaviors/index.js";
 import { apiRegistrationBehaviors } from "../auth/Registration/behaviors/index.js";
-import { apiUnlockedLeadBehaviors } from "../fyndr/UnlockedLead/behavior/index.js";
 import { apiMailSettingsBehaviors } from "../mail/MailSettings/behaviors/index.js";
 import { apiProjectAIPlanBehaviors } from "../ai/ProjectAIPlan/behavior/index.js";
 import { apiContainerBehaviors } from "../container/Container/behaviors/index.js";
@@ -48,7 +45,6 @@ import { apiDeliveryBoxBehaviors } from "../mail/DeliveryBox/behaviors/index.js"
 import { apiMailAddressBehaviors } from "../mail/MailAddress/behaviors/index.js";
 import { apiSupportCodeBehaviors } from "../user/SupportCode/behaviors/index.js";
 import { apiRegistryBehaviors } from "../container/Registry/behaviors/index.js";
-import { apiLeadsExportBehavior } from "../fyndr/LeadsExport/behavior/index.js";
 import { apiContractBehaviors } from "../contract/Contract/behaviors/index.js";
 import { apiCustomerBehaviors } from "../customer/Customer/behaviors/index.js";
 import { apiActivityBehaviors } from "../activity/Activity/behaviors/index.js";
@@ -78,9 +74,7 @@ import { apiOrderBehaviors } from "../order/Order/behaviors/index.js";
 import { apiAuthBehaviors } from "../auth/Auth/behaviors/index.js";
 import { apiTldBehaviors } from "../domain/Tld/behaviors/index.js";
 import { apiFileBehaviors } from "../file/File/behaviors/index.js";
-import { apiLeadBehaviors } from "../fyndr/Lead/behavior/index.js";
 import { apiUserBehaviors } from "../user/User/behaviors/index.js";
-import { apiCityBehavior } from "../fyndr/City/behavior/index.js";
 import { apiMfaBehaviors } from "../auth/Mfa/behaviors/index.js";
 import { apiAppBehaviors } from "../app/App/behaviors/index.js";
 import { config } from "./config.js";
@@ -165,13 +159,6 @@ export function initApiModels(options: InitApiModelsOptions): void {
   config.behaviors.tld = apiTldBehaviors(apiClient);
   config.behaviors.user = apiUserBehaviors(apiClient);
   config.behaviors.volume = apiVolumeBehaviors(apiClient);
-  config.behaviors.finderProfile = apiFinderProfileBehaviors(apiClient);
-  config.behaviors.finderProfileRequest =
-    apiFinderProfileRequestBehaviors(apiClient);
-  config.behaviors.lead = apiLeadBehaviors(apiClient);
-  config.behaviors.leadsExport = apiLeadsExportBehavior(apiClient);
-  config.behaviors.unlockedLead = apiUnlockedLeadBehaviors(apiClient);
-  config.behaviors.city = apiCityBehavior(apiClient);
   config.behaviors.aiModel = apiAIModelBehaviors(apiClient);
   config.behaviors.customerAIModel = apiCustomerAIModelBehaviors(apiClient);
   config.behaviors.projectAIModel = apiProjectAIModelBehaviors(apiClient);

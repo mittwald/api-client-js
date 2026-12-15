@@ -16,6 +16,7 @@ export function buildMailbox(overrides?: Partial<Mailbox>): Mailbox {
     },
     passwordUpdatedAt: "2024-01-01T00:00:00.000Z",
     mailsystemSettings: { rateLimitId: "rl-1" },
+    authenticationDisabled: false,
     sendingEnabled: true,
     name: "info",
     ...overrides,

@@ -2,9 +2,10 @@ import type { MittwaldAPIV2 } from "@mittwald/api-client";
 
 export type RelocationRequestApiData =
   MittwaldAPIV2.Operations.RelocationCreateRelocation.RequestData;
-export type RelocationDomain = MittwaldAPIV2.Components.Schemas.DirectusDomain;
+export type RelocationDomain =
+  MittwaldAPIV2.Components.Schemas.RedirectusDomain;
 export type RelocationMailInbox =
-  MittwaldAPIV2.Components.Schemas.DirectusEmailInbox;
+  MittwaldAPIV2.Components.Schemas.RedirectusEmailInbox;
 
 export interface RelocationRequestData {
   addOns: {

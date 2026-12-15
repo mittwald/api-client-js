@@ -91,10 +91,6 @@ Hostname, URL
 **Extension / Contributor**: A marketplace extension and the contributor that
 provides it. _Avoid_: Plugin, Addon, Vendor
 
-**Fyndr / Lead**: The "Fyndr" lead-generation product. A `Lead` is a prospect;
-an `UnlockedLead` is a lead that has been unlocked. _Avoid_: Finder (do not
-confuse with the generic word), Prospect
-
 **Monitoring / Performance** (observability): Two distinct observability
 subdomains — do not merge. `monitoring` = resource **usage/consumption**
 (`UsageMetrics` CPU/memory time-series, `StorageMetrics`); its Prometheus-style

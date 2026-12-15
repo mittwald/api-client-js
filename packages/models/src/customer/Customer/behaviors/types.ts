@@ -28,10 +28,6 @@ export interface CustomerBehaviors {
     customerId: string,
     options?: AxiosRequestConfig,
   ) => Promise<CustomerData | undefined>;
-  createRecommendationSuggestion: (
-    customerId: string,
-    suggestion: string,
-  ) => Promise<void>;
 
   list: (
     query?: CustomerListQueryData,

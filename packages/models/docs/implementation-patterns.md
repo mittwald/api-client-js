@@ -108,7 +108,7 @@ public static async create(project: Project, data: SshUserCreateRequestData) {
 }
 ```
 
-Two deliberate departures — **not** inconsistencies — because the created
+One deliberate departure — **not** an inconsistency — because the created
 resource carries data that exists **only at creation time** and can never be
 re-fetched from a reference:
 
@@ -116,15 +116,10 @@ re-fetched from a reference:
   is shown once and is never retrievable again, so the behavior is typed
   `Promise<string>` and the model passes it straight through
   (`user/ApiToken/ApiToken.ts`; the create-token modal displays it once).
-- **`LeadsExport.create` returns the generated export**
-  (`{ exportId, base64FileContent } | { errorType, … } | undefined`). It is
-  really an export _action_ whose file content and error discrimination are the
-  payload, not a resource you would later look up
-  (`fyndr/LeadsExport/LeadsExport.ts`).
 
 Operations with nothing meaningful to surface return `void` (`user/Feedback`,
-`user/SshKey`, `fyndr/FinderProfileRequest`). Reserve the raw-payload shape for
-these genuine "only available now" cases; otherwise return a reference.
+`user/SshKey`). Reserve the raw-payload shape for these genuine "only available
+now" cases; otherwise return a reference.
 
 A model's **primary** creator is the bare `create()`; a second, differently
 shaped way to create the same entity gets a descriptive name alongside it
@@ -138,8 +133,7 @@ never collapse to `create()`.
 Used in: `access/SshUser/SshUser.ts`, `database/Redis/Redis.ts`,
 `app/AppInstallation/AppInstallation.ts`,
 `project/ProjectInvite/ProjectInvite.ts` (reference);
-`user/ApiToken/ApiToken.ts`, `fyndr/LeadsExport/LeadsExport.ts` (payload);
-`user/Feedback/Feedback.ts` (void).
+`user/ApiToken/ApiToken.ts` (payload); `user/Feedback/Feedback.ts` (void).
 
 ## `assertInstanceOf` and the `BaseModel` type guards
 
@@ -263,7 +257,7 @@ public static ofId(id: string, stackId: string) { return new Container(id, stack
 Used across ~65 models: `base/models/ReferenceModel.ts`,
 `project/Project/Project.ts`, `server/Server/Server.ts`. Note that a model may
 expose a domain-specific factory instead of/alongside `ofId` (e.g.
-`FinderProfile.ofCustomerId(id)`, `Container.ofId(id, stackId)`).
+`InvoiceSettings.ofCustomerId(id)`, `Container.ofId(id, stackId)`).
 
 ## `Common` / `Detailed` / `ListItem` variants via capability mixins
 
@@ -657,8 +651,8 @@ Invariants worth internalizing:
   wire types `XData` / `XListItemData` / `XListQueryData`, model variants
   `XCommon` / `XDetailed` / `XListItem`, query pair `XListQuery` / `XList`.
 - **Folder is `behaviors/` (plural)**; a couple of older models use singular
-  `behavior/` (e.g. `fyndr/Lead`, `ai/*PlanOptions`) — match the folder you are
-  in, don't "fix" it in an unrelated change.
+  `behavior/` (e.g. `ai/*PlanOptions`) — match the folder you are in, don't
+  "fix" it in an unrelated change.
 
 ## `internal.ts` — the internal-module pattern
 
@@ -778,8 +772,7 @@ mapping is uniform:
   — take a `totalCount` parameter and pass through the value the behavior
   returned). When the page items are nested inside the response rather than
   being `response.data` itself, pass the count explicitly as the second argument
-  (e.g. `fyndr/Lead` / `fyndr/UnlockedLead`:
-  `resolveTotalCount(response, response.data.leads.length)`).
+  (e.g. `ai/ProjectAIPlan`: `resolveTotalCount(response, plans.length)`).
   `extractTotalCountHeader` is no longer used anywhere in the package.
 - **`400`-family validation errors become a `ValidationError`** via
   `withResponseValidation` (used inside `validateResponse`). Gotcha: it wraps a
