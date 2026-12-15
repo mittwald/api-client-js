@@ -223,3 +223,13 @@ test("maskSensitiveEnvValue masks URL credentials for a non-sensitive key", () =
 test("maskSensitiveEnvValue leaves a harmless key and value unchanged", () => {
   expect(maskSensitiveEnvValue("PORT", "8080")).toBe("8080");
 });
+
+test("maskUrlCredentials masks the password of every URL in a value", () => {
+  expect(
+    maskUrlCredentials(
+      "mongodb://a:one@db1:27017,mongodb://b:two@db2:27017/app",
+    ),
+  ).toBe(
+    `mongodb://a:${maskedValuePlaceholder}@db1:27017,mongodb://b:${maskedValuePlaceholder}@db2:27017/app`,
+  );
+});

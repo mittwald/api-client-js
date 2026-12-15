@@ -99,7 +99,7 @@ export const isSensitiveEnvKey = (key: string): boolean => {
 
 export const maskUrlCredentials = (value: string): string =>
   value.replace(
-    /(:\/\/[^:/?#]*:)([^@/?#]+)(@)/,
+    /(:\/\/[^:/?#]*:)([^@/?#]+)(@)/g,
     `$1${maskedValuePlaceholder}$3`,
   );
 
