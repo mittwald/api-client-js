@@ -1,0 +1,220 @@
+import { OpenAPIV3 } from "openapi-types";
+import { OpenApiSpec } from "../../../../openapi/OpenApiSpec.js";
+import { CodeGenerationModel } from "../../CodeGenerationModel.js";
+import { makePetstoreDoc } from "../../__fixtures__/petstore.js";
+
+const oauth2Scheme = (): OpenAPIV3.OAuth2SecurityScheme => ({
+  type: "oauth2",
+  flows: {
+    authorizationCode: {
+      authorizationUrl: "https://example.com/authorize",
+      tokenUrl: "https://example.com/token",
+      scopes: {
+        "pet:read": "Read pets",
+        "pet:write": "Write pets",
+      },
+    },
+  },
+});
+
+const buildModel = (doc: OpenAPIV3.Document) =>
+  CodeGenerationModel.fromDoc("PetstoreAPI", doc);
+
+type OperationDoc = OpenAPIV3.OperationObject & {
+  "x-oauth-unsupported"?: unknown;
+};
+
+const getOperation = (
+  doc: OpenAPIV3.Document,
+  path: string,
+  method: OpenAPIV3.HttpMethods,
+): OperationDoc => {
+  const pathItem = doc.paths[path] as OpenAPIV3.PathItemObject;
+  return pathItem[method] as OperationDoc;
+};
+
+const flat = (s: string) => s.replace(/\s+/g, " ").trim();
+
+const descriptorFor = (descriptors: string, operationId: string): string => {
+  const match = flat(descriptors).match(
+    new RegExp(`export const ${operationId}:.*?= \\{(.*?)\\};`),
+  );
+  return match?.[1] ?? "";
+};
+
+describe("oauth2 security schemes", () => {
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-scheme-object */
+  test("accepts an oauth2 scheme when parsing and compiling", async () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { oauth: ["pet:read"] },
+    ];
+
+    const parsed = await OpenApiSpec.parse(doc);
+    const model = CodeGenerationModel.fromDoc("PetstoreAPI", parsed.document);
+
+    await expect(
+      model.compileTypes({ rootNamespace: "PetstoreAPI" }),
+    ).resolves.toContain("export declare namespace PetstoreAPI");
+    expect(model.paths.compileDescriptors()).toContain("scopes:");
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("maps oauth2 scope requirements and skips oauth2 schemes in request headers", async () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [] },
+      { oauth: ["pet:read"] },
+    ];
+
+    const model = buildModel(doc);
+    const descriptors = model.paths.compileDescriptors();
+    const types = await model.compileTypes({ rootNamespace: "PetstoreAPI" });
+
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      'scopes: [{"oauth":["pet:read"]}]',
+    );
+
+    const operation = model.paths
+      .getFlattenedOperations()
+      .find((op) => op.id.raw === "createPet")!;
+    expect(JSON.stringify(operation.parameters.header?.schemaObject)).toContain(
+      "PetstoreAPI.Components.SecuritySchemes.AccessToken",
+    );
+    expect(
+      JSON.stringify(operation.parameters.header?.schemaObject),
+    ).not.toContain("Oauth");
+    expect(flat(types)).toContain(
+      'export interface AccessToken { "x-access-token": string; }',
+    );
+    expect(flat(types)).not.toContain("SecuritySchemes.Oauth");
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("keeps two oauth2 alternatives in order", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    doc.components!.securitySchemes!.other = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { oauth: ["pet:read"] },
+      { other: ["pet:write"] },
+    ];
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      'scopes: [{"oauth":["pet:read"]},{"other":["pet:write"]}]',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("keeps only the oauth2 scheme from a combined requirement object", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [], oauth: ["pet:read"] },
+    ];
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      'scopes: [{"oauth":["pet:read"]}]',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.0.3#operation-object */
+  test("inherits the document top-level security", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    doc.security = [{ oauth: ["pet:read"] }];
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "getPet")).toContain(
+      'scopes: [{"oauth":["pet:read"]}]',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.0.3#operation-object */
+  test("an empty operation security removes top-level oauth2 requirements", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    doc.security = [{ oauth: ["pet:read"] }];
+    getOperation(doc, "/pets/{petId}", OpenAPIV3.HttpMethods.GET).security = [];
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "getPet")).not.toContain("scopes:");
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      'scopes: [{"oauth":["pet:read"]}]',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("omits oauth2 descriptor fields when no oauth2 scheme exists", () => {
+    const descriptors =
+      buildModel(makePetstoreDoc()).paths.compileDescriptors();
+
+    expect(flat(descriptors)).not.toContain("scopes");
+    expect(flat(descriptors)).not.toContain("oauthUnsupported");
+    expect(descriptorFor(descriptors, "createPet").trim()).toBe(
+      'path: "/pets", method: "POST", operationId: "createPet",',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#specification-extensions */
+  test("emits oauthUnsupported only for strict boolean true", () => {
+    const doc = makePetstoreDoc();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST)[
+      "x-oauth-unsupported"
+    ] = true;
+    getOperation(doc, "/pets/{petId}", OpenAPIV3.HttpMethods.GET)[
+      "x-oauth-unsupported"
+    ] = false;
+    getOperation(doc, "/pets/{petId}", OpenAPIV3.HttpMethods.DELETE)[
+      "x-oauth-unsupported"
+    ] = "true";
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      "oauthUnsupported: true",
+    );
+    expect(descriptorFor(descriptors, "getPet")).not.toContain(
+      "oauthUnsupported",
+    );
+    expect(descriptorFor(descriptors, "deletePet")).not.toContain(
+      "oauthUnsupported",
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("emits an empty scope list as an empty array", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { oauth: [] },
+    ];
+
+    const descriptors = buildModel(doc).paths.compileDescriptors();
+
+    expect(descriptorFor(descriptors, "createPet")).toContain(
+      'scopes: [{"oauth":[]}]',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.0.3#security-scheme-object */
+  test("still rejects openIdConnect security schemes", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oidc = {
+      type: "openIdConnect",
+      openIdConnectUrl: "https://example.com/.well-known/openid-configuration",
+    };
+
+    expect(() => buildModel(doc)).toThrow(
+      "Security scheme type 'openIdConnect' is not supported (allowed types: 'apiKey', 'http', 'oauth2')",
+    );
+  });
+});

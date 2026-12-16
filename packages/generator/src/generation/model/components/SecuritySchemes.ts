@@ -14,6 +14,8 @@ export class SecuritySchemes {
   public readonly components: Components;
   public readonly name: Name;
 
+  private readonly oauth2SchemeNames = new Set<string>();
+
   public constructor(
     components: Components,
     doc: OpenAPIV3.ComponentsObject["securitySchemes"] = {},
@@ -21,18 +23,31 @@ export class SecuritySchemes {
     this.components = components;
     this.name = new Name(SecuritySchemes.ns, components.name);
 
-    Object.values(doc).forEach((scheme) => {
+    const headerSchemes: [string, SecuritySchemeType][] = [];
+
+    Object.entries(doc).forEach(([name, scheme]) => {
       assertNoRefs(scheme);
       invariant(
-        scheme.type === "apiKey" || scheme.type === "http",
-        `Security scheme type '${scheme.type}' is not supported (allowed types: 'apiKey', 'http')`,
+        scheme.type === "apiKey" ||
+          scheme.type === "http" ||
+          scheme.type === "oauth2",
+        `Security scheme type '${scheme.type}' is not supported (allowed types: 'apiKey', 'http', 'oauth2')`,
       );
+
+      if (scheme.type === "oauth2") {
+        this.oauth2SchemeNames.add(name);
+      } else {
+        headerSchemes.push([name, scheme as SecuritySchemeType]);
+      }
     });
 
-    this.schemes = Object.entries(doc).map(
-      ([name, scheme]) =>
-        new SecurityScheme(this, name, scheme as SecuritySchemeType),
+    this.schemes = headerSchemes.map(
+      ([name, scheme]) => new SecurityScheme(this, name, scheme),
     );
+  }
+
+  public isOAuth2Scheme(name: string): boolean {
+    return this.oauth2SchemeNames.has(name);
   }
 
   public requireScheme(name: string): SecurityScheme {

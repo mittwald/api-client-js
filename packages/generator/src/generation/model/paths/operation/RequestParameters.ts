@@ -102,11 +102,15 @@ export class RequestParameters {
       ? new JSONSchema(new Name("requestBody", name), requestBodySchema)
       : undefined;
 
+    const securitySchemes =
+      operation.path.paths.model.components.securitySchemes;
     const requiredSecuritySchemeNames =
-      doc.security?.flatMap((obj) => Object.keys(obj)) ?? [];
+      doc.security
+        ?.flatMap((obj) => Object.keys(obj))
+        .filter((name) => !securitySchemes.isOAuth2Scheme(name)) ?? [];
 
     const requiredSecuritySchemes = requiredSecuritySchemeNames.map((name) =>
-      operation.path.paths.model.components.securitySchemes.requireScheme(name),
+      securitySchemes.requireScheme(name),
     );
 
     const components = operation.path.paths.model.components;

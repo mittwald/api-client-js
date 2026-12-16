@@ -14,6 +14,8 @@ export class Operation {
   public readonly responses: Responses;
   public readonly summary?: string;
   public readonly tags: Tag[];
+  public readonly scopes?: OpenAPIV3.SecurityRequirementObject[];
+  public readonly oauthUnsupported: true | undefined;
 
   private constructor(
     path: Path,
@@ -31,6 +33,31 @@ export class Operation {
       doc.tags
         ?.map((name) => path.paths.model.tags.find((t) => t.name.raw === name))
         .filter((t): t is Tag => !!t) ?? [];
+
+    const model = path.paths.model;
+    const security = doc.security ?? model.doc.security;
+    const securitySchemes = model.components.securitySchemes;
+
+    const requirements = (security ?? [])
+      .map((requirement) => {
+        const oauth2Requirement: OpenAPIV3.SecurityRequirementObject = {};
+        for (const [name, scopes] of Object.entries(requirement)) {
+          if (securitySchemes.isOAuth2Scheme(name)) {
+            oauth2Requirement[name] = scopes;
+          }
+        }
+        return oauth2Requirement;
+      })
+      .filter((requirement) => Object.keys(requirement).length > 0);
+
+    if (requirements.length > 0) {
+      this.scopes = requirements;
+    }
+
+    const extension = (doc as Record<string, unknown>)["x-oauth-unsupported"];
+    if (extension === true) {
+      this.oauthUnsupported = true;
+    }
   }
 
   public static fromDoc(
@@ -64,6 +91,12 @@ export class Operation {
       path: this.path.name.raw,
       method: this.httpMethod.raw.toUpperCase(),
       operationId: this.id.raw,
+      oauthFields: [
+        this.scopes && `scopes: ${JSON.stringify(this.scopes)},`,
+        this.oauthUnsupported && "oauthUnsupported: true,",
+      ]
+        .filter(Boolean)
+        .join("\n"),
     };
 
     return `\
@@ -75,6 +108,7 @@ export class Operation {
           path: "${t.path}",
           method: "${t.method}",
           operationId: "${t.operationId}",
+          ${t.oauthFields}
         };
     `;
   }

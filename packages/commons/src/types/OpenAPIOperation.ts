@@ -2,6 +2,14 @@ import { AnyResponse, Response } from "./Response.js";
 import { AnyRequest, RequestType } from "./RequestType.js";
 import { HttpMethod, HttpStatus } from "./http.js";
 
+/**
+ * Scope names per OAuth2 security scheme name, as in an OpenAPI Security
+ * Requirement Object.
+ *
+ * @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object
+ */
+export type OAuth2ScopeRequirement = Record<string, string[]>;
+
 export interface OpenAPIOperation<
   TIgnoredRequest extends AnyRequest = RequestType,
   IgnoredResponse extends AnyResponse = Response,
@@ -9,6 +17,18 @@ export interface OpenAPIOperation<
   operationId: string;
   path: string;
   method: HttpMethod;
+  /**
+   * Alternative OAuth2 scope requirements of the operation's effective
+   * `security`; any one entry suffices.
+   *
+   * @see https://spec.openapis.org/oas/v3.1.0#operation-object
+   */
+  scopes?: OAuth2ScopeRequirement[];
+  /**
+   * Set from the `x-oauth-unsupported` extension when the operation cannot be
+   * called with an OAuth2 access token at all.
+   */
+  oauthUnsupported?: true;
 }
 
 export type InferredRequestType<TOp> =
