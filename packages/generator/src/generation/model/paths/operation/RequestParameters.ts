@@ -40,7 +40,7 @@ export class RequestParameters {
     name: Name,
     $in: string,
     parameters: ParameterDocType[] = [],
-    securitySchemes: SecurityScheme[],
+    securitySchemes: { scheme: SecurityScheme; required: boolean }[],
   ): JSONSchema {
     const properties: Record<string, JSONSchemaObject> = {};
     const required: string[] = [];
@@ -72,8 +72,12 @@ export class RequestParameters {
     }
 
     const securitySchemesJSONSchemas = securitySchemes
-      .filter((s) => s.in === $in)
-      .map((s) => s.jsonSchema.asCustomTypeRef());
+      .filter(({ scheme }) => scheme.in === $in)
+      .map(({ scheme, required }) =>
+        required
+          ? scheme.jsonSchema.asCustomTypeRef()
+          : scheme.jsonSchema.asPartialCustomTypeRef(),
+      );
 
     const jsonSchemaObject: JSONSchemaObject = {
       allOf: [
@@ -102,12 +106,27 @@ export class RequestParameters {
       ? new JSONSchema(new Name("requestBody", name), requestBodySchema)
       : undefined;
 
-    const requiredSecuritySchemeNames =
-      doc.security?.flatMap((obj) => Object.keys(obj)) ?? [];
-
-    const requiredSecuritySchemes = requiredSecuritySchemeNames.map((name) =>
-      operation.path.paths.model.components.securitySchemes.requireScheme(name),
+    const securitySchemes =
+      operation.path.paths.model.components.securitySchemes;
+    const securityRequirements = (doc.security ?? []).filter(
+      (obj) =>
+        !operation.oauthUnsupported ||
+        !Object.keys(obj).some((name) => securitySchemes.isOAuth2Scheme(name)),
     );
+    const securitySchemeNames = [
+      ...new Set(
+        securityRequirements
+          .flatMap((obj) => Object.keys(obj))
+          .filter((name) => !securitySchemes.isOAuth2Scheme(name)),
+      ),
+    ];
+
+    const requiredSecuritySchemes = securitySchemeNames.map((name) => ({
+      scheme: securitySchemes.requireScheme(name),
+      required: securityRequirements.every((obj) =>
+        Object.prototype.hasOwnProperty.call(obj, name),
+      ),
+    }));
 
     const components = operation.path.paths.model.components;
     const path = RequestParameters.constructParametersSchema(

@@ -113,4 +113,11 @@ export class JSONSchema {
       type: "object",
     };
   }
+
+  public asPartialCustomTypeRef(): JSONSchemaObject {
+    return {
+      tsType: `Partial<${this.name.tsTypeWithNamespace}>`,
+      type: "object",
+    };
+  }
 }
