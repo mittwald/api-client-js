@@ -1519,7 +1519,7 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     deprecatedDomainChangeProjectOfDomain: this.requestFunctionFactory(
       descriptors.deprecatedDomainChangeProjectOfDomain,
     ),
-    /** List Domains */
+    /** List Domains. */
     listDomains: this.requestFunctionFactory(descriptors.domainListDomains),
     /**
      * Check if a Domain is available to register.
@@ -1691,13 +1691,13 @@ export class MittwaldAPIV2Client extends ApiClientBase {
       descriptors.domainCheckDomainTransferability,
     ),
     /**
-     * Create an auth code for a Domains transfer-out process.
+     * Create an auth code for a Domain's transfer-out process.
      * @deprecated
      */
     postV2DomainsDomainIdActionsCreateAuthcode: this.requestFunctionFactory(
       descriptors.postV2DomainsDomainIdActionsCreateAuthcode,
     ),
-    /** Create an auth code for a Domains transfer-out process. */
+    /** Create an auth code for a Domain's transfer-out process. */
     createDomainAuthCode: this.requestFunctionFactory(
       descriptors.domainCreateDomainAuthCode,
     ),
@@ -1778,7 +1778,7 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     ingressDeleteIngress: this.requestFunctionFactory(
       descriptors.ingressDeleteIngress,
     ),
-    /** Verifiy the ownership of an Ingress. */
+    /** Verify the ownership of an Ingress. */
     ingressIngressVerifyOwnership: this.requestFunctionFactory(
       descriptors.ingressIngressVerifyOwnership,
     ),
@@ -1949,7 +1949,7 @@ export class MittwaldAPIV2Client extends ApiClientBase {
       this.requestFunctionFactory(
         descriptors.deprecatedMailUpdateMailAddressForwardAddresses,
       ),
-    /** Update the forward addresses of a MailAddresses. */
+    /** Update the forward addresses of a MailAddress. */
     updateMailAddressForwardAddresses: this.requestFunctionFactory(
       descriptors.mailUpdateMailAddressForwardAddresses,
     ),
@@ -2299,6 +2299,14 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     createProject: this.requestFunctionFactory(
       descriptors.projectCreateProject,
     ),
+    /** List the ScopedTokens of a Project. */
+    listScopedTokens: this.requestFunctionFactory(
+      descriptors.projectListScopedTokens,
+    ),
+    /** Create a ScopedToken for a Project. */
+    createScopedToken: this.requestFunctionFactory(
+      descriptors.projectCreateScopedToken,
+    ),
     /** Decline a ProjectInvite. */
     declineProjectInvite: this.requestFunctionFactory(
       descriptors.projectDeclineProjectInvite,
@@ -2340,6 +2348,18 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Project. */
     updateProject: this.requestFunctionFactory(
       descriptors.projectUpdateProject,
+    ),
+    /** Get a ScopedToken of a Project. */
+    getScopedToken: this.requestFunctionFactory(
+      descriptors.projectGetScopedToken,
+    ),
+    /** Revoke a ScopedToken of a Project. */
+    deleteScopedToken: this.requestFunctionFactory(
+      descriptors.projectDeleteScopedToken,
+    ),
+    /** Update a ScopedToken of a Project. */
+    updateScopedToken: this.requestFunctionFactory(
+      descriptors.projectUpdateScopedToken,
     ),
     /** Request a Server avatar upload. */
     requestServerAvatarUpload: this.requestFunctionFactory(
@@ -2412,26 +2432,6 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
-    ),
-    /** Get a ScopedToken of a Project. */
-    getScopedToken: this.requestFunctionFactory(
-      descriptors.projectGetScopedToken,
-    ),
-    /** Revoke a ScopedToken of a Project. */
-    deleteScopedToken: this.requestFunctionFactory(
-      descriptors.projectDeleteScopedToken,
-    ),
-    /** Update a ScopedToken of a Project. */
-    updateScopedToken: this.requestFunctionFactory(
-      descriptors.projectUpdateScopedToken,
-    ),
-    /** List the ScopedTokens of a Project. */
-    listScopedTokens: this.requestFunctionFactory(
-      descriptors.projectListScopedTokens,
-    ),
-    /** Create a ScopedToken for a Project. */
-    createScopedToken: this.requestFunctionFactory(
-      descriptors.projectCreateScopedToken,
     ),
   };
 

@@ -5708,6 +5708,28 @@ export declare namespace MittwaldAPIV2 {
         InferredResponseData<typeof descriptors.projectCreateProject, TStatus>;
     }
 
+    namespace ProjectListScopedTokens {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListScopedTokens
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListScopedTokens,
+          TStatus
+        >;
+    }
+
+    namespace ProjectCreateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectCreateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectCreateScopedToken,
+          TStatus
+        >;
+    }
+
     namespace ProjectDeclineProjectInvite {
       type RequestData = InferredRequestData<
         typeof descriptors.projectDeclineProjectInvite
@@ -5818,6 +5840,36 @@ export declare namespace MittwaldAPIV2 {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.projectUpdateProject, TStatus>;
+    }
+
+    namespace ProjectGetScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
+    }
+
+    namespace ProjectDeleteScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectDeleteScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectDeleteScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectUpdateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectUpdateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectUpdateScopedToken,
+          TStatus
+        >;
     }
 
     namespace ProjectRequestServerAvatarUpload {
@@ -7087,62 +7139,86 @@ export declare namespace MittwaldAPIV2 {
           TStatus
         >;
     }
-
-    namespace ProjectGetScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
-    }
-
-    namespace ProjectDeleteScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectDeleteScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectDeleteScopedToken,
-          TStatus
-        >;
-    }
-
-    namespace ProjectUpdateScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectUpdateScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectUpdateScopedToken,
-          TStatus
-        >;
-    }
-
-    namespace ProjectListScopedTokens {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectListScopedTokens
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectListScopedTokens,
-          TStatus
-        >;
-    }
-
-    namespace ProjectCreateScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectCreateScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectCreateScopedToken,
-          TStatus
-        >;
-    }
   }
 
   namespace Components {
     namespace Schemas {
+      export interface CommonsAddress {
+        street: string;
+        houseNumber: string;
+        city: string;
+        zip: string;
+        /**
+         * ISO 3166-1 alpha-2 country code
+         */
+        countryCode: string;
+        addressPrefix?: string;
+      }
+
+      export interface CommonsContact {
+        firstName?: string;
+        lastName?: string;
+        title?: string;
+        salutation: MittwaldAPIV2.Components.Schemas.CommonsSalutation;
+        company?: string;
+        address: MittwaldAPIV2.Components.Schemas.CommonsAddress;
+        emailAddress?: string;
+        phoneNumbers?: string[];
+        useFormalTerm?: boolean;
+      }
+
+      export interface CommonsError {
+        message: string;
+        type: string;
+      }
+
+      /**
+       * The users personal information, e.g. first name.
+       */
+      export interface CommonsPerson {
+        /**
+         * The users first name
+         */
+        firstName: string;
+        /**
+         * The users last name
+         */
+        lastName: string;
+        title?: MittwaldAPIV2.Components.Schemas.CommonsSalutation;
+      }
+
+      export type CommonsSalutation = "mr" | "ms" | "other";
+
+      export interface CommonsValidationErrorSchema {
+        /**
+         * The standard error message
+         */
+        message: string;
+        /**
+         * The path to the part of the data that was validated. JavaScript property access notation (e.g., ".prop[1].subProp") is used.
+         *
+         */
+        path: string;
+        /**
+         * ajv validation error type (e.g. "format", "required", "type") or own validation error types
+         */
+        type: string;
+        /**
+         * The object with the additional information about the error that can be used to create custom error messages. Keys depend on the
+         * type that failed validation (e.g. "missingProperty" for type "required")
+         *
+         */
+        context?: {
+          [k: string]: string;
+        };
+      }
+
+      export interface CommonsValidationErrors {
+        type: "ValidationError";
+        message?: string;
+        validationErrors: MittwaldAPIV2.Components.Schemas.CommonsValidationErrorSchema[];
+      }
+
       export interface AihostingContainerMeta {
         containerId?: string;
         errorMessage?: string;
@@ -12363,6 +12439,18 @@ export declare namespace MittwaldAPIV2 {
         extensionInstanceSecretRotated?: MittwaldAPIV2.Components.Schemas.MarketplaceBackendComponent;
         extensionInstanceUpdated?: MittwaldAPIV2.Components.Schemas.MarketplaceBackendComponent;
       }
+
+      /**
+       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
+       */
+      export type MarketplaceExtensionCategory =
+        | "ai"
+        | "development"
+        | "compliance"
+        | "productivity"
+        | "security"
+        | "performance"
+        | "agency";
 
       export type MarketplaceContext = "project" | "customer";
 
@@ -17642,94 +17730,6 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      /**
-       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
-       */
-      export type MarketplaceExtensionCategory =
-        | "ai"
-        | "development"
-        | "compliance"
-        | "productivity"
-        | "security"
-        | "performance"
-        | "agency";
-
-      export interface CommonsAddress {
-        street: string;
-        houseNumber: string;
-        city: string;
-        zip: string;
-        /**
-         * ISO 3166-1 alpha-2 country code
-         */
-        countryCode: string;
-        addressPrefix?: string;
-      }
-
-      export interface CommonsContact {
-        firstName?: string;
-        lastName?: string;
-        title?: string;
-        salutation: MittwaldAPIV2.Components.Schemas.CommonsSalutation;
-        company?: string;
-        address: MittwaldAPIV2.Components.Schemas.CommonsAddress;
-        emailAddress?: string;
-        phoneNumbers?: string[];
-        useFormalTerm?: boolean;
-      }
-
-      export interface CommonsError {
-        message: string;
-        type: string;
-      }
-
-      /**
-       * The users personal information, e.g. first name.
-       */
-      export interface CommonsPerson {
-        /**
-         * The users first name
-         */
-        firstName: string;
-        /**
-         * The users last name
-         */
-        lastName: string;
-        title?: MittwaldAPIV2.Components.Schemas.CommonsSalutation;
-      }
-
-      export type CommonsSalutation = "mr" | "ms" | "other";
-
-      export interface CommonsValidationErrorSchema {
-        /**
-         * The standard error message
-         */
-        message: string;
-        /**
-         * The path to the part of the data that was validated. JavaScript property access notation (e.g., ".prop[1].subProp") is used.
-         *
-         */
-        path: string;
-        /**
-         * ajv validation error type (e.g. "format", "required", "type") or own validation error types
-         */
-        type: string;
-        /**
-         * The object with the additional information about the error that can be used to create custom error messages. Keys depend on the
-         * type that failed validation (e.g. "missingProperty" for type "required")
-         *
-         */
-        context?: {
-          [k: string]: string;
-        };
-      }
-
-      export interface CommonsValidationErrors {
-        type: "ValidationError";
-        message?: string;
-        validationErrors: MittwaldAPIV2.Components.Schemas.CommonsValidationErrorSchema[];
-      }
     }
 
     namespace RequestSchemas {
@@ -17814,6 +17814,28 @@ export declare namespace MittwaldAPIV2 {
     namespace RequestBodies {}
 
     namespace Responses {
+      namespace CommonsDefaultError {
+        export type ApplicationJson =
+          MittwaldAPIV2.Components.Schemas.CommonsError;
+      }
+
+      namespace CommonsNotFoundError {
+        export type ApplicationJson =
+          MittwaldAPIV2.Components.Schemas.CommonsError;
+      }
+
+      namespace CommonsRateLimitError {
+        export interface ApplicationJson {
+          message?: string;
+          type?: string;
+        }
+      }
+
+      namespace CommonsValidationError {
+        export type ApplicationJson =
+          MittwaldAPIV2.Components.Schemas.CommonsValidationErrors;
+      }
+
       namespace AppGenericResponse {
         export interface ApplicationJson {}
       }
@@ -17896,38 +17918,9 @@ export declare namespace MittwaldAPIV2 {
             name: "SecondFactorRequired";
           };
       }
-
-      namespace CommonsDefaultError {
-        export type ApplicationJson =
-          MittwaldAPIV2.Components.Schemas.CommonsError;
-      }
-
-      namespace CommonsNotFoundError {
-        export type ApplicationJson =
-          MittwaldAPIV2.Components.Schemas.CommonsError;
-      }
-
-      namespace CommonsRateLimitError {
-        export interface ApplicationJson {
-          message?: string;
-          type?: string;
-        }
-      }
-
-      namespace CommonsValidationError {
-        export type ApplicationJson =
-          MittwaldAPIV2.Components.Schemas.CommonsValidationErrors;
-      }
     }
 
     namespace SecuritySchemes {
-      /**
-       * Legacy Access Token is required in header
-       */
-      export interface CommonLegacyAccessToken {
-        Authorization: string;
-      }
-
       /**
        * Access Token is required in header
        */
@@ -17939,6 +17932,13 @@ export declare namespace MittwaldAPIV2 {
        * 'Authorization: Bearer xyz' is required
        */
       export interface CommonsLegacyBearerAuthentication {
+        Authorization: string;
+      }
+
+      /**
+       * Legacy Access Token is required in header
+       */
+      export interface CommonLegacyAccessToken {
         Authorization: string;
       }
     }
@@ -29462,7 +29462,7 @@ export declare namespace MittwaldAPIV2 {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the CustomerInvite.
+             * Message contained in the CustomerInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV2.Components.Schemas.MembershipCustomerRoles;
@@ -29550,7 +29550,7 @@ export declare namespace MittwaldAPIV2 {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the CustomerInvite.
+             * Message contained in the CustomerInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV2.Components.Schemas.MembershipCustomerRoles;
@@ -48499,7 +48499,7 @@ export declare namespace MittwaldAPIV2 {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the ProjectInvite.
+             * Message contained in the ProjectInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV2.Components.Schemas.MembershipProjectRoles;
@@ -48587,7 +48587,7 @@ export declare namespace MittwaldAPIV2 {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the ProjectInvite.
+             * Message contained in the ProjectInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV2.Components.Schemas.MembershipProjectRoles;
@@ -48686,6 +48686,127 @@ export declare namespace MittwaldAPIV2 {
           }
 
           namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdScopedTokens {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            description: string;
+            /**
+             * Must lie in the future. Without it, the ScopedToken does not expire.
+             */
+            expiresAt?: string | Date;
+            /**
+             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
+             *
+             * @minItems 1
+             */
+            scopes: [string, ...string[]];
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                expiresAt?: string;
+                id: string;
+                token: string;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export interface ApplicationJson {
                 [k: string]: unknown;
@@ -49242,6 +49363,157 @@ export declare namespace MittwaldAPIV2 {
           namespace $204 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdScopedTokensScopedTokenId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+        }
+      }
+
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export interface RequestBody {
+            description?: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
             }
           }
 
@@ -56481,278 +56753,6 @@ export declare namespace MittwaldAPIV2 {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ProjectsProjectIdScopedTokensScopedTokenId {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Delete {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $204 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Patch {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export interface RequestBody {
-            description?: string;
-          }
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    namespace V2ProjectsProjectIdScopedTokens {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {
-            limit?: number;
-            skip?: number;
-            page?: number;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV2.Components.Schemas.SignupScopedToken[];
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-        }
-      }
-
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export interface RequestBody {
-            description: string;
-            /**
-             * Must lie in the future. Without it, the ScopedToken does not expire.
-             */
-            expiresAt?: string | Date;
-            /**
-             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
-             *
-             * @minItems 1
-             */
-            scopes: [string, ...string[]];
-          }
-
-          export type Header =
-            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $201 {
-            namespace Content {
-              export interface ApplicationJson {
-                expiresAt?: string;
-                id: string;
-                token: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
             }
           }
 

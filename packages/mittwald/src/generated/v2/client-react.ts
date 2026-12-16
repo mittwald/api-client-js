@@ -902,7 +902,7 @@ const buildDatabaseApi = (baseClient: MittwaldAPIV2Client) => ({
 });
 
 const buildDomainApi = (baseClient: MittwaldAPIV2Client) => ({
-  /** List Domains */
+  /** List Domains. */
   listDomains: new ApiCallAsyncResourceFactory(
     descriptors.domainListDomains,
     baseClient.domain.listDomains,
@@ -1122,6 +1122,11 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.projectListInvitesForProject,
     baseClient.project.listInvitesForProject,
   ).getApiResource,
+  /** List the ScopedTokens of a Project. */
+  listScopedTokens: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokens,
+    baseClient.project.listScopedTokens,
+  ).getApiResource,
   /** Get a ProjectInvite. */
   getProjectInvite: new ApiCallAsyncResourceFactory(
     descriptors.projectGetProjectInvite,
@@ -1136,6 +1141,11 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
   getProject: new ApiCallAsyncResourceFactory(
     descriptors.projectGetProject,
     baseClient.project.getProject,
+  ).getApiResource,
+  /** Get a ScopedToken of a Project. */
+  getScopedToken: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedToken,
+    baseClient.project.getScopedToken,
   ).getApiResource,
   /** Get a ProjectInvite by token. */
   getProjectTokenInvite: new ApiCallAsyncResourceFactory(
@@ -1206,16 +1216,6 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
   storagespaceGetServerStatistics: new ApiCallAsyncResourceFactory(
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
-  ).getApiResource,
-  /** Get a ScopedToken of a Project. */
-  getScopedToken: new ApiCallAsyncResourceFactory(
-    descriptors.projectGetScopedToken,
-    baseClient.project.getScopedToken,
-  ).getApiResource,
-  /** List the ScopedTokens of a Project. */
-  listScopedTokens: new ApiCallAsyncResourceFactory(
-    descriptors.projectListScopedTokens,
-    baseClient.project.listScopedTokens,
   ).getApiResource,
 });
 
