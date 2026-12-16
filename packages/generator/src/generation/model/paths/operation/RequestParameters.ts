@@ -40,7 +40,7 @@ export class RequestParameters {
     name: Name,
     $in: string,
     parameters: ParameterDocType[] = [],
-    securitySchemes: SecurityScheme[],
+    securitySchemes: { scheme: SecurityScheme; required: boolean }[],
   ): JSONSchema {
     const properties: Record<string, JSONSchemaObject> = {};
     const required: string[] = [];
@@ -72,8 +72,12 @@ export class RequestParameters {
     }
 
     const securitySchemesJSONSchemas = securitySchemes
-      .filter((s) => s.in === $in)
-      .map((s) => s.jsonSchema.asCustomTypeRef());
+      .filter(({ scheme }) => scheme.in === $in)
+      .map(({ scheme, required }) =>
+        required
+          ? scheme.jsonSchema.asCustomTypeRef()
+          : scheme.jsonSchema.asPartialCustomTypeRef(),
+      );
 
     const jsonSchemaObject: JSONSchemaObject = {
       allOf: [
@@ -104,14 +108,21 @@ export class RequestParameters {
 
     const securitySchemes =
       operation.path.paths.model.components.securitySchemes;
-    const requiredSecuritySchemeNames =
-      doc.security
-        ?.flatMap((obj) => Object.keys(obj))
-        .filter((name) => !securitySchemes.isOAuth2Scheme(name)) ?? [];
+    const securityRequirements = doc.security ?? [];
+    const securitySchemeNames = [
+      ...new Set(
+        securityRequirements
+          .flatMap((obj) => Object.keys(obj))
+          .filter((name) => !securitySchemes.isOAuth2Scheme(name)),
+      ),
+    ];
 
-    const requiredSecuritySchemes = requiredSecuritySchemeNames.map((name) =>
-      securitySchemes.requireScheme(name),
-    );
+    const requiredSecuritySchemes = securitySchemeNames.map((name) => ({
+      scheme: securitySchemes.requireScheme(name),
+      required: securityRequirements.every((obj) =>
+        Object.prototype.hasOwnProperty.call(obj, name),
+      ),
+    }));
 
     const components = operation.path.paths.model.components;
     const path = RequestParameters.constructParametersSchema(

@@ -76,7 +76,7 @@ describe("oauth2 security schemes", () => {
       'scopes: [{"oauth":["pet:read"]}],',
     );
     expect(JSON.stringify(operation.parameters.header?.schemaObject)).toContain(
-      "PetstoreAPI.Components.SecuritySchemes.AccessToken",
+      "Partial<PetstoreAPI.Components.SecuritySchemes.AccessToken>",
     );
     expect(
       JSON.stringify(operation.parameters.header?.schemaObject),
@@ -84,7 +84,59 @@ describe("oauth2 security schemes", () => {
     expect(flat(types)).toContain(
       'export interface AccessToken { "x-access-token": string; }',
     );
+    expect(flat(types)).toContain(
+      "Partial<PetstoreAPI.Components.SecuritySchemes.AccessToken>",
+    );
     expect(flat(types)).not.toContain("SecuritySchemes.Oauth");
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("requires a header security scheme for a single requirement alternative", () => {
+    const doc = makePetstoreDoc();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [] },
+    ];
+
+    const operation = operationFor(buildModel(doc), "createPet");
+    const header = JSON.stringify(operation.parameters.header?.schemaObject);
+
+    expect(header).toContain(
+      '"tsType":"PetstoreAPI.Components.SecuritySchemes.AccessToken"',
+    );
+    expect(header).not.toContain("Partial<");
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("makes a header security scheme optional when another alternative omits it", () => {
+    const doc = makePetstoreDoc();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [] },
+      {},
+    ];
+
+    const operation = operationFor(buildModel(doc), "createPet");
+    const header = JSON.stringify(operation.parameters.header?.schemaObject);
+
+    expect(header).toContain(
+      '"tsType":"Partial<PetstoreAPI.Components.SecuritySchemes.AccessToken>"',
+    );
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("requires a header scheme present in the only combined requirement object", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [], oauth: ["pet:read"] },
+    ];
+
+    const operation = operationFor(buildModel(doc), "createPet");
+    const header = JSON.stringify(operation.parameters.header?.schemaObject);
+
+    expect(header).toContain(
+      '"tsType":"PetstoreAPI.Components.SecuritySchemes.AccessToken"',
+    );
+    expect(header).not.toContain("Partial<");
   });
 
   /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
@@ -249,17 +301,32 @@ describe("oauth2 security schemes", () => {
   });
 
   /** @see https://spec.openapis.org/oas/v3.1.0#specification-extensions */
-  test("emits both scopes and oauthUnsupported when both apply", () => {
-    const doc = makePetstoreDoc();
-    doc.components!.securitySchemes!.oauth = oauth2Scheme();
-    const operationDoc = getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST);
-    operationDoc.security = [{ oauth: ["pet:read"] }];
-    operationDoc["x-oauth-unsupported"] = true;
+  test("emits only oauthUnsupported when scopes would otherwise be emitted", () => {
+    const declaredDoc = makePetstoreDoc();
+    declaredDoc.components!.securitySchemes!.oauth = oauth2Scheme();
+    const declared = getOperation(
+      declaredDoc,
+      "/pets",
+      OpenAPIV3.HttpMethods.POST,
+    );
+    declared.security = [{ oauth: ["pet:read"] }];
+    declared["x-oauth-unsupported"] = true;
 
-    const operation = operationFor(buildModel(doc), "createPet");
-    const descriptor = flat(operation.compileDescriptor());
+    const inheritedDoc = makePetstoreDoc();
+    inheritedDoc.components!.securitySchemes!.oauth = oauth2Scheme();
+    inheritedDoc.security = [{ oauth: ["pet:read"] }];
+    getOperation(inheritedDoc, "/pets", OpenAPIV3.HttpMethods.POST)[
+      "x-oauth-unsupported"
+    ] = true;
 
-    expect(descriptor).toContain('scopes: [{"oauth":["pet:read"]}],');
-    expect(descriptor).toContain("oauthUnsupported: true,");
+    for (const doc of [declaredDoc, inheritedDoc]) {
+      const operation = operationFor(buildModel(doc), "createPet");
+      const descriptor = flat(operation.compileDescriptor());
+
+      expect(operation.oauthUnsupported).toBe(true);
+      expect(operation.scopes).toBeUndefined();
+      expect(descriptor).toContain("oauthUnsupported: true,");
+      expect(descriptor).not.toContain("scopes");
+    }
   });
 });
