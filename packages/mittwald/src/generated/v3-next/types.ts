@@ -3810,6 +3810,28 @@ export declare namespace MittwaldAPIV3Next {
         InferredResponseData<typeof descriptors.projectCreateProject, TStatus>;
     }
 
+    namespace ProjectListScopedTokens {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListScopedTokens
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListScopedTokens,
+          TStatus
+        >;
+    }
+
+    namespace ProjectCreateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectCreateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectCreateScopedToken,
+          TStatus
+        >;
+    }
+
     namespace ProjectDeclineProjectInvite {
       type RequestData = InferredRequestData<
         typeof descriptors.projectDeclineProjectInvite
@@ -3920,6 +3942,36 @@ export declare namespace MittwaldAPIV3Next {
       >;
       type ResponseData<TStatus extends HttpStatus = 200> =
         InferredResponseData<typeof descriptors.projectUpdateProject, TStatus>;
+    }
+
+    namespace ProjectGetScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
+    }
+
+    namespace ProjectDeleteScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectDeleteScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectDeleteScopedToken,
+          TStatus
+        >;
+    }
+
+    namespace ProjectUpdateScopedToken {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectUpdateScopedToken
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectUpdateScopedToken,
+          TStatus
+        >;
     }
 
     namespace ProjectRequestServerAvatarUpload {
@@ -4945,62 +4997,86 @@ export declare namespace MittwaldAPIV3Next {
           TStatus
         >;
     }
-
-    namespace ProjectGetScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectGetScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<typeof descriptors.projectGetScopedToken, TStatus>;
-    }
-
-    namespace ProjectDeleteScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectDeleteScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectDeleteScopedToken,
-          TStatus
-        >;
-    }
-
-    namespace ProjectUpdateScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectUpdateScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectUpdateScopedToken,
-          TStatus
-        >;
-    }
-
-    namespace ProjectListScopedTokens {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectListScopedTokens
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectListScopedTokens,
-          TStatus
-        >;
-    }
-
-    namespace ProjectCreateScopedToken {
-      type RequestData = InferredRequestData<
-        typeof descriptors.projectCreateScopedToken
-      >;
-      type ResponseData<TStatus extends HttpStatus = 200> =
-        InferredResponseData<
-          typeof descriptors.projectCreateScopedToken,
-          TStatus
-        >;
-    }
   }
 
   namespace Components {
     namespace Schemas {
+      export interface DeMittwaldCommonsAddress {
+        street: string;
+        houseNumber: string;
+        city: string;
+        zip: string;
+        /**
+         * ISO 3166-1 alpha-2 country code
+         */
+        countryCode: string;
+        addressPrefix?: string;
+      }
+
+      export interface DeMittwaldCommonsContact {
+        firstName?: string;
+        lastName?: string;
+        title?: string;
+        salutation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsSalutation;
+        company?: string;
+        address: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsAddress;
+        emailAddress?: string;
+        phoneNumbers?: string[];
+        useFormalTerm?: boolean;
+      }
+
+      export interface DeMittwaldCommonsError {
+        message: string;
+        type: string;
+      }
+
+      /**
+       * The users personal information, e.g. first name.
+       */
+      export interface DeMittwaldCommonsPerson {
+        /**
+         * The users first name
+         */
+        firstName: string;
+        /**
+         * The users last name
+         */
+        lastName: string;
+        title?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsSalutation;
+      }
+
+      export type DeMittwaldCommonsSalutation = "mr" | "ms" | "other";
+
+      export interface DeMittwaldCommonsValidationErrorSchema {
+        /**
+         * The standard error message
+         */
+        message: string;
+        /**
+         * The path to the part of the data that was validated. JavaScript property access notation (e.g., ".prop[1].subProp") is used.
+         *
+         */
+        path: string;
+        /**
+         * ajv validation error type (e.g. "format", "required", "type") or own validation error types
+         */
+        type: string;
+        /**
+         * The object with the additional information about the error that can be used to create custom error messages. Keys depend on the
+         * type that failed validation (e.g. "missingProperty" for type "required")
+         *
+         */
+        context?: {
+          [k: string]: string;
+        };
+      }
+
+      export interface DeMittwaldCommonsValidationErrors {
+        type: "ValidationError";
+        message?: string;
+        validationErrors: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsValidationErrorSchema[];
+      }
+
       export interface DeMittwaldAihostingContainerMeta {
         containerId?: string;
         errorMessage?: string;
@@ -10246,6 +10322,18 @@ export declare namespace MittwaldAPIV3Next {
         extensionInstanceSecretRotated?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceBackendComponent;
         extensionInstanceUpdated?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMarketplaceBackendComponent;
       }
+
+      /**
+       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
+       */
+      export type DeMittwaldMarketplaceExtensionCategory =
+        | "ai"
+        | "development"
+        | "compliance"
+        | "productivity"
+        | "security"
+        | "performance"
+        | "agency";
 
       export type DeMittwaldMarketplaceContext = "project" | "customer";
 
@@ -15533,94 +15621,6 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      /**
-       * A marketplace category. The list of categories is fixed; an extension has exactly one of them, a draft may have none.
-       */
-      export type DeMittwaldMarketplaceExtensionCategory =
-        | "ai"
-        | "development"
-        | "compliance"
-        | "productivity"
-        | "security"
-        | "performance"
-        | "agency";
-
-      export interface DeMittwaldCommonsAddress {
-        street: string;
-        houseNumber: string;
-        city: string;
-        zip: string;
-        /**
-         * ISO 3166-1 alpha-2 country code
-         */
-        countryCode: string;
-        addressPrefix?: string;
-      }
-
-      export interface DeMittwaldCommonsContact {
-        firstName?: string;
-        lastName?: string;
-        title?: string;
-        salutation: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsSalutation;
-        company?: string;
-        address: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsAddress;
-        emailAddress?: string;
-        phoneNumbers?: string[];
-        useFormalTerm?: boolean;
-      }
-
-      export interface DeMittwaldCommonsError {
-        message: string;
-        type: string;
-      }
-
-      /**
-       * The users personal information, e.g. first name.
-       */
-      export interface DeMittwaldCommonsPerson {
-        /**
-         * The users first name
-         */
-        firstName: string;
-        /**
-         * The users last name
-         */
-        lastName: string;
-        title?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsSalutation;
-      }
-
-      export type DeMittwaldCommonsSalutation = "mr" | "ms" | "other";
-
-      export interface DeMittwaldCommonsValidationErrorSchema {
-        /**
-         * The standard error message
-         */
-        message: string;
-        /**
-         * The path to the part of the data that was validated. JavaScript property access notation (e.g., ".prop[1].subProp") is used.
-         *
-         */
-        path: string;
-        /**
-         * ajv validation error type (e.g. "format", "required", "type") or own validation error types
-         */
-        type: string;
-        /**
-         * The object with the additional information about the error that can be used to create custom error messages. Keys depend on the
-         * type that failed validation (e.g. "missingProperty" for type "required")
-         *
-         */
-        context?: {
-          [k: string]: string;
-        };
-      }
-
-      export interface DeMittwaldCommonsValidationErrors {
-        type: "ValidationError";
-        message?: string;
-        validationErrors: MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsValidationErrorSchema[];
-      }
     }
 
     namespace RequestSchemas {
@@ -15705,6 +15705,28 @@ export declare namespace MittwaldAPIV3Next {
     namespace RequestBodies {}
 
     namespace Responses {
+      namespace DeMittwaldCommonsDefaultError {
+        export type ApplicationJson =
+          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+      }
+
+      namespace DeMittwaldCommonsNotFoundError {
+        export type ApplicationJson =
+          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+      }
+
+      namespace DeMittwaldCommonsRateLimitError {
+        export interface ApplicationJson {
+          message?: string;
+          type?: string;
+        }
+      }
+
+      namespace DeMittwaldCommonsValidationError {
+        export type ApplicationJson =
+          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsValidationErrors;
+      }
+
       namespace DeMittwaldAppGenericResponse {
         export interface ApplicationJson {}
       }
@@ -15787,38 +15809,9 @@ export declare namespace MittwaldAPIV3Next {
             name: "SecondFactorRequired";
           };
       }
-
-      namespace DeMittwaldCommonsDefaultError {
-        export type ApplicationJson =
-          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      namespace DeMittwaldCommonsNotFoundError {
-        export type ApplicationJson =
-          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
-      }
-
-      namespace DeMittwaldCommonsRateLimitError {
-        export interface ApplicationJson {
-          message?: string;
-          type?: string;
-        }
-      }
-
-      namespace DeMittwaldCommonsValidationError {
-        export type ApplicationJson =
-          MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsValidationErrors;
-      }
     }
 
     namespace SecuritySchemes {
-      /**
-       * Legacy Access Token is required in header
-       */
-      export interface DeMittwaldCommonLegacyAccessToken {
-        Authorization: string;
-      }
-
       /**
        * Access Token is required in header
        */
@@ -15830,6 +15823,13 @@ export declare namespace MittwaldAPIV3Next {
        * 'Authorization: Bearer xyz' is required
        */
       export interface DeMittwaldCommonsLegacyBearerAuthentication {
+        Authorization: string;
+      }
+
+      /**
+       * Legacy Access Token is required in header
+       */
+      export interface DeMittwaldCommonLegacyAccessToken {
         Authorization: string;
       }
     }
@@ -25759,7 +25759,7 @@ export declare namespace MittwaldAPIV3Next {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the CustomerInvite.
+             * Message contained in the CustomerInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMembershipCustomerRoles;
@@ -37439,7 +37439,7 @@ export declare namespace MittwaldAPIV3Next {
              */
             membershipExpiresAt?: string | Date;
             /**
-             * Message contained in the ProjectInvite.
+             * Message contained in the ProjectInvite. May be omitted for some recipient addresses.
              */
             message?: string;
             role: MittwaldAPIV3Next.Components.Schemas.DeMittwaldMembershipProjectRoles;
@@ -37532,6 +37532,120 @@ export declare namespace MittwaldAPIV3Next {
           }
 
           namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokens {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            description: string;
+            /**
+             * Must lie in the future. Without it, the ScopedToken does not expire.
+             */
+            expiresAt?: string | Date;
+            /**
+             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
+             *
+             * @minItems 1
+             */
+            scopes: [string, ...string[]];
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                expiresAt?: string;
+                id: string;
+                token: string;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
@@ -38049,6 +38163,147 @@ export declare namespace MittwaldAPIV3Next {
           namespace $204 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V3NextProjectsProjectIdScopedTokensScopedTokenId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export interface RequestBody {
+            description?: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
             }
           }
 
@@ -44259,261 +44514,6 @@ export declare namespace MittwaldAPIV3Next {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V3NextProjectsProjectIdScopedTokensScopedTokenId {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-        }
-      }
-
-      namespace Delete {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $204 {
-            namespace Content {
-              export type Empty = unknown;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-        }
-      }
-
-      namespace Patch {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-            scopedTokenId: string;
-          };
-
-          export interface RequestBody {
-            description?: string;
-          }
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken;
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsValidationError.ApplicationJson;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-        }
-      }
-    }
-
-    namespace V3NextProjectsProjectIdScopedTokens {
-      namespace Get {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {
-            limit?: number;
-            skip?: number;
-            page?: number;
-          };
-        }
-        namespace Responses {
-          namespace $200 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Schemas.DeMittwaldSignupScopedToken[];
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-
-          namespace $429 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsRateLimitError.ApplicationJson;
-            }
-          }
-
-          namespace Default {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
-            }
-          }
-        }
-      }
-
-      namespace Post {
-        namespace Parameters {
-          export type Path = {
-            projectId: string;
-          };
-
-          export interface RequestBody {
-            description: string;
-            /**
-             * Must lie in the future. Without it, the ScopedToken does not expire.
-             */
-            expiresAt?: string | Date;
-            /**
-             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
-             *
-             * @minItems 1
-             */
-            scopes: [string, ...string[]];
-          }
-
-          export type Header =
-            {} & MittwaldAPIV3Next.Components.SecuritySchemes.DeMittwaldCommonsAccessToken;
-
-          export type Query = {};
-        }
-        namespace Responses {
-          namespace $201 {
-            namespace Content {
-              export interface ApplicationJson {
-                expiresAt?: string;
-                id: string;
-                token: string;
-              }
-            }
-          }
-
-          namespace $400 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsValidationError.ApplicationJson;
-            }
-          }
-
-          namespace $403 {
-            namespace Content {
-              export type ApplicationJson =
-                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
             }
           }
 
