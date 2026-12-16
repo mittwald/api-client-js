@@ -108,7 +108,11 @@ export class RequestParameters {
 
     const securitySchemes =
       operation.path.paths.model.components.securitySchemes;
-    const securityRequirements = doc.security ?? [];
+    const securityRequirements = (doc.security ?? []).filter(
+      (obj) =>
+        !operation.oauthUnsupported ||
+        !Object.keys(obj).some((name) => securitySchemes.isOAuth2Scheme(name)),
+    );
     const securitySchemeNames = [
       ...new Set(
         securityRequirements

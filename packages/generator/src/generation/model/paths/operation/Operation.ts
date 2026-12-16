@@ -26,6 +26,10 @@ export class Operation {
     this.id = new Name(doc.operationId ?? fallbackId);
     this.path = path;
     this.httpMethod = httpMethod;
+    const extension = (doc as Record<string, unknown>)["x-oauth-unsupported"];
+    if (extension === true) {
+      this.oauthUnsupported = true;
+    }
     this.parameters = RequestParameters.fromDoc(this, doc);
     this.responses = new Responses(this, doc.responses);
     this.summary = doc.summary;
@@ -50,10 +54,7 @@ export class Operation {
       })
       .filter((requirement) => Object.keys(requirement).length > 0);
 
-    const extension = (doc as Record<string, unknown>)["x-oauth-unsupported"];
-    if (extension === true) {
-      this.oauthUnsupported = true;
-    } else if (requirements.length > 0) {
+    if (extension !== true && requirements.length > 0) {
       this.scopes = requirements;
     }
   }

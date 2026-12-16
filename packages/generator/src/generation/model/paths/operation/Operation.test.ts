@@ -91,6 +91,27 @@ describe("oauth2 security schemes", () => {
   });
 
   /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
+  test("requires a header scheme when oauth2 alternatives are unsupported", () => {
+    const doc = makePetstoreDoc();
+    doc.components!.securitySchemes!.oauth = oauth2Scheme();
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
+      { accessToken: [] },
+      { oauth: ["pet:read"] },
+    ];
+    getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST)[
+      "x-oauth-unsupported"
+    ] = true;
+
+    const operation = operationFor(buildModel(doc), "createPet");
+    const header = JSON.stringify(operation.parameters.header?.schemaObject);
+
+    expect(header).toContain(
+      '"tsType":"PetstoreAPI.Components.SecuritySchemes.AccessToken"',
+    );
+    expect(header).not.toContain("Partial<");
+  });
+
+  /** @see https://spec.openapis.org/oas/v3.1.0#security-requirement-object */
   test("requires a header security scheme for a single requirement alternative", () => {
     const doc = makePetstoreDoc();
     getOperation(doc, "/pets", OpenAPIV3.HttpMethods.POST).security = [
