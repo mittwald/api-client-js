@@ -26445,3 +26445,916 @@ export const verificationVerifyCompany: OpenAPIOperation<
   method: "POST",
   operationId: "verification-verify-company",
 };
+
+/**
+ * Replace the access protection of an Ingress.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const ingressReplaceIngressAccessProtection: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$412.Content.ApplicationJson>,
+      412,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Put.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/ingresses/{ingressId}/access-protection",
+  method: "PUT",
+  operationId: "ingress-replace-ingress-access-protection",
+};
+
+/**
+ * Remove the access protection of an Ingress.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const ingressDeleteIngressAccessProtection: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdAccessProtection.Delete.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/ingresses/{ingressId}/access-protection",
+  method: "DELETE",
+  operationId: "ingress-delete-ingress-access-protection",
+};
+
+/**
+ * Enable the sender login protection of an Ingress.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const ingressEnableIngressSenderLoginProtection: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.$412.Content.ApplicationJson>,
+      412,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Put.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/ingresses/{ingressId}/sender-login-protection",
+  method: "PUT",
+  operationId: "ingress-enable-ingress-sender-login-protection",
+};
+
+/**
+ * Disable the sender login protection of an Ingress.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const ingressDisableIngressSenderLoginProtection: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.$412.Content.ApplicationJson>,
+      412,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2IngressesIngressIdSenderLoginProtection.Delete.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/ingresses/{ingressId}/sender-login-protection",
+  method: "DELETE",
+  operationId: "ingress-disable-ingress-sender-login-protection",
+};
+
+/**
+ * Get an archived mail mittwald sent to you.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const messagingGetOwnArchivedMailExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMailsArchivedMailId.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/archived-mails/{archivedMailId}",
+  method: "GET",
+  operationId: "messaging-get-own-archived-mail-experimental",
+};
+
+/**
+ * List the archived mails mittwald sent to you.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const messagingListOwnArchivedMailsExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ArchivedMails.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/archived-mails",
+  method: "GET",
+  operationId: "messaging-list-own-archived-mails-experimental",
+};
+
+/**
+ * List the ScopedTokens of a Project.
+ * @deprecated
+ * @experimental This operation may change or be removed without notice.
+ */
+export const projectListScopedTokensExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/scoped-tokens",
+  method: "GET",
+  operationId: "project-list-scoped-tokens-experimental",
+  deprecated: true,
+};
+
+/**
+ * Create a ScopedToken for a Project.
+ * @deprecated
+ * @experimental This operation may change or be removed without notice.
+ */
+export const projectCreateScopedTokenExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Responses.$201.Content.ApplicationJson>,
+      201,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokens.Post.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/scoped-tokens",
+  method: "POST",
+  operationId: "project-create-scoped-token-experimental",
+  deprecated: true,
+};
+
+/**
+ * Get a ScopedToken of a Project.
+ * @deprecated
+ * @experimental This operation may change or be removed without notice.
+ */
+export const projectGetScopedTokenExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/scoped-tokens/{scopedTokenId}",
+  method: "GET",
+  operationId: "project-get-scoped-token-experimental",
+  deprecated: true,
+};
+
+/**
+ * Revoke a ScopedToken of a Project.
+ * @deprecated
+ * @experimental This operation may change or be removed without notice.
+ */
+export const projectDeleteScopedTokenExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Delete.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/scoped-tokens/{scopedTokenId}",
+  method: "DELETE",
+  operationId: "project-delete-scoped-token-experimental",
+  deprecated: true,
+};
+
+/**
+ * Update a ScopedToken of a Project.
+ * @deprecated
+ * @experimental This operation may change or be removed without notice.
+ */
+export const projectUpdateScopedTokenExperimental: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId.Patch.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/scoped-tokens/{scopedTokenId}",
+  method: "PATCH",
+  operationId: "project-update-scoped-token-experimental",
+  deprecated: true,
+};
+
+/**
+ * Get the health check object.
+ * @deprecated
+ */
+export const getV2ProjectsProjectIdHealthchecksHealthcheckId: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  method: "GET",
+  operationId: "get-/v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  deprecated: true,
+};
+
+/**
+ * Delete a health check.
+ * @deprecated
+ */
+export const deleteV2ProjectsProjectIdHealthchecksHealthcheckId: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  method: "DELETE",
+  operationId: "delete-/v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  deprecated: true,
+};
+
+/**
+ * Get the health check object.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsGetHealthcheck: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  method: "GET",
+  operationId: "pageinsights-get-healthcheck",
+};
+
+/**
+ * Delete a health check.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsDeleteHealthcheck: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Responses.$204.Content.Empty>,
+      204,
+      "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId.Delete.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}",
+  method: "DELETE",
+  operationId: "pageinsights-delete-healthcheck",
+};
+
+/**
+ * Get the raw, non-summarized health check results.
+ * @deprecated
+ */
+export const getV2ProjectsProjectIdHealthchecksHealthcheckIdData: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks/{healthcheckId}/data",
+  method: "GET",
+  operationId: "get-/v2/projects/{projectId}/healthchecks/{healthcheckId}/data",
+  deprecated: true,
+};
+
+/**
+ * Get the raw, non-summarized health check results.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsGetHealthcheckData: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}/data",
+  method: "GET",
+  operationId: "pageinsights-get-healthcheck-data",
+};
+
+/**
+ * Get a short summary with some key metrics.
+ * @deprecated
+ */
+export const getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks/{healthcheckId}/summary",
+  method: "GET",
+  operationId:
+    "get-/v2/projects/{projectId}/healthchecks/{healthcheckId}/summary",
+  deprecated: true,
+};
+
+/**
+ * Get a short summary with some key metrics.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsGetHealthcheckSummary: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}/summary",
+  method: "GET",
+  operationId: "pageinsights-get-healthcheck-summary",
+};
+
+/**
+ * List all available health checks.
+ * @deprecated
+ */
+export const getV2ProjectsProjectIdHealthchecks: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Get.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Get.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks",
+  method: "GET",
+  operationId: "get-/v2/projects/{projectId}/healthchecks",
+  deprecated: true,
+};
+
+/**
+ * Create a new health check.
+ * @deprecated
+ */
+export const postV2ProjectsProjectIdHealthchecks: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Post.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Post.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Post.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Post.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecks.Post.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks",
+  method: "POST",
+  operationId: "post-/v2/projects/{projectId}/healthchecks",
+  deprecated: true,
+};
+
+/**
+ * List all available health checks.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsListHealthchecks: OpenAPIOperation<
+  RequestType<
+    Simplify<null>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Responses.$200.Content.ApplicationJson>,
+      200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Responses.$404.Content.ApplicationJson>,
+      404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Get.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks",
+  method: "GET",
+  operationId: "pageinsights-list-healthchecks",
+};
+
+/**
+ * Create a new health check.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsCreateHealthcheck: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Responses.$201.Content.ApplicationJson>,
+      201,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecks.Post.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks",
+  method: "POST",
+  operationId: "pageinsights-create-healthcheck",
+};
+
+/**
+ * Change up an existing health check.
+ * @deprecated
+ */
+export const putV2ProjectsProjectIdHealthchecksHealthCheckId: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Header>
+  >,
+  Response<
+    Simplify<MittwaldAPIV2.Paths.V2ProjectsProjectIdHealthchecksHealthCheckId.Put.Responses.$308.Content.Empty>,
+    308,
+    "empty"
+  >
+> = {
+  path: "/v2/projects/{projectId}/healthchecks/{healthCheckId}",
+  method: "PUT",
+  operationId: "put-/v2/projects/{projectId}/healthchecks/{healthCheckId}",
+  deprecated: true,
+};
+
+/**
+ * Change up an existing health check.
+ * @experimental This operation may change or be removed without notice.
+ */
+export const pageinsightsFullUpdateHealthcheck: OpenAPIOperation<
+  RequestType<
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.RequestBody>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Path>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Query>,
+    Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Parameters.Header>
+  >,
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Responses.$201.Content.ApplicationJson>,
+      201,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Responses.$429.Content.ApplicationJson>,
+      429,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV2.Paths.ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId.Put.Responses.Default.Content.ApplicationJson>,
+      "default",
+      "application/json"
+    >
+> = {
+  path: "/experimental-v2/projects/{projectId}/healthchecks/{healthCheckId}",
+  method: "PUT",
+  operationId: "pageinsights-full-update-healthcheck",
+};

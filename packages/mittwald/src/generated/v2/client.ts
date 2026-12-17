@@ -1826,6 +1826,34 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     sslListCertificates: this.requestFunctionFactory(
       descriptors.sslListCertificates,
     ),
+    /**
+     * Replace the access protection of an Ingress.
+     * @experimental This operation may change or be removed without notice.
+     */
+    ingressReplaceIngressAccessProtection: this.requestFunctionFactory(
+      descriptors.ingressReplaceIngressAccessProtection,
+    ),
+    /**
+     * Remove the access protection of an Ingress.
+     * @experimental This operation may change or be removed without notice.
+     */
+    ingressDeleteIngressAccessProtection: this.requestFunctionFactory(
+      descriptors.ingressDeleteIngressAccessProtection,
+    ),
+    /**
+     * Enable the sender login protection of an Ingress.
+     * @experimental This operation may change or be removed without notice.
+     */
+    ingressEnableIngressSenderLoginProtection: this.requestFunctionFactory(
+      descriptors.ingressEnableIngressSenderLoginProtection,
+    ),
+    /**
+     * Disable the sender login protection of an Ingress.
+     * @experimental This operation may change or be removed without notice.
+     */
+    ingressDisableIngressSenderLoginProtection: this.requestFunctionFactory(
+      descriptors.ingressDisableIngressSenderLoginProtection,
+    ),
   };
 
   /** The file API allows you to manage your files, for example for conversations attachments and avatar uploads. */
@@ -2213,6 +2241,20 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     supdateNotificationStatus: this.requestFunctionFactory(
       descriptors.notificationsUpdateNotificationStatus,
     ),
+    /**
+     * Get an archived mail mittwald sent to you.
+     * @experimental This operation may change or be removed without notice.
+     */
+    messagingGetOwnArchivedMailExperimental: this.requestFunctionFactory(
+      descriptors.messagingGetOwnArchivedMailExperimental,
+    ),
+    /**
+     * List the archived mails mittwald sent to you.
+     * @experimental This operation may change or be removed without notice.
+     */
+    messagingListOwnArchivedMailsExperimental: this.requestFunctionFactory(
+      descriptors.messagingListOwnArchivedMailsExperimental,
+    ),
   };
 
   /** The project API allows you to manage your projects, and also any kinds of user memberships concerning these projects. */
@@ -2432,6 +2474,46 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Update a Server's storage space statistics. */
     storagespaceUpdateServerStatistics: this.requestFunctionFactory(
       descriptors.storagespaceUpdateServerStatistics,
+    ),
+    /**
+     * List the ScopedTokens of a Project.
+     * @deprecated
+     * @experimental This operation may change or be removed without notice.
+     */
+    listScopedTokensExperimental: this.requestFunctionFactory(
+      descriptors.projectListScopedTokensExperimental,
+    ),
+    /**
+     * Create a ScopedToken for a Project.
+     * @deprecated
+     * @experimental This operation may change or be removed without notice.
+     */
+    createScopedTokenExperimental: this.requestFunctionFactory(
+      descriptors.projectCreateScopedTokenExperimental,
+    ),
+    /**
+     * Get a ScopedToken of a Project.
+     * @deprecated
+     * @experimental This operation may change or be removed without notice.
+     */
+    getScopedTokenExperimental: this.requestFunctionFactory(
+      descriptors.projectGetScopedTokenExperimental,
+    ),
+    /**
+     * Revoke a ScopedToken of a Project.
+     * @deprecated
+     * @experimental This operation may change or be removed without notice.
+     */
+    deleteScopedTokenExperimental: this.requestFunctionFactory(
+      descriptors.projectDeleteScopedTokenExperimental,
+    ),
+    /**
+     * Update a ScopedToken of a Project.
+     * @deprecated
+     * @experimental This operation may change or be removed without notice.
+     */
+    updateScopedTokenExperimental: this.requestFunctionFactory(
+      descriptors.projectUpdateScopedTokenExperimental,
     ),
   };
 
@@ -3094,6 +3176,109 @@ export class MittwaldAPIV2Client extends ApiClientBase {
     /** Schedule a strace measurement for a single http request. */
     pageinsightsScheduleStrace: this.requestFunctionFactory(
       descriptors.pageinsightsScheduleStrace,
+    ),
+    /**
+     * Get the health check object.
+     * @deprecated
+     */
+    getV2ProjectsProjectIdHealthchecksHealthcheckId:
+      this.requestFunctionFactory(
+        descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckId,
+      ),
+    /**
+     * Delete a health check.
+     * @deprecated
+     */
+    deleteV2ProjectsProjectIdHealthchecksHealthcheckId:
+      this.requestFunctionFactory(
+        descriptors.deleteV2ProjectsProjectIdHealthchecksHealthcheckId,
+      ),
+    /**
+     * Get the health check object.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsGetHealthcheck: this.requestFunctionFactory(
+      descriptors.pageinsightsGetHealthcheck,
+    ),
+    /**
+     * Delete a health check.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsDeleteHealthcheck: this.requestFunctionFactory(
+      descriptors.pageinsightsDeleteHealthcheck,
+    ),
+    /**
+     * Get the raw, non-summarized health check results.
+     * @deprecated
+     */
+    getV2ProjectsProjectIdHealthchecksHealthcheckIdData:
+      this.requestFunctionFactory(
+        descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdData,
+      ),
+    /**
+     * Get the raw, non-summarized health check results.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsGetHealthcheckData: this.requestFunctionFactory(
+      descriptors.pageinsightsGetHealthcheckData,
+    ),
+    /**
+     * Get a short summary with some key metrics.
+     * @deprecated
+     */
+    getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary:
+      this.requestFunctionFactory(
+        descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary,
+      ),
+    /**
+     * Get a short summary with some key metrics.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsGetHealthcheckSummary: this.requestFunctionFactory(
+      descriptors.pageinsightsGetHealthcheckSummary,
+    ),
+    /**
+     * List all available health checks.
+     * @deprecated
+     */
+    getV2ProjectsProjectIdHealthchecks: this.requestFunctionFactory(
+      descriptors.getV2ProjectsProjectIdHealthchecks,
+    ),
+    /**
+     * Create a new health check.
+     * @deprecated
+     */
+    postV2ProjectsProjectIdHealthchecks: this.requestFunctionFactory(
+      descriptors.postV2ProjectsProjectIdHealthchecks,
+    ),
+    /**
+     * List all available health checks.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsListHealthchecks: this.requestFunctionFactory(
+      descriptors.pageinsightsListHealthchecks,
+    ),
+    /**
+     * Create a new health check.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsCreateHealthcheck: this.requestFunctionFactory(
+      descriptors.pageinsightsCreateHealthcheck,
+    ),
+    /**
+     * Change up an existing health check.
+     * @deprecated
+     */
+    putV2ProjectsProjectIdHealthchecksHealthCheckId:
+      this.requestFunctionFactory(
+        descriptors.putV2ProjectsProjectIdHealthchecksHealthCheckId,
+      ),
+    /**
+     * Change up an existing health check.
+     * @experimental This operation may change or be removed without notice.
+     */
+    pageinsightsFullUpdateHealthcheck: this.requestFunctionFactory(
+      descriptors.pageinsightsFullUpdateHealthcheck,
     ),
   };
 

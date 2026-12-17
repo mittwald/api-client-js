@@ -7139,6 +7139,293 @@ export declare namespace MittwaldAPIV2 {
           TStatus
         >;
     }
+
+    namespace IngressReplaceIngressAccessProtection {
+      type RequestData = InferredRequestData<
+        typeof descriptors.ingressReplaceIngressAccessProtection
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.ingressReplaceIngressAccessProtection,
+          TStatus
+        >;
+    }
+
+    namespace IngressDeleteIngressAccessProtection {
+      type RequestData = InferredRequestData<
+        typeof descriptors.ingressDeleteIngressAccessProtection
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.ingressDeleteIngressAccessProtection,
+          TStatus
+        >;
+    }
+
+    namespace IngressEnableIngressSenderLoginProtection {
+      type RequestData = InferredRequestData<
+        typeof descriptors.ingressEnableIngressSenderLoginProtection
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.ingressEnableIngressSenderLoginProtection,
+          TStatus
+        >;
+    }
+
+    namespace IngressDisableIngressSenderLoginProtection {
+      type RequestData = InferredRequestData<
+        typeof descriptors.ingressDisableIngressSenderLoginProtection
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.ingressDisableIngressSenderLoginProtection,
+          TStatus
+        >;
+    }
+
+    namespace MessagingGetOwnArchivedMailExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.messagingGetOwnArchivedMailExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.messagingGetOwnArchivedMailExperimental,
+          TStatus
+        >;
+    }
+
+    namespace MessagingListOwnArchivedMailsExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.messagingListOwnArchivedMailsExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.messagingListOwnArchivedMailsExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace ProjectListScopedTokensExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectListScopedTokensExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectListScopedTokensExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace ProjectCreateScopedTokenExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectCreateScopedTokenExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectCreateScopedTokenExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace ProjectGetScopedTokenExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectGetScopedTokenExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectGetScopedTokenExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace ProjectDeleteScopedTokenExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectDeleteScopedTokenExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectDeleteScopedTokenExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace ProjectUpdateScopedTokenExperimental {
+      type RequestData = InferredRequestData<
+        typeof descriptors.projectUpdateScopedTokenExperimental
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.projectUpdateScopedTokenExperimental,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace GetV2ProjectsProjectIdHealthchecksHealthcheckId {
+      type RequestData = InferredRequestData<
+        typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckId
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckId,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace DeleteV2ProjectsProjectIdHealthchecksHealthcheckId {
+      type RequestData = InferredRequestData<
+        typeof descriptors.deleteV2ProjectsProjectIdHealthchecksHealthcheckId
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.deleteV2ProjectsProjectIdHealthchecksHealthcheckId,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsGetHealthcheck {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsGetHealthcheck
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsGetHealthcheck,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsDeleteHealthcheck {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsDeleteHealthcheck
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsDeleteHealthcheck,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace GetV2ProjectsProjectIdHealthchecksHealthcheckIdData {
+      type RequestData = InferredRequestData<
+        typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdData
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdData,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsGetHealthcheckData {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsGetHealthcheckData
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsGetHealthcheckData,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace GetV2ProjectsProjectIdHealthchecksHealthcheckIdSummary {
+      type RequestData = InferredRequestData<
+        typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsGetHealthcheckSummary {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsGetHealthcheckSummary
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsGetHealthcheckSummary,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace GetV2ProjectsProjectIdHealthchecks {
+      type RequestData = InferredRequestData<
+        typeof descriptors.getV2ProjectsProjectIdHealthchecks
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.getV2ProjectsProjectIdHealthchecks,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace PostV2ProjectsProjectIdHealthchecks {
+      type RequestData = InferredRequestData<
+        typeof descriptors.postV2ProjectsProjectIdHealthchecks
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.postV2ProjectsProjectIdHealthchecks,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsListHealthchecks {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsListHealthchecks
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsListHealthchecks,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsCreateHealthcheck {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsCreateHealthcheck
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsCreateHealthcheck,
+          TStatus
+        >;
+    }
+
+    /** @deprecated */
+    namespace PutV2ProjectsProjectIdHealthchecksHealthCheckId {
+      type RequestData = InferredRequestData<
+        typeof descriptors.putV2ProjectsProjectIdHealthchecksHealthCheckId
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.putV2ProjectsProjectIdHealthchecksHealthCheckId,
+          TStatus
+        >;
+    }
+
+    namespace PageinsightsFullUpdateHealthcheck {
+      type RequestData = InferredRequestData<
+        typeof descriptors.pageinsightsFullUpdateHealthcheck
+      >;
+      type ResponseData<TStatus extends HttpStatus = 200> =
+        InferredResponseData<
+          typeof descriptors.pageinsightsFullUpdateHealthcheck,
+          TStatus
+        >;
+    }
   }
 
   namespace Components {
@@ -14115,6 +14402,7 @@ export declare namespace MittwaldAPIV2 {
 
       export interface OrderAIHostingOrderPreview {
         monthlyTokens: number;
+        promotionCode?: string;
         requestsPerMinute: number;
       }
 
@@ -14125,6 +14413,7 @@ export declare namespace MittwaldAPIV2 {
          */
         monthlyTokens: number;
         name?: string;
+        promotionCode?: string;
         /**
          * Has to match the requestsPerMinute of an available AI Hosting Article exactly. Reachable via the /articles endpoint.
          */
@@ -14366,6 +14655,7 @@ export declare namespace MittwaldAPIV2 {
       export type OrderOrderType = "NEW_ORDER" | "CONTRACT_CHANGE";
 
       export interface OrderAIHostingOrderPreviewResponse {
+        possibleFreeTrialDays?: number;
         /**
          * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
          */
@@ -14651,6 +14941,154 @@ export declare namespace MittwaldAPIV2 {
         price?: number;
         tags?: MittwaldAPIV2.Components.Schemas.ArticleArticleTag[];
         template: MittwaldAPIV2.Components.Schemas.ArticleArticleTemplate;
+      }
+
+      export interface HealthcheckConditions {
+        /**
+         * The health check is considered successful if the content has not changed fundamentally.
+         */
+        contentUnchanged?: boolean;
+        /**
+         * The health check is considered successful if the content contains this searchString.
+         */
+        searchString?: string;
+        /**
+         * The health check is considered successful if the status code is >= lower limit and <= upper limit.
+         */
+        validStatusCodes?: MittwaldAPIV2.Components.Schemas.HealthcheckStatusCodeRange[];
+      }
+
+      export interface HealthcheckHealthCheckData {
+        createdAt: string[];
+        responseTime: number[];
+        /**
+         * If data is truncated because of the limit, this field is set to the date where more data is available.
+         */
+        truncated?: string;
+        up: boolean[];
+      }
+
+      export interface HealthcheckHealthCheckSummary {
+        /**
+         * The average response time over the last hour [ms].
+         */
+        responseTime1h?: number;
+        /**
+         * The average response time over the last 24 hours [ms].
+         */
+        responseTime24h?: number;
+        /**
+         * The latest available response time [ms].
+         */
+        responseTimeCurrent?: number;
+        /**
+         * The success rate over the last hour [%].
+         */
+        successRate1h?: number;
+        /**
+         * The success rate over the last 24 hours [%].
+         */
+        successRate24h?: number;
+      }
+
+      export interface HealthcheckHealthCheck {
+        conditions: MittwaldAPIV2.Components.Schemas.HealthcheckConditions;
+        healthcheckId: string;
+        /**
+         * Indicates whether the health check has been paused or not.
+         */
+        paused: boolean;
+        /**
+         * For every ingress and path a health check is automatically created. This health checks are not editable.
+         */
+        readOnly: boolean;
+        target: MittwaldAPIV2.Components.Schemas.HealthcheckTarget;
+      }
+
+      export interface HealthcheckListItem {
+        healthcheckId: string;
+        /**
+         * Indicates whether the health check has been paused or not.
+         */
+        paused: boolean;
+        /**
+         * For every ingress and path a health check is automatically created. This health checks are not editable.
+         */
+        readOnly: boolean;
+        target: MittwaldAPIV2.Components.Schemas.HealthcheckTarget;
+      }
+
+      export interface HealthcheckStatusCodeRange {
+        /**
+         * Lower status code limit (inclusive).
+         */
+        lower: number;
+        /**
+         * Upper status code limit (inclusive).
+         */
+        upper: number;
+      }
+
+      export interface HealthcheckTargetCreationPayload {
+        /**
+         * Content that should be send as request body (base64 encoded bytes).
+         */
+        body?: string;
+        description?: string;
+        /**
+         * Request headers. It is not possible to overwrite the user agent.
+         */
+        headers?: {
+          [k: string]: string;
+        };
+        httpMethod?: "GET" | "POST" | "HEAD" | "PUT" | "DELETE" | "PATCH";
+        /**
+         * Request interval in seconds.
+         */
+        interval?: number;
+        /**
+         * The maximum number of redirects to follow. 0 disables redirects completely.
+         */
+        maxRedirects?: number;
+        /**
+         * Request timeout in seconds.
+         */
+        timeout?: number;
+        /**
+         * The url that should be monitored.
+         */
+        url: string;
+      }
+
+      export interface HealthcheckTarget {
+        /**
+         * Content that should be send as request body (base64 encoded bytes).
+         */
+        body?: string;
+        description: string;
+        /**
+         * Additional request headers. It is not possible to overwrite the user agent.
+         */
+        headers: {
+          [k: string]: string;
+        };
+        httpMethod: "GET" | "POST" | "HEAD" | "PUT" | "DELETE" | "PATCH";
+        /**
+         * Request interval in seconds.
+         */
+        interval: number;
+        /**
+         * The maximum number of redirects to follow. 0 disables redirects completely.
+         */
+        maxRedirects: number;
+        /**
+         * Request timeout in seconds.
+         */
+        timeout: number;
+        /**
+         * The url that should be monitored.
+         */
+        url: string;
       }
 
       export interface PolicyPolicy {
@@ -54551,6 +54989,1209 @@ export declare namespace MittwaldAPIV2 {
           namespace $412 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2IngressesIngressIdAccessProtection {
+      namespace Put {
+        namespace Parameters {
+          export type Path = {
+            ingressId: string;
+          };
+
+          export interface RequestBody {
+            /**
+             * Protects every path of the Ingress, also those added later, with the same rules.
+             */
+            allPaths?: {
+              /**
+               * Whether the targets receive the identity of the logged-in user as request headers.
+               */
+              passIdentityHeaders?: boolean;
+              /**
+               * A user needs to match one of the rules. At least one rule is required.
+               */
+              rules?: {
+                /**
+                 * Lets every user the provider authenticates in. Only with the OIDC provider and not combined with other rules.
+                 */
+                allowAnyAuthenticatedUser?: boolean;
+                allowedEmailDomains?: string[];
+                allowedEmails?: string[];
+                /**
+                 * Only members of the Ingress's Project may pass. Requires the mStudio provider.
+                 */
+                projectMembersOnly?: boolean;
+              };
+            };
+            /**
+             * The paths to protect. Either this or `allPaths`.
+             *
+             * @minItems 1
+             */
+            paths?: [
+              {
+                /**
+                 * Whether the target receives the identity of the logged-in user as request headers.
+                 */
+                passIdentityHeaders?: boolean;
+                path: string;
+                /**
+                 * A user needs to match one of the rules. At least one rule is required.
+                 */
+                rules?: {
+                  /**
+                   * Lets every user the provider authenticates in. Only with the OIDC provider and not combined with other rules.
+                   */
+                  allowAnyAuthenticatedUser?: boolean;
+                  allowedEmailDomains?: string[];
+                  allowedEmails?: string[];
+                  /**
+                   * Only members of the Ingress's Project may pass. Requires the mStudio provider.
+                   */
+                  projectMembersOnly?: boolean;
+                };
+              },
+              ...{
+                /**
+                 * Whether the target receives the identity of the logged-in user as request headers.
+                 */
+                passIdentityHeaders?: boolean;
+                path: string;
+                /**
+                 * A user needs to match one of the rules. At least one rule is required.
+                 */
+                rules?: {
+                  /**
+                   * Lets every user the provider authenticates in. Only with the OIDC provider and not combined with other rules.
+                   */
+                  allowAnyAuthenticatedUser?: boolean;
+                  allowedEmailDomains?: string[];
+                  allowedEmails?: string[];
+                  /**
+                   * Only members of the Ingress's Project may pass. Requires the mStudio provider.
+                   */
+                  projectMembersOnly?: boolean;
+                };
+              }[],
+            ];
+            provider:
+              | MittwaldAPIV2.Components.Schemas.IngressAccessProtectionProviderMStudio
+              | {
+                  oidc: {
+                    clientId: string;
+                    /**
+                     * Required for a new provider or a changed `issuerUrl` or `clientId`. Never returned.
+                     */
+                    clientSecret?: string;
+                    issuerUrl: string;
+                  };
+                };
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            ingressId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2IngressesIngressIdSenderLoginProtection {
+      namespace Put {
+        namespace Parameters {
+          export type Path = {
+            ingressId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            ingressId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ArchivedMailsArchivedMailId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            archivedMailId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.MessagingArchivedMailDetail;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ArchivedMails {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {};
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            receivedFrom?: string | Date;
+            receivedUntil?: string | Date;
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.MessagingArchivedMail[];
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdScopedTokens {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            limit?: number;
+            skip?: number;
+            page?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      /** @deprecated */
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            description: string;
+            /**
+             * Must lie in the future. Without it, the ScopedToken does not expire.
+             */
+            expiresAt?: string | Date;
+            /**
+             * Scopes the ScopedToken is restricted to, e.g. `scope:project:read`, `scope:app:write` or `scope:database:delete`; the `scope:` prefix may be omitted.
+             *
+             * @minItems 1
+             */
+            scopes: [string, ...string[]];
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export interface ApplicationJson {
+                expiresAt?: string;
+                id: string;
+                token: string;
+              }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdScopedTokensScopedTokenId {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      /** @deprecated */
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      /** @deprecated */
+      namespace Patch {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            scopedTokenId: string;
+          };
+
+          export interface RequestBody {
+            description?: string;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.SignupScopedToken;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdHealthchecksHealthcheckId {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            healthcheckId: string;
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+
+      /** @deprecated */
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            healthcheckId: string;
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckId {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            healthcheckId: string;
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckHealthCheck;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Delete {
+        namespace Parameters {
+          export type Path = {
+            healthcheckId: string;
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $204 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdHealthchecksHealthcheckIdData {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthcheckId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            from?: string | Date;
+            to?: string | Date;
+            limit?: number;
+          };
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdData {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthcheckId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            from?: string | Date;
+            to?: string | Date;
+            limit?: number;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckHealthCheckData;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdHealthchecksHealthcheckIdSummary {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthcheckId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            to?: string | Date;
+          };
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdHealthchecksHealthcheckIdSummary {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthcheckId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {
+            to?: string | Date;
+          };
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckHealthCheckSummary;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdHealthchecks {
+      /** @deprecated */
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+
+      /** @deprecated */
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            conditions: MittwaldAPIV2.Components.Schemas.HealthcheckConditions;
+            target: MittwaldAPIV2.Components.Schemas.HealthcheckTargetCreationPayload;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdHealthchecks {
+      namespace Get {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $200 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckListItem[];
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+
+      namespace Post {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+          };
+
+          export interface RequestBody {
+            conditions: MittwaldAPIV2.Components.Schemas.HealthcheckConditions;
+            target: MittwaldAPIV2.Components.Schemas.HealthcheckTargetCreationPayload;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckHealthCheck;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $429 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsRateLimitError.ApplicationJson;
+            }
+          }
+
+          namespace Default {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+        }
+      }
+    }
+
+    namespace V2ProjectsProjectIdHealthchecksHealthCheckId {
+      /** @deprecated */
+      namespace Put {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthCheckId: string;
+          };
+
+          export interface RequestBody {
+            conditions: MittwaldAPIV2.Components.Schemas.HealthcheckConditions;
+            target: MittwaldAPIV2.Components.Schemas.HealthcheckTargetCreationPayload;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $308 {
+            namespace Content {
+              export type Empty = unknown;
+            }
+          }
+        }
+      }
+    }
+
+    namespace ExperimentalV2ProjectsProjectIdHealthchecksHealthCheckId {
+      namespace Put {
+        namespace Parameters {
+          export type Path = {
+            projectId: string;
+            healthCheckId: string;
+          };
+
+          export interface RequestBody {
+            conditions: MittwaldAPIV2.Components.Schemas.HealthcheckConditions;
+            target: MittwaldAPIV2.Components.Schemas.HealthcheckTargetCreationPayload;
+          }
+
+          export type Header =
+            {} & MittwaldAPIV2.Components.SecuritySchemes.CommonsAccessToken;
+
+          export type Query = {};
+        }
+        namespace Responses {
+          namespace $201 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Schemas.HealthcheckHealthCheck;
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
             }
           }
 

@@ -1217,6 +1217,24 @@ const buildProjectApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.storagespaceGetServerStatistics,
     baseClient.project.storagespaceGetServerStatistics,
   ).getApiResource,
+  /**
+   * List the ScopedTokens of a Project.
+   * @deprecated
+   * @experimental This operation may change or be removed without notice.
+   */
+  listScopedTokensExperimental: new ApiCallAsyncResourceFactory(
+    descriptors.projectListScopedTokensExperimental,
+    baseClient.project.listScopedTokensExperimental,
+  ).getApiResource,
+  /**
+   * Get a ScopedToken of a Project.
+   * @deprecated
+   * @experimental This operation may change or be removed without notice.
+   */
+  getScopedTokenExperimental: new ApiCallAsyncResourceFactory(
+    descriptors.projectGetScopedTokenExperimental,
+    baseClient.project.getScopedTokenExperimental,
+  ).getApiResource,
 });
 
 const buildUserApi = (baseClient: MittwaldAPIV2Client) => ({
@@ -1622,6 +1640,22 @@ const buildNotificationApi = (baseClient: MittwaldAPIV2Client) => ({
     descriptors.notificationsListNotifications,
     baseClient.notification.slistNotifications,
   ).getApiResource,
+  /**
+   * Get an archived mail mittwald sent to you.
+   * @experimental This operation may change or be removed without notice.
+   */
+  messagingGetOwnArchivedMailExperimental: new ApiCallAsyncResourceFactory(
+    descriptors.messagingGetOwnArchivedMailExperimental,
+    baseClient.notification.messagingGetOwnArchivedMailExperimental,
+  ).getApiResource,
+  /**
+   * List the archived mails mittwald sent to you.
+   * @experimental This operation may change or be removed without notice.
+   */
+  messagingListOwnArchivedMailsExperimental: new ApiCallAsyncResourceFactory(
+    descriptors.messagingListOwnArchivedMailsExperimental,
+    baseClient.notification.messagingListOwnArchivedMailsExperimental,
+  ).getApiResource,
 });
 
 const buildPageInsightsApi = (baseClient: MittwaldAPIV2Client) => ({
@@ -1655,6 +1689,75 @@ const buildPageInsightsApi = (baseClient: MittwaldAPIV2Client) => ({
   pageinsightsListPerformanceDataForProject: new ApiCallAsyncResourceFactory(
     descriptors.pageinsightsListPerformanceDataForProject,
     baseClient.pageInsights.pageinsightsListPerformanceDataForProject,
+  ).getApiResource,
+  /**
+   * Get the health check object.
+   * @deprecated
+   */
+  getV2ProjectsProjectIdHealthchecksHealthcheckId:
+    new ApiCallAsyncResourceFactory(
+      descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckId,
+      baseClient.pageInsights.getV2ProjectsProjectIdHealthchecksHealthcheckId,
+    ).getApiResource,
+  /**
+   * Get the health check object.
+   * @experimental This operation may change or be removed without notice.
+   */
+  pageinsightsGetHealthcheck: new ApiCallAsyncResourceFactory(
+    descriptors.pageinsightsGetHealthcheck,
+    baseClient.pageInsights.pageinsightsGetHealthcheck,
+  ).getApiResource,
+  /**
+   * Get the raw, non-summarized health check results.
+   * @deprecated
+   */
+  getV2ProjectsProjectIdHealthchecksHealthcheckIdData:
+    new ApiCallAsyncResourceFactory(
+      descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdData,
+      baseClient.pageInsights
+        .getV2ProjectsProjectIdHealthchecksHealthcheckIdData,
+    ).getApiResource,
+  /**
+   * Get the raw, non-summarized health check results.
+   * @experimental This operation may change or be removed without notice.
+   */
+  pageinsightsGetHealthcheckData: new ApiCallAsyncResourceFactory(
+    descriptors.pageinsightsGetHealthcheckData,
+    baseClient.pageInsights.pageinsightsGetHealthcheckData,
+  ).getApiResource,
+  /**
+   * Get a short summary with some key metrics.
+   * @deprecated
+   */
+  getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary:
+    new ApiCallAsyncResourceFactory(
+      descriptors.getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary,
+      baseClient.pageInsights
+        .getV2ProjectsProjectIdHealthchecksHealthcheckIdSummary,
+    ).getApiResource,
+  /**
+   * Get a short summary with some key metrics.
+   * @experimental This operation may change or be removed without notice.
+   */
+  pageinsightsGetHealthcheckSummary: new ApiCallAsyncResourceFactory(
+    descriptors.pageinsightsGetHealthcheckSummary,
+    baseClient.pageInsights.pageinsightsGetHealthcheckSummary,
+  ).getApiResource,
+  /**
+   * List all available health checks.
+   * @deprecated
+   */
+  getV2ProjectsProjectIdHealthchecks: new ApiCallAsyncResourceFactory(
+    descriptors.getV2ProjectsProjectIdHealthchecks,
+    baseClient.pageInsights.getV2ProjectsProjectIdHealthchecks,
+  ).getApiResource,
+  /**
+   * List all available health checks.
+   * @experimental This operation may change or be removed without notice.
+   */
+  pageinsightsListHealthchecks: new ApiCallAsyncResourceFactory(
+    descriptors.pageinsightsListHealthchecks,
+    baseClient.pageInsights.pageinsightsListHealthchecks,
   ).getApiResource,
 });
 
