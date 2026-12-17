@@ -1,6 +1,7 @@
 import is from "@sindresorhus/is";
 import { OpenAPIV3 } from "openapi-types";
 import { containsDateTimeInput } from "./dateTimeInput.js";
+import { operationKeys } from "../model/paths/operationKeys.js";
 
 const schemaRefPrefix = "#/components/schemas/";
 
@@ -34,8 +35,6 @@ const refsOf = (something: unknown): Set<string> => {
   return refs;
 };
 
-const httpMethods = Object.values(OpenAPIV3.HttpMethods) as string[];
-
 /**
  * Collects every part of the document that ends up in _request_ position, i.e.
  * request bodies and request parameters.
@@ -51,7 +50,7 @@ const collectRequestSchemaRoots = (doc: OpenAPIV3.Document): Set<string> => {
     collectSchemaRefs(pathItem.parameters, roots);
 
     for (const [key, operation] of Object.entries(pathItem)) {
-      if (!httpMethods.includes(key) || !is.nonEmptyObject(operation)) {
+      if (!operationKeys.includes(key) || !is.nonEmptyObject(operation)) {
         continue;
       }
 

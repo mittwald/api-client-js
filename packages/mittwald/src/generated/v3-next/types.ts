@@ -19115,6 +19115,14 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -24429,6 +24437,26 @@ export declare namespace MittwaldAPIV3Next {
                 description?: string;
                 humanReadableName: string;
                 id: string;
+                /**
+                 * The Ingress whose login protection manages the OAuth2 client. A managed OAuth2 client
+                 * can't be changed or deleted, and gets no client secret. Not set for other OAuth2 clients.
+                 *
+                 */
+                managedBy?: {
+                  aggregate: string;
+                  domain: string;
+                  id: string;
+                };
+                /**
+                 * The Contributor, Customer or Project the OAuth2 client belongs to. Not set for some
+                 * OAuth2 clients of a Contributor, which were created before owners were recorded.
+                 *
+                 */
+                owner?: {
+                  aggregate: string;
+                  domain: string;
+                  id: string;
+                };
                 type?: "public" | "confidential";
               }
             }
@@ -45797,6 +45825,19 @@ export declare namespace MittwaldAPIV3Next {
 
           export type RequestBody = {
             /**
+             * The client ID. Required when the client ID is not sent through the
+             * `Authorization` header, and always together with `client_secret` in the request body.
+             *
+             */
+            client_id?: string;
+            /**
+             * The client secret of a confidential client, as an alternative to the `Authorization` header
+             * ([RFC6749](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1)). Requires `client_id`
+             * and must not be combined with the `Authorization` header. An empty value counts as no secret.
+             *
+             */
+            client_secret?: string;
+            /**
              * The authorization code received from the authorization server.
              *
              */
@@ -45889,6 +45930,15 @@ export declare namespace MittwaldAPIV3Next {
                   | "unauthorized_client"
                   | "unsupported_grant_type"
                   | "invalid_scope";
+                error_description?: string;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                error: "invalid_client";
                 error_description?: string;
               }
             }
