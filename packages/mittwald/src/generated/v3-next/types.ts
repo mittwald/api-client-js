@@ -13234,6 +13234,7 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldOrderAIHostingOrderPreview {
         monthlyTokens: number;
+        promotionCode?: string;
         requestsPerMinute: number;
       }
 
@@ -13244,6 +13245,7 @@ export declare namespace MittwaldAPIV3Next {
          */
         monthlyTokens: number;
         name?: string;
+        promotionCode?: string;
         /**
          * Has to match the requestsPerMinute of an available AI Hosting Article exactly. Reachable via the /articles endpoint.
          */
@@ -13485,6 +13487,7 @@ export declare namespace MittwaldAPIV3Next {
       export type DeMittwaldOrderOrderType = "NEW_ORDER" | "CONTRACT_CHANGE";
 
       export interface DeMittwaldOrderAIHostingOrderPreviewResponse {
+        possibleFreeTrialDays?: number;
         /**
          * Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month.
          */
