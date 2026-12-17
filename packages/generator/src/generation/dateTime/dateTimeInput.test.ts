@@ -1,6 +1,7 @@
 import {
   containsDateTimeInput,
   dateTimeInputTsType,
+  nullableDateTimeInputTsType,
   widenDateTimeInputs,
 } from "./dateTimeInput.js";
 
@@ -13,6 +14,36 @@ describe("widenDateTimeInputs", () => {
       format: "date-time",
       tsType: dateTimeInputTsType,
     });
+  });
+
+  test("widens a date-time given as a type list (OpenAPI 3.2)", () => {
+    expect(
+      widenDateTimeInputs({ type: ["string"], format: "date-time" }),
+    ).toEqual({
+      type: ["string"],
+      format: "date-time",
+      tsType: dateTimeInputTsType,
+    });
+  });
+
+  test("keeps null when widening a nullable type list (OpenAPI 3.2)", () => {
+    expect(
+      widenDateTimeInputs({ type: ["string", "null"], format: "date-time" }),
+    ).toEqual({
+      type: ["string", "null"],
+      format: "date-time",
+      tsType: nullableDateTimeInputTsType,
+    });
+  });
+
+  test("does not widen a type list with other types than string and null", () => {
+    const schema = { type: ["string", "integer"], format: "date-time" };
+    expect(widenDateTimeInputs(schema)).toEqual(schema);
+  });
+
+  test("does not widen a type list without string", () => {
+    const schema = { type: ["null"], format: "date-time" };
+    expect(widenDateTimeInputs(schema)).toEqual(schema);
   });
 
   test("does not widen date (YYYY-MM-DD has a different wire format)", () => {
@@ -97,6 +128,8 @@ describe("containsDateTimeInput", () => {
     ],
     [{ type: "object", properties: { at: { type: "string" } } }, false],
     [{ type: "string", format: "date" }, false],
+    [{ type: ["string", "null"], format: "date-time" }, true],
+    [{ type: ["string", "integer"], format: "date-time" }, false],
     [{}, false],
   ])("works for test %#", (schema, expected) => {
     expect(containsDateTimeInput(schema)).toBe(expected);

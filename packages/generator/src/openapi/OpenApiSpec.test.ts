@@ -249,3 +249,70 @@ describe("malformed input", () => {
     );
   });
 });
+
+describe("OpenAPI 3.2 documents", () => {
+  const document32 = {
+    openapi: "3.2.0",
+    info: { title: "Test", version: "1.0.0" },
+    paths: {
+      "/search": {
+        query: {
+          operationId: "search",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: { type: ["string", "null"] },
+              },
+            },
+          },
+          responses: { "200": { description: "ok" } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Nullable: { anyOf: [{ type: "string" }, { type: "null" }] },
+      },
+    },
+  };
+
+  // The same document without the query operation, which only OpenAPI 3.2 has, so
+  // that only the version and the type lists can make it invalid.
+  const { query: searchOperation } = document32.paths["/search"];
+  const documentWithoutQuery = {
+    ...document32,
+    paths: { "/search": { post: searchOperation } },
+  };
+
+  test("a 3.2.0 document with a query operation, type lists and null types validates", async () => {
+    const spec = await OpenApiSpec.parse(document32);
+
+    expect(spec.document.openapi).toBe("3.2.0");
+  });
+
+  test("a 3.1.0 document is rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...documentWithoutQuery, openapi: "3.1.0" }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
+
+  test("the document is not modified by the validation", async () => {
+    const input = structuredClone(document32);
+
+    const spec = await OpenApiSpec.parse(input);
+
+    expect(spec.document).toEqual(document32);
+  });
+
+  test("an invalid 3.2 document is rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...document32, info: { title: "Test" } }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
+
+  test("a 3.0 document using a type list is still rejected", async () => {
+    await expect(
+      OpenApiSpec.parse({ ...documentWithoutQuery, openapi: "3.0.3" }),
+    ).rejects.toThrow("Failed parsing OpenAPISpec");
+  });
+});
