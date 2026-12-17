@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.564.0](https://github.com/mittwald/api-client-js/compare/4.563.0...4.564.0) (2026-12-17)
+
+**Note:** Version bump only for package @mittwald/api-code-generator
+
 # [4.563.0](https://github.com/mittwald/api-client-js/compare/4.562.0...4.563.0) (2026-12-17)
 
 ### Features
