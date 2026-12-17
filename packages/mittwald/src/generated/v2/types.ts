@@ -13513,6 +13513,16 @@ export declare namespace MittwaldAPIV2 {
         updatedAt: string;
       }
 
+      /**
+       * Category of the reason why sending or receiving was disabled.
+       *
+       * Only set while sending or receiving is disabled and a category was given;
+       * cleared once sending or receiving is enabled again.
+       *
+       */
+      export type MailDisabledReasonCategory =
+        "spamFromWebEnvironment" | "spamFromMailbox" | "highBounceRate";
+
       export interface MailError {
         message: string;
         type: string;
@@ -17788,16 +17798,6 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      /**
-       * Category of the reason why sending or receiving was disabled.
-       *
-       * Only set while sending or receiving is disabled and a category was given;
-       * cleared once sending or receiving is enabled again.
-       *
-       */
-      export type MailDisabledReasonCategory =
-        "spamFromWebEnvironment" | "spamFromMailbox" | "highBounceRate";
     }
 
     namespace RequestSchemas {
