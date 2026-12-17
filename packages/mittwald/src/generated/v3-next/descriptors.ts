@@ -2390,6 +2390,11 @@ export const appRequestAppinstallationStaging: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsStaging.Post.Responses.$412.Content.ApplicationJson>,
+      412,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsStaging.Post.Responses.$429.Content.ApplicationJson>,
       429,
       "application/json"
@@ -24035,6 +24040,11 @@ export const userOauthRetrieveAccessToken: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextOauth2Token.Post.Responses.$400.Content.ApplicationJson>,
       400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextOauth2Token.Post.Responses.$401.Content.ApplicationJson>,
+      401,
       "application/json"
     >
   | Response<

@@ -2,7 +2,8 @@ export type HttpPayload = unknown;
 export type HttpStatus = number | "default";
 export type HttpMediaType = string;
 
-type SafeHttpMethod = "GET" | "HEAD" | "OPTIONS";
+// QUERY (RFC 10008) is safe like GET but carries a request body.
+type SafeHttpMethod = "GET" | "HEAD" | "OPTIONS" | "QUERY";
 type UnsafeHttpMethod = "PUT" | "DELETE" | "POST" | "PATCH";
 export type HttpMethod = SafeHttpMethod | UnsafeHttpMethod;
 
