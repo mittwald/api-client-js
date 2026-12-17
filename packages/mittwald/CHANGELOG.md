@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.560.1](https://github.com/mittwald/api-client-js/compare/4.560.0...4.560.1) (2026-12-17)
+
+### Bug Fixes
+
+* **generator:** resolve $ref'd response and request body component types ([#309](https://github.com/mittwald/api-client-js/issues/309)) ([814a938](https://github.com/mittwald/api-client-js/commit/814a938317057ef906b8496ea45387cfc4b43b7a)), closes [#300](https://github.com/mittwald/api-client-js/issues/300)
+
 # [4.560.0](https://github.com/mittwald/api-client-js/compare/4.559.0...4.560.0) (2026-12-17)
 
 **Note:** Version bump only for package @mittwald/api-client
