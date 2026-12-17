@@ -18886,9 +18886,8 @@ export declare namespace MittwaldAPIV3Next {
 
           namespace $412 {
             namespace Content {
-              export interface ApplicationJson {
-                [k: string]: unknown;
-              }
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsDefaultError.ApplicationJson;
             }
           }
 
