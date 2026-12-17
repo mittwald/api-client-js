@@ -26,6 +26,7 @@ see the [LICENSE](../../LICENSE) file for details.
   - [Usage](#usage-1)
   - [Example](#example-1)
 - [Deprecated operations](#deprecated-operations)
+- [Experimental operations](#experimental-operations)
 - [API documentation](#api-documentation)
 - [Accessing the underlying Axios instance](#accessing-the-underlying-axios-instance)
   - [Adding custom HTTP headers](#adding-custom-http-headers)
@@ -63,8 +64,8 @@ on how to obtain an API token and how to get started with the API.
 
 ### Using the v3-next client
 
-The default import path exposes the v2 client. To use the production
-`v3-next` client, import it from the `@mittwald/api-client/v3-next` subpath:
+The default import path exposes the v2 client. To use the production `v3-next`
+client, import it from the `@mittwald/api-client/v3-next` subpath:
 
 ```typescript
 import { MittwaldAPIClient } from "@mittwald/api-client/v3-next";
@@ -283,6 +284,28 @@ const quietApi = MittwaldAPIClient.newWithToken("your-access-token", {
 The event contains `operationId`, `method`, `path`, `source` (`"spec"` or
 `"response-header"`) and, when the API sends them, the `deprecation` and
 `sunset` dates. Errors thrown by the handler never affect the request.
+
+## Experimental operations
+
+The v2 client also contains the API's experimental operations (paths under
+`/experimental-v2/`). They are marked with `@experimental` and may change or be
+removed without notice. At runtime, the client warns once per operation when you
+call one: in Node.js as an `ExperimentalWarning`, in browsers with
+`console.warn`.
+
+Pass `onExperimental` to any factory method to handle this yourself. Like
+`onDeprecation`, it is called on every call and can be wrapped in
+`Commons.oncePerOperation`:
+
+```typescript
+const mittwaldApi = MittwaldAPIClient.newWithToken("your-access-token", {
+  // I know these operations are experimental
+  onExperimental: () => {},
+});
+```
+
+The event contains `operationId`, `method` and `path`. Errors thrown by the
+handler never affect the request.
 
 ## API documentation
 

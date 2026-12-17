@@ -54,13 +54,22 @@ export const emitDeprecationWarning = (event: DeprecationEvent): void => {
   }
 };
 
-const operationKey = (event: DeprecationEvent): string =>
+export interface OperationEvent {
+  operationId: string;
+  method: HttpMethod;
+  path: string;
+}
+
+const operationKey = (event: OperationEvent): string =>
   `${event.method} ${event.path} ${event.operationId}`;
 
-/** Wraps a handler so that it only sees the first event of each operation. */
-export const oncePerOperation = (
-  handler: DeprecationHandler,
-): DeprecationHandler => {
+/**
+ * Wraps a handler (`onDeprecation` or `onExperimental`) so that it only sees
+ * the first event of each operation.
+ */
+export const oncePerOperation = <TEvent extends OperationEvent>(
+  handler: (event: TEvent) => void | Promise<void>,
+): ((event: TEvent) => void | Promise<void>) => {
   const seen = new Set<string>();
 
   return (event) => {
@@ -150,9 +159,9 @@ export const parseDeprecationHeaders = (
 };
 
 /** Calls the handler, isolating the request from anything it throws. */
-export const notifyDeprecation = (
-  handler: DeprecationHandler,
-  event: DeprecationEvent,
+export const notifyHandler = <TEvent>(
+  handler: (event: TEvent) => void | Promise<void>,
+  event: TEvent,
 ): void => {
   try {
     const result = handler(event);
@@ -160,6 +169,11 @@ export const notifyDeprecation = (
       result.catch(() => undefined);
     }
   } catch {
-    // A broken deprecation handler must never fail the API call.
+    // A broken handler must never fail the API call.
   }
 };
+
+export const notifyDeprecation: (
+  handler: DeprecationHandler,
+  event: DeprecationEvent,
+) => void = notifyHandler;

@@ -19,6 +19,8 @@ export interface OpenAPIOperation<
   method: HttpMethod;
   /** Set for operations marked as deprecated in the OpenAPI spec. */
   deprecated?: boolean;
+  /** Set for operations marked with `x-experimental` in the OpenAPI spec. */
+  experimental?: boolean;
   /**
    * The OAuth2 part of each security requirement alternative; each entry is
    * taken from the operation's `security` when present, else the document's

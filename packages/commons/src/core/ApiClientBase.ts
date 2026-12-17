@@ -11,8 +11,13 @@ import {
   defaultDeprecationHandler,
   DeprecationHandler,
   notifyDeprecation,
+  notifyHandler,
   parseDeprecationHeaders,
 } from "./deprecation.js";
+import {
+  defaultExperimentalHandler,
+  ExperimentalHandler,
+} from "./experimental.js";
 
 export interface ApiClientOptions {
   /**
@@ -23,18 +28,28 @@ export interface ApiClientOptions {
    * silence it, or wrap your own handler in `oncePerOperation` to dedupe.
    */
   onDeprecation?: DeprecationHandler;
+  /**
+   * Called each time an experimental operation (`x-experimental` in the OpenAPI
+   * spec) is used, right before the request is sent. Defaults to a warning once
+   * per operation (Node `ExperimentalWarning`, `console.warn` in browsers).
+   * Pass `() => {}` to silence it, or wrap your own handler in
+   * `oncePerOperation` to dedupe.
+   */
+  onExperimental?: ExperimentalHandler;
 }
 
 export abstract class ApiClientBase {
   public readonly axios: AxiosInstance;
   public readonly defaultRequestOptions: RequestOptions = {};
   public readonly onDeprecation: DeprecationHandler;
+  public readonly onExperimental: ExperimentalHandler;
 
   public constructor(
     axiosOrConfig: AxiosInstance | CreateAxiosDefaults = axios,
     options: ApiClientOptions = {},
   ) {
     this.onDeprecation = options.onDeprecation ?? defaultDeprecationHandler;
+    this.onExperimental = options.onExperimental ?? defaultExperimentalHandler;
 
     if (
       "request" in axiosOrConfig &&
@@ -66,6 +81,13 @@ export abstract class ApiClientBase {
       const request = new Request(operation, conf);
       if (onBeforeRequest) {
         onBeforeRequest(request);
+      }
+      if (operation.experimental) {
+        notifyHandler(this.onExperimental, {
+          operationId: operation.operationId,
+          method: operation.method,
+          path: operation.path,
+        });
       }
       return this.reportDeprecation(operation, request.execute(this.axios));
     };

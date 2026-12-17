@@ -115,6 +115,7 @@ export class Operation {
       method: this.httpMethod.raw.toUpperCase(),
       operationId: this.id.raw,
       deprecated: this.deprecated ? "\n          deprecated: true," : "",
+      experimental: this.experimental ? "\n          experimental: true," : "",
       oauthFields: [
         this.scopes && `scopes: ${JSON.stringify(this.scopes)},`,
         this.oauthUnsupported && "oauthUnsupported: true,",
@@ -131,7 +132,7 @@ export class Operation {
         > = {
           path: "${t.path}",
           method: "${t.method}",
-          operationId: "${t.operationId}",${t.deprecated}
+          operationId: "${t.operationId}",${t.deprecated}${t.experimental}
           ${t.oauthFields}
         };
     `;

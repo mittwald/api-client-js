@@ -58,4 +58,18 @@ describe("experimental operations", () => {
     );
     expect(client).toMatch(/\/\*\* List apps\. \*\/ listApps:/);
   });
+
+  test("carry experimental: true on their runtime descriptor, other operations do not", () => {
+    const model = CodeGenerationModel.fromDoc("Api", doc, {
+      includeExperimental: true,
+    });
+    const descriptors = model.paths.compileDescriptors().replace(/\s+/g, " ");
+
+    expect(descriptors).toMatch(
+      /export const appCreateAppExperimental: [^=]*= \{ [^}]*experimental: true, \};/,
+    );
+    expect(descriptors).toMatch(
+      /export const appListApps: [^=]*= \{ [^}]*operationId: "app-list-apps", \};/,
+    );
+  });
 });
