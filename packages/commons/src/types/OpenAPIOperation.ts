@@ -1,6 +1,6 @@
 import { AnyResponse, Response } from "./Response.js";
 import { AnyRequest, RequestType } from "./RequestType.js";
-import { HttpMethod, HttpStatus } from "./http.js";
+import { HttpMediaType, HttpMethod, HttpStatus } from "./http.js";
 
 /**
  * Scope names per OAuth2 security scheme name, as in an OpenAPI Security
@@ -17,6 +17,11 @@ export interface OpenAPIOperation<
   operationId: string;
   path: string;
   method: HttpMethod;
+  /**
+   * Media type the request body has to be sent as. Only set when the operation
+   * does not use `application/json`; `undefined` means JSON.
+   */
+  requestContentType?: HttpMediaType;
   /**
    * The OAuth2 part of each security requirement alternative; each entry is
    * taken from the operation's `security` when present, else the document's

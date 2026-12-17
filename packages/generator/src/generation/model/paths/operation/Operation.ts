@@ -90,6 +90,9 @@ export class Operation {
       path: this.path.name.raw,
       method: this.httpMethod.raw.toUpperCase(),
       operationId: this.id.raw,
+      requestContentType: this.parameters.bodyMediaType
+        ? `\n          requestContentType: "${this.parameters.bodyMediaType}",`
+        : "",
       oauthFields: [
         this.scopes && `scopes: ${JSON.stringify(this.scopes)},`,
         this.oauthUnsupported && "oauthUnsupported: true,",
@@ -99,14 +102,14 @@ export class Operation {
     };
 
     return `\
-        /** ${this.summary} */        
+        /** ${this.summary} */
         export const ${t.constName}: OpenAPIOperation<
           ${t.requestType},
           ${t.responseTypes}
         > = {
           path: "${t.path}",
           method: "${t.method}",
-          operationId: "${t.operationId}",
+          operationId: "${t.operationId}",${t.requestContentType}
           ${t.oauthFields}
         };
     `;

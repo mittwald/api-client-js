@@ -47,7 +47,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "run build:clean && run tsc",
+    "build": "run build:clean && run tsc --project tsconfig.build.json",
     "build:clean": "run rimraf dist",
     "build:client-base": "run build:client-v2-base",
     "build:client-dev": "run build:client-v2-dev && run build:client-v3-next-dev",
