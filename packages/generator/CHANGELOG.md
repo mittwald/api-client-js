@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.560.0](https://github.com/mittwald/api-client-js/compare/4.559.0...4.560.0) (2026-12-17)
+
+### Bug Fixes
+
+* **generator:** widen nullable date-time type lists to accept a Date ([46adaa6](https://github.com/mittwald/api-client-js/commit/46adaa661effbef62b57b46e37fac94e75d03967)), closes [#325](https://github.com/mittwald/api-client-js/issues/325)
+
+### Features
+
+* **generator:** read OpenAPI 3.1 and 3.2 documents ([0201503](https://github.com/mittwald/api-client-js/commit/0201503f3d7483247fecc64a6d5c377babbfa1a4))
+* **generator:** read OpenAPI 3.2 only, not 3.1 ([e378af5](https://github.com/mittwald/api-client-js/commit/e378af53e7f3554f8c3b35c9816df023bee4a375))
+
 # [4.559.0](https://github.com/mittwald/api-client-js/compare/4.558.0...4.559.0) (2026-12-16)
 
 ### Bug Fixes
