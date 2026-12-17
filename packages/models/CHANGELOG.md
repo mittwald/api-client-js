@@ -7,6 +7,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 > package with a complete rewrite; see
 > [Migration from 4.x](README.md#migration-from-4x).
 
+# [4.560.0](https://github.com/mittwald/api-client-js/compare/4.559.0...4.560.0) (2026-12-17)
+
+**Note:** Version bump only for package @mittwald/api-models
+
 # [4.559.0](https://github.com/mittwald/api-client-js/compare/4.558.0...4.559.0) (2026-12-16)
 
 **Note:** Version bump only for package @mittwald/api-models
