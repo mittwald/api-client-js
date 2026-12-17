@@ -20,6 +20,12 @@ export default class Generate extends Command {
       required: false,
       default: "Api",
     }),
+    includeExperimental: Flags.boolean({
+      required: false,
+      default: false,
+      description:
+        "Also generate operations marked with x-experimental (left out by default)",
+    }),
     optionalHeader: Flags.string({
       required: false,
       multiple: true,
@@ -55,7 +61,9 @@ export default class Generate extends Command {
     ux.action.stop();
 
     ux.action.start("Building transformation model");
-    const model = CodeGenerationModel.fromDoc(flags.name, spec.document);
+    const model = CodeGenerationModel.fromDoc(flags.name, spec.document, {
+      includeExperimental: flags.includeExperimental,
+    });
     ux.action.stop();
 
     ux.action.start("Generating descriptors");

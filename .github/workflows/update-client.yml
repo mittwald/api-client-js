@@ -41,6 +41,7 @@ jobs:
         if: github.ref == 'refs/heads/master'
         run: |
           yarn nx run @mittwald/api-client:build:fetch-openapi-v2-prod
+          yarn nx run @mittwald/api-client:build:fetch-openapi-v2-experimental-prod
           yarn nx run @mittwald/api-client:build:fetch-openapi-v3-next-prod
           if [ $(git status --porcelain . | wc -l) -gt 0 ] ; then
             yarn nx run @mittwald/api-client:build:client-v2-prod

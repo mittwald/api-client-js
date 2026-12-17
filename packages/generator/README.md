@@ -10,6 +10,12 @@ acg validate spec/openapi.json
 acg generate --name MittwaldAPIV2 spec/openapi.json src/generated --optionalHeader x-access-token
 ```
 
+Operations marked with `x-experimental: true` (the gateway's experimental
+routes) are left out unless `--includeExperimental` is passed. Generated
+experimental operations carry an `@experimental` JSDoc tag. In code, pass
+`{ includeExperimental: true }` as third argument to
+`CodeGenerationModel.fromDoc`.
+
 ## TypeScript API
 
 If you need to generate the client in code, you can use the TypeScript API

@@ -10,12 +10,21 @@ export interface TypeCompilationOptions {
   rootNamespace: string;
 }
 
+export interface CodeGenerationModelOptions {
+  /**
+   * Emit operations marked with `x-experimental: true`. They are left out by
+   * default.
+   */
+  includeExperimental?: boolean;
+}
+
 export class CodeGenerationModel {
   public readonly rootNamespace: Name;
   public readonly paths: Paths;
   public readonly components: Components;
   public readonly tags: Tag[];
   public readonly doc: OpenAPIV3.Document;
+  public readonly includeExperimental: boolean;
 
   /**
    * Component schemas that need a widened request variant, because they are
@@ -23,9 +32,14 @@ export class CodeGenerationModel {
    */
   public readonly dateTimeInputSchemaNames: ReadonlySet<string>;
 
-  private constructor(rootNamespace: string, doc: OpenAPIV3.Document) {
+  private constructor(
+    rootNamespace: string,
+    doc: OpenAPIV3.Document,
+    options: CodeGenerationModelOptions,
+  ) {
     this.rootNamespace = new Name(rootNamespace);
     this.doc = doc;
+    this.includeExperimental = options.includeExperimental ?? false;
     this.dateTimeInputSchemaNames = dateTimeInputSchemaNames(doc);
     this.components = new Components(this);
     this.tags = this.doc.tags?.map((doc) => Tag.fromDoc(doc)) ?? [];
@@ -35,8 +49,9 @@ export class CodeGenerationModel {
   public static fromDoc(
     rootNamespace: string,
     doc: OpenAPIV3.Document,
+    options: CodeGenerationModelOptions = {},
   ): CodeGenerationModel {
-    return new CodeGenerationModel(rootNamespace, doc);
+    return new CodeGenerationModel(rootNamespace, doc, options);
   }
 
   public async compileTypes(opts: TypeCompilationOptions): Promise<string> {

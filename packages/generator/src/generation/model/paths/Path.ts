@@ -5,6 +5,7 @@ import { Paths } from "./Paths.js";
 import { TypeCompilationOptions } from "../CodeGenerationModel.js";
 import { OpenAPIV3 } from "openapi-types";
 import { operationKeys } from "./operationKeys.js";
+import { isExperimental } from "../../experimental.js";
 
 export class Path {
   public readonly paths: Paths;
@@ -23,7 +24,10 @@ export class Path {
         const operationDoc = (
           operationsDoc as Record<string, OpenAPIV3.OperationObject | undefined>
         )[method];
-        if (operationDoc) {
+        if (
+          operationDoc &&
+          (paths.model.includeExperimental || !isExperimental(operationDoc))
+        ) {
           return Operation.fromDoc(this, method, operationDoc);
         }
       })

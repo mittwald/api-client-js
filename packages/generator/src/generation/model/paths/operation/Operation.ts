@@ -6,6 +6,7 @@ import { Tag } from "../../tags/Tag.js";
 import { TypeCompilationOptions } from "../../CodeGenerationModel.js";
 import { OpenAPIV3 } from "openapi-types";
 import { isDeprecated } from "../../../deprecation.js";
+import { isExperimental } from "../../../experimental.js";
 
 export class Operation {
   public readonly path: Path;
@@ -14,6 +15,7 @@ export class Operation {
   public readonly parameters: RequestParameters;
   public readonly responses: Responses;
   public readonly summary?: string;
+  public readonly experimental: boolean;
   public readonly tags: Tag[];
   public readonly deprecated: boolean;
   public readonly scopes?: OpenAPIV3.SecurityRequirementObject[];
@@ -36,6 +38,7 @@ export class Operation {
     this.responses = new Responses(this, doc.responses);
     this.summary = doc.summary;
     this.deprecated = isDeprecated(doc);
+    this.experimental = isExperimental(doc);
     this.tags =
       doc.tags
         ?.map((name) => path.paths.model.tags.find((t) => t.name.raw === name))
@@ -72,9 +75,14 @@ export class Operation {
 
   /** JSDoc for declarations that carry the summary, e.g. client methods. */
   private compileSummaryComment(): string {
-    return this.deprecated
-      ? `/**\n * ${this.summary}\n * @deprecated\n */`
-      : `/** ${this.summary} */`;
+    const tags = [
+      this.deprecated && "@deprecated",
+      this.experimental &&
+        "@experimental This operation may change or be removed without notice.",
+    ].filter(Boolean);
+    return tags.length === 0
+      ? `/** ${this.summary} */`
+      : `/**\n * ${[this.summary, ...tags].join("\n * ")}\n */`;
   }
 
   /** JSDoc for declarations without a summary, e.g. type namespaces. */
