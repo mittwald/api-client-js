@@ -26496,6 +26496,7 @@ export const ingressReplaceIngressAccessProtection: OpenAPIOperation<
   path: "/experimental-v2/ingresses/{ingressId}/access-protection",
   method: "PUT",
   operationId: "ingress-replace-ingress-access-protection",
+  experimental: true,
 };
 
 /**
@@ -26538,6 +26539,7 @@ export const ingressDeleteIngressAccessProtection: OpenAPIOperation<
   path: "/experimental-v2/ingresses/{ingressId}/access-protection",
   method: "DELETE",
   operationId: "ingress-delete-ingress-access-protection",
+  experimental: true,
 };
 
 /**
@@ -26585,6 +26587,7 @@ export const ingressEnableIngressSenderLoginProtection: OpenAPIOperation<
   path: "/experimental-v2/ingresses/{ingressId}/sender-login-protection",
   method: "PUT",
   operationId: "ingress-enable-ingress-sender-login-protection",
+  experimental: true,
 };
 
 /**
@@ -26632,6 +26635,7 @@ export const ingressDisableIngressSenderLoginProtection: OpenAPIOperation<
   path: "/experimental-v2/ingresses/{ingressId}/sender-login-protection",
   method: "DELETE",
   operationId: "ingress-disable-ingress-sender-login-protection",
+  experimental: true,
 };
 
 /**
@@ -26679,6 +26683,7 @@ export const messagingGetOwnArchivedMailExperimental: OpenAPIOperation<
   path: "/experimental-v2/archived-mails/{archivedMailId}",
   method: "GET",
   operationId: "messaging-get-own-archived-mail-experimental",
+  experimental: true,
 };
 
 /**
@@ -26721,6 +26726,7 @@ export const messagingListOwnArchivedMailsExperimental: OpenAPIOperation<
   path: "/experimental-v2/archived-mails",
   method: "GET",
   operationId: "messaging-list-own-archived-mails-experimental",
+  experimental: true,
 };
 
 /**
@@ -26760,6 +26766,7 @@ export const projectListScopedTokensExperimental: OpenAPIOperation<
   method: "GET",
   operationId: "project-list-scoped-tokens-experimental",
   deprecated: true,
+  experimental: true,
 };
 
 /**
@@ -26804,6 +26811,7 @@ export const projectCreateScopedTokenExperimental: OpenAPIOperation<
   method: "POST",
   operationId: "project-create-scoped-token-experimental",
   deprecated: true,
+  experimental: true,
 };
 
 /**
@@ -26843,6 +26851,7 @@ export const projectGetScopedTokenExperimental: OpenAPIOperation<
   method: "GET",
   operationId: "project-get-scoped-token-experimental",
   deprecated: true,
+  experimental: true,
 };
 
 /**
@@ -26882,6 +26891,7 @@ export const projectDeleteScopedTokenExperimental: OpenAPIOperation<
   method: "DELETE",
   operationId: "project-delete-scoped-token-experimental",
   deprecated: true,
+  experimental: true,
 };
 
 /**
@@ -26926,6 +26936,7 @@ export const projectUpdateScopedTokenExperimental: OpenAPIOperation<
   method: "PATCH",
   operationId: "project-update-scoped-token-experimental",
   deprecated: true,
+  experimental: true,
 };
 
 /**
@@ -27014,6 +27025,7 @@ export const pageinsightsGetHealthcheck: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}",
   method: "GET",
   operationId: "pageinsights-get-healthcheck",
+  experimental: true,
 };
 
 /**
@@ -27051,6 +27063,7 @@ export const pageinsightsDeleteHealthcheck: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}",
   method: "DELETE",
   operationId: "pageinsights-delete-healthcheck",
+  experimental: true,
 };
 
 /**
@@ -27116,6 +27129,7 @@ export const pageinsightsGetHealthcheckData: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}/data",
   method: "GET",
   operationId: "pageinsights-get-healthcheck-data",
+  experimental: true,
 };
 
 /**
@@ -27177,6 +27191,7 @@ export const pageinsightsGetHealthcheckSummary: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks/{healthcheckId}/summary",
   method: "GET",
   operationId: "pageinsights-get-healthcheck-summary",
+  experimental: true,
 };
 
 /**
@@ -27260,6 +27275,7 @@ export const pageinsightsListHealthchecks: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks",
   method: "GET",
   operationId: "pageinsights-list-healthchecks",
+  experimental: true,
 };
 
 /**
@@ -27297,6 +27313,7 @@ export const pageinsightsCreateHealthcheck: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks",
   method: "POST",
   operationId: "pageinsights-create-healthcheck",
+  experimental: true,
 };
 
 /**
@@ -27357,4 +27374,5 @@ export const pageinsightsFullUpdateHealthcheck: OpenAPIOperation<
   path: "/experimental-v2/projects/{projectId}/healthchecks/{healthCheckId}",
   method: "PUT",
   operationId: "pageinsights-full-update-healthcheck",
+  experimental: true,
 };
