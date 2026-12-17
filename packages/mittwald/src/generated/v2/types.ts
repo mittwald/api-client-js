@@ -10733,6 +10733,25 @@ export declare namespace MittwaldAPIV2 {
         id: string;
       }
 
+      /**
+       * A mail of the creator's mail archive, added when the conversation was created with `archivedMailId`. Everyone the conversation is shared with can read it. `messageContent` is cut after 8000 characters and then ends with `[…] shortened`; only the creator can open the full mail in the mail archive (`archivedMail.id`).
+       */
+      export interface ConversationArchivedMail {
+        archivedMail: {
+          id: string;
+          sentAt?: string;
+          subject: string;
+        };
+        conversationId: string;
+        createdAt: string;
+        /**
+         * The text of the mail.
+         */
+        messageContent: string;
+        messageId: string;
+        type: "ARCHIVED_MAIL";
+      }
+
       export interface ConversationBasicConversation {
         category?: MittwaldAPIV2.Components.Schemas.ConversationCategory;
         conversationId: string;
@@ -13175,7 +13194,7 @@ export declare namespace MittwaldAPIV2 {
 
       export interface IngressTargetUrl {
         /**
-         * URL that requests to this path are redirected to.
+         * Absolute http or https URL that requests to this path are redirected to.
          */
         url: string;
       }
@@ -13489,6 +13508,7 @@ export declare namespace MittwaldAPIV2 {
         name: string;
         passwordUpdatedAt: string;
         projectId: string;
+        sendingDisabledReasonCategory?: MittwaldAPIV2.Components.Schemas.MailDisabledReasonCategory;
         sendingEnabled: boolean;
         updatedAt: string;
       }
@@ -13545,6 +13565,7 @@ export declare namespace MittwaldAPIV2 {
           mailsystemSettings: MittwaldAPIV2.Components.Schemas.MailMailsystemSettings;
           name: string;
           passwordUpdatedAt: string;
+          sendingDisabledReasonCategory?: MittwaldAPIV2.Components.Schemas.MailDisabledReasonCategory;
           sendingEnabled: boolean;
           spamProtection: {
             active: boolean;
@@ -13572,6 +13593,7 @@ export declare namespace MittwaldAPIV2 {
           rateLimitId: string;
         };
         receivingDisabled: boolean;
+        receivingDisabledReasonCategory?: MittwaldAPIV2.Components.Schemas.MailDisabledReasonCategory;
         updatedAt: string;
       }
 
@@ -14724,6 +14746,37 @@ export declare namespace MittwaldAPIV2 {
         parameters: {
           appInstallation: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
           sourceAppInstallation: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface ActivitylogAppInstallationCustomDocumentRootRemoved {
+        changes: {
+          after: {
+            customDocumentRoot: string | null;
+          };
+          before: {
+            customDocumentRoot: string;
+          };
+        };
+        name: "app.custom-document-root-removed";
+        parameters: {
+          appInstallation: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
+        };
+      }
+
+      export interface ActivitylogAppInstallationCustomDocumentRootSet {
+        changes: {
+          after: {
+            customDocumentRoot: string;
+          };
+          before: {
+            customDocumentRoot: string | null;
+          };
+        };
+        name:
+          "app.custom-document-root-set" | "app.custom-document-root-updated";
+        parameters: {
+          appInstallation: MittwaldAPIV2.Components.Schemas.ActivitylogLinkedParameterProperty;
         };
       }
 
@@ -16494,6 +16547,8 @@ export declare namespace MittwaldAPIV2 {
           | MittwaldAPIV2.Components.Schemas.ActivitylogAppInstallationAppVersionSet
           | MittwaldAPIV2.Components.Schemas.ActivitylogAppInstallationDesiredSystemSoftwareSet
           | MittwaldAPIV2.Components.Schemas.ActivitylogAppInstallationDesiredSystemSoftwareDeleted
+          | MittwaldAPIV2.Components.Schemas.ActivitylogAppInstallationCustomDocumentRootSet
+          | MittwaldAPIV2.Components.Schemas.ActivitylogAppInstallationCustomDocumentRootRemoved
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobCreated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobDescriptionUpdated
           | MittwaldAPIV2.Components.Schemas.ActivitylogCronjobIntervalUpdated
@@ -17730,6 +17785,16 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      /**
+       * Category of the reason why sending or receiving was disabled.
+       *
+       * Only set while sending or receiving is disabled and a category was given;
+       * cleared once sending or receiving is enabled again.
+       *
+       */
+      export type MailDisabledReasonCategory =
+        "spamFromWebEnvironment" | "spamFromMailbox" | "highBounceRate";
     }
 
     namespace RequestSchemas {
@@ -20317,7 +20382,7 @@ export declare namespace MittwaldAPIV2 {
              */
             autoUpdatesActivated?: boolean;
             /**
-             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path may only contain letters, digits, `.`, `_`, `-` and `/` and must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`. A stored document root with characters that are no longer allowed must be replaced or removed first; until then, other changes requested on behalf of a user are rejected with `412` (system callers without an executing user are not affected). Removing such a value is allowed even if `docRootUserEditable` is `false`, but not while a conversion is pending.
              *
              */
             customDocumentRoot?: string;
@@ -20466,7 +20531,7 @@ export declare namespace MittwaldAPIV2 {
              */
             autoUpdatesActivated?: boolean;
             /**
-             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.
+             * Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path may only contain letters, digits, `.`, `_`, `-` and `/` and must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`. A stored document root with characters that are no longer allowed must be replaced or removed first; until then, other changes requested on behalf of a user are rejected with `412` (system callers without an executing user are not affected). Removing such a value is allowed even if `docRootUserEditable` is `false`, but not while a conversion is pending.
              *
              */
             customDocumentRoot?: string;
@@ -20512,6 +20577,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -21001,6 +21073,10 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             appVersionId: string;
             description: string;
+            /**
+             * Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.
+             *
+             */
             installationPath?: string;
             systemSoftware?: {
               [
@@ -21082,6 +21158,10 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             appVersionId: string;
             description: string;
+            /**
+             * Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.
+             *
+             */
             installationPath?: string;
             systemSoftware?: {
               [
@@ -21473,6 +21553,10 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             description: string;
             domain?: string;
+            /**
+             * Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.
+             *
+             */
             installationPath?: string;
             targetProjectId?: string;
           }
@@ -21501,6 +21585,10 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             description: string;
             domain?: string;
+            /**
+             * Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.
+             *
+             */
             installationPath?: string;
             targetProjectId?: string;
           }
@@ -21518,10 +21606,24 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Responses.CommonsNotFoundError.ApplicationJson;
+            }
+          }
+
+          namespace $412 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -21552,6 +21654,10 @@ export declare namespace MittwaldAPIV2 {
           export interface RequestBody {
             description: string;
             domain: string;
+            /**
+             * Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.
+             *
+             */
             installationPath?: string;
           }
 
@@ -21565,6 +21671,13 @@ export declare namespace MittwaldAPIV2 {
               export interface ApplicationJson {
                 id: string;
               }
+            }
+          }
+
+          namespace $400 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
             }
           }
 
@@ -27275,6 +27388,10 @@ export declare namespace MittwaldAPIV2 {
           export type Path = {};
 
           export interface RequestBody {
+            /**
+             * A mail of the executing user's mail archive (`/experimental-v2/archived-mails`). It becomes the first entry of the conversation, readable by everyone the conversation is shared with; its text is cut after 8000 characters. A mail that is not the user's answers 404.
+             */
+            archivedMailId?: string;
             categoryId?: string;
             mainUserId?: string;
             messageContent?: string;
@@ -27301,6 +27418,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Responses.CommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $404 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -27338,6 +27462,7 @@ export declare namespace MittwaldAPIV2 {
               export type ApplicationJson = (
                 | MittwaldAPIV2.Components.Schemas.ConversationMessage
                 | MittwaldAPIV2.Components.Schemas.ConversationStatusUpdate
+                | MittwaldAPIV2.Components.Schemas.ConversationArchivedMail
                 | MittwaldAPIV2.Components.Schemas.ConversationServiceRequest
               )[];
             }
@@ -49660,6 +49785,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export type ApplicationJson =
@@ -49702,6 +49834,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.SslCertificateRequest[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -49754,6 +49893,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Responses.SslValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -49814,6 +49960,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export type ApplicationJson =
@@ -49854,6 +50007,13 @@ export declare namespace MittwaldAPIV2 {
           namespace $204 {
             namespace Content {
               export type Empty = unknown;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -49901,6 +50061,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export type ApplicationJson =
@@ -49942,6 +50109,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.SslCertificate;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 
@@ -49998,6 +50172,13 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
+            }
+          }
+
           namespace $404 {
             namespace Content {
               export type ApplicationJson =
@@ -50040,6 +50221,13 @@ export declare namespace MittwaldAPIV2 {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV2.Components.Schemas.SslCertificate[];
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV2.Components.Responses.CommonsDefaultError.ApplicationJson;
             }
           }
 

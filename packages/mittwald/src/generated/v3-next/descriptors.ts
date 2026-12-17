@@ -1822,6 +1822,11 @@ export const appPatchAppinstallation: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationId.Patch.Responses.$412.Content.ApplicationJson>,
+      412,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationId.Patch.Responses.$429.Content.ApplicationJson>,
       429,
       "application/json"
@@ -2347,8 +2352,18 @@ export const appRequestAppinstallationCopy: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsCopy.Post.Responses.$400.Content.ApplicationJson>,
+      400,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsCopy.Post.Responses.$404.Content.ApplicationJson>,
       404,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsCopy.Post.Responses.$412.Content.ApplicationJson>,
+      412,
       "application/json"
     >
   | Response<
@@ -2378,6 +2393,11 @@ export const appRequestAppinstallationStaging: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsStaging.Post.Responses.$201.Content.ApplicationJson>,
       201,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextAppInstallationsAppInstallationIdActionsStaging.Post.Responses.$400.Content.ApplicationJson>,
+      400,
       "application/json"
     >
   | Response<
@@ -6336,6 +6356,11 @@ export const conversationCreateConversation: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextConversations.Post.Responses.$400.Content.ApplicationJson>,
       400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextConversations.Post.Responses.$404.Content.ApplicationJson>,
+      404,
       "application/json"
     >
   | Response<
@@ -21536,6 +21561,11 @@ export const sslCheckReplaceCertificate: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateIdActionsCheckReplaceCertificate.Post.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateIdActionsCheckReplaceCertificate.Post.Responses.$404.Content.ApplicationJson>,
       404,
       "application/json"
@@ -21567,6 +21597,11 @@ export const sslListCertificateRequests: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequests.Get.Responses.$200.Content.ApplicationJson>,
       200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequests.Get.Responses.$403.Content.ApplicationJson>,
+      403,
       "application/json"
     >
   | Response<
@@ -21606,6 +21641,11 @@ export const sslCreateCertificateRequest: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequests.Post.Responses.$400.Content.ApplicationJson>,
       400,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequests.Post.Responses.$403.Content.ApplicationJson>,
+      403,
       "application/json"
     >
   | Response<
@@ -21653,6 +21693,11 @@ export const sslDeleteCertificateRequest: OpenAPIOperation<
       "empty"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequestCertificateRequestId.Delete.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequestCertificateRequestId.Delete.Responses.$404.Content.ApplicationJson>,
       404,
       "application/json"
@@ -21685,6 +21730,11 @@ export const sslDeleteCertificate: OpenAPIOperation<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateCertificateId.Delete.Responses.$204.Content.Empty>,
       204,
       "empty"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateCertificateId.Delete.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
     >
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateCertificateId.Delete.Responses.$404.Content.ApplicationJson>,
@@ -21721,6 +21771,11 @@ export const sslGetCertificateRequest: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequestsCertificateRequestId.Get.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificateRequestsCertificateRequestId.Get.Responses.$404.Content.ApplicationJson>,
       404,
       "application/json"
@@ -21752,6 +21807,11 @@ export const sslGetCertificate: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateId.Get.Responses.$200.Content.ApplicationJson>,
       200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateId.Get.Responses.$403.Content.ApplicationJson>,
+      403,
       "application/json"
     >
   | Response<
@@ -21794,6 +21854,11 @@ export const sslReplaceCertificate: OpenAPIOperation<
       "application/json"
     >
   | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateId.Put.Responses.$403.Content.ApplicationJson>,
+      403,
+      "application/json"
+    >
+  | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificatesCertificateId.Put.Responses.$404.Content.ApplicationJson>,
       404,
       "application/json"
@@ -21825,6 +21890,11 @@ export const sslListCertificates: OpenAPIOperation<
   | Response<
       Simplify<MittwaldAPIV3Next.Paths.V3NextCertificates.Get.Responses.$200.Content.ApplicationJson>,
       200,
+      "application/json"
+    >
+  | Response<
+      Simplify<MittwaldAPIV3Next.Paths.V3NextCertificates.Get.Responses.$403.Content.ApplicationJson>,
+      403,
       "application/json"
     >
   | Response<
