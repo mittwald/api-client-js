@@ -12,6 +12,16 @@ import cloneDeep from "clone-deep";
 export const dateTimeInputTsType = "(string | Date)";
 
 /**
+ * The TypeScript type emitted for a nullable date-time given as a `type` list
+ * (OpenAPI 3.2: `type: ["string", "null"]`). `tsType` replaces the whole type
+ * in `json-schema-to-typescript`, so the `null` has to be part of it.
+ *
+ * A nullable date-time from OpenAPI 3.0 needs none of this: `nullable` becomes
+ * `anyOf: [schema, { type: "null" }]` and only the inner schema is widened.
+ */
+export const nullableDateTimeInputTsType = "(string | Date | null)";
+
+/**
  * Only `date-time` is widened, _not_ `date`.
  *
  * The wire format of `format: date` is `YYYY-MM-DD`, while a `Date` can only be
@@ -19,17 +29,42 @@ export const dateTimeInputTsType = "(string | Date)";
  * timestamp. Accepting a `Date` there would therefore produce a value the API
  * rejects.
  */
-const isDateTimeStringSchema = (schema: Record<string, unknown>): boolean =>
-  schema.format === "date-time" &&
-  schema.type === "string" &&
-  schema.enum === undefined &&
-  schema.const === undefined &&
-  schema.tsType === undefined;
+const dateTimeInputTsTypeOf = (
+  schema: Record<string, unknown>,
+): string | undefined => {
+  if (
+    schema.format !== "date-time" ||
+    schema.enum !== undefined ||
+    schema.const !== undefined ||
+    schema.tsType !== undefined
+  ) {
+    return undefined;
+  }
+
+  if (schema.type === "string") {
+    return dateTimeInputTsType;
+  }
+
+  // OpenAPI 3.2 may give the type as a list; only `string`, optionally with
+  // `null`, is a date-time. Any other type in the list keeps the schema as it is.
+  const types: unknown = schema.type;
+  if (
+    is.array(types) &&
+    types.includes("string") &&
+    types.every((type) => type === "string" || type === "null")
+  ) {
+    return types.includes("null")
+      ? nullableDateTimeInputTsType
+      : dateTimeInputTsType;
+  }
+
+  return undefined;
+};
 
 /**
  * Recursively widens every `{ type: "string", format: "date-time" }` sub-schema
- * to `string | Date`, so that callers may pass a JS `Date` instead of a
- * hand-formatted ISO 8601 string.
+ * (also with `type: ["string", "null"]`) to `string | Date`, so that callers
+ * may pass a JS `Date` instead of a hand-formatted ISO 8601 string.
  *
  * This must only be applied to schemas in _request_ position: widening a
  * response type would be a breaking change for consumers.
@@ -52,8 +87,9 @@ export const widenDateTimeInputs = (
     return something;
   }
 
-  if (isDateTimeStringSchema(something)) {
-    return { ...something, tsType: dateTimeInputTsType };
+  const tsType = dateTimeInputTsTypeOf(something);
+  if (tsType !== undefined) {
+    return { ...something, tsType };
   }
 
   return Object.fromEntries(
@@ -78,7 +114,7 @@ export const containsDateTimeInput = (something: unknown): boolean => {
     return false;
   }
 
-  if (isDateTimeStringSchema(something)) {
+  if (dateTimeInputTsTypeOf(something) !== undefined) {
     return true;
   }
 

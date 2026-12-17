@@ -425,7 +425,10 @@ describe("query operations (OpenAPI 3.2)", () => {
           "application/json": {
             schema: {
               type: "object",
-              properties: { name: { type: ["string", "null"] } },
+              properties: {
+                name: { type: ["string", "null"] },
+                bornAfter: { type: ["string", "null"], format: "date-time" },
+              },
             },
           },
         },
@@ -449,5 +452,11 @@ describe("query operations (OpenAPI 3.2)", () => {
 
     expect(types).toContain("namespace Query");
     expect(types).toContain("name?: string | null");
+  });
+
+  test("widens a nullable date-time type list in the request body to accept a Date", async () => {
+    const types = flat(await compile(docWithQuery()));
+
+    expect(types).toContain("bornAfter?: string | Date | null");
   });
 });
