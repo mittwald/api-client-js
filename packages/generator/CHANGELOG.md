@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.563.0](https://github.com/mittwald/api-client-js/compare/4.562.0...4.563.0) (2026-12-17)
+
+### Features
+
+* **generator:** emit deprecated: true on runtime descriptors ([efea7d9](https://github.com/mittwald/api-client-js/commit/efea7d9dbfa61577514bb9151a3215891ef43667)), closes [#166](https://github.com/mittwald/api-client-js/issues/166)
+
 # [4.562.0](https://github.com/mittwald/api-client-js/compare/4.561.0...4.562.0) (2026-12-17)
 
 **Note:** Version bump only for package @mittwald/api-code-generator

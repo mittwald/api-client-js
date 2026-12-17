@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.563.0](https://github.com/mittwald/api-client-js/compare/4.562.0...4.563.0) (2026-12-17)
+
+### Features
+
+* **commons:** report deprecated operations through an onDeprecation hook ([3bec971](https://github.com/mittwald/api-client-js/commit/3bec971998b51ae100f2aad5c0822b9550b0ae89)), closes [#166](https://github.com/mittwald/api-client-js/issues/166)
+
 # [4.562.0](https://github.com/mittwald/api-client-js/compare/4.561.0...4.562.0) (2026-12-17)
 
 **Note:** Version bump only for package @mittwald/api-client-commons
