@@ -19101,6 +19101,14 @@ export declare namespace MittwaldAPIV2 {
             }
           }
 
+          namespace $412 {
+            namespace Content {
+              export interface ApplicationJson {
+                [k: string]: unknown;
+              }
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export interface ApplicationJson {
@@ -24419,6 +24427,26 @@ export declare namespace MittwaldAPIV2 {
                 description?: string;
                 humanReadableName: string;
                 id: string;
+                /**
+                 * The Ingress whose login protection manages the OAuth2 client. A managed OAuth2 client
+                 * can't be changed or deleted, and gets no client secret. Not set for other OAuth2 clients.
+                 *
+                 */
+                managedBy?: {
+                  aggregate: string;
+                  domain: string;
+                  id: string;
+                };
+                /**
+                 * The Contributor, Customer or Project the OAuth2 client belongs to. Not set for some
+                 * OAuth2 clients of a Contributor, which were created before owners were recorded.
+                 *
+                 */
+                owner?: {
+                  aggregate: string;
+                  domain: string;
+                  id: string;
+                };
                 type?: "public" | "confidential";
               }
             }
@@ -45923,6 +45951,15 @@ export declare namespace MittwaldAPIV2 {
                   | "unauthorized_client"
                   | "unsupported_grant_type"
                   | "invalid_scope";
+                error_description?: string;
+              }
+            }
+          }
+
+          namespace $401 {
+            namespace Content {
+              export interface ApplicationJson {
+                error: "invalid_client";
                 error_description?: string;
               }
             }

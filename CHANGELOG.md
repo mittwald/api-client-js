@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.559.0](https://github.com/mittwald/api-client-js/compare/4.558.0...4.559.0) (2026-12-16)
+
+### Bug Fixes
+
+* **generator:** ignore oauth2 alternatives for headers when oauth is unsupported ([97ac603](https://github.com/mittwald/api-client-js/commit/97ac6039777c7f3b223c5cc8fc44606b8a6cafac))
+* **generator:** treat security requirements as alternatives for headers and let oauthUnsupported win ([746266d](https://github.com/mittwald/api-client-js/commit/746266d313b7051be3bfc58c9245449cd82bb85f))
+
+### Features
+
+* **generator:** support oauth2 security schemes and expose scopes in descriptors ([a5309bd](https://github.com/mittwald/api-client-js/commit/a5309bd914b5b9b951c778c6c1570f4fc0dc97c8))
+* update generated client ([721dd08](https://github.com/mittwald/api-client-js/commit/721dd085e3823df1a477024cb6b94393f58a37e1))
+
 # [4.558.0](https://github.com/mittwald/api-client-js/compare/4.557.0...4.558.0) (2026-12-15)
 
 ### Features
