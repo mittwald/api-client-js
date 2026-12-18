@@ -6,9 +6,8 @@ import { OpenAPIV3 } from "openapi-types";
  * parameters, several response statuses, and a security scheme. It exercises
  * the code generation model without the bulk of a real spec.
  *
- * Returned fresh on every call: building a `CodeGenerationModel` runs
- * `populateNullableTypes` over the document and mutates it in place, so a
- * shared instance would accumulate changes between tests.
+ * Returned fresh on every call, so a test that mutates the document cannot leak
+ * changes into other tests.
  */
 export const makePetstoreDoc = (): OpenAPIV3.Document => ({
   openapi: "3.0.3",
