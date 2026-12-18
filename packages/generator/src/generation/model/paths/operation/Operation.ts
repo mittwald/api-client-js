@@ -90,10 +90,9 @@ export class Operation {
       path: this.path.name.raw,
       method: this.httpMethod.raw.toUpperCase(),
       operationId: this.id.raw,
-      requestContentType: this.parameters.bodyMediaType
-        ? `\n          requestContentType: "${this.parameters.bodyMediaType}",`
-        : "",
-      oauthFields: [
+      optionalFields: [
+        this.parameters.bodyMediaType &&
+          `requestContentType: "${this.parameters.bodyMediaType}",`,
         this.scopes && `scopes: ${JSON.stringify(this.scopes)},`,
         this.oauthUnsupported && "oauthUnsupported: true,",
       ]
@@ -109,8 +108,8 @@ export class Operation {
         > = {
           path: "${t.path}",
           method: "${t.method}",
-          operationId: "${t.operationId}",${t.requestContentType}
-          ${t.oauthFields}
+          operationId: "${t.operationId}",
+          ${t.optionalFields}
         };
     `;
   }
