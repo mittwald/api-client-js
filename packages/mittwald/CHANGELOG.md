@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.566.0](https://github.com/mittwald/api-client-js/compare/4.565.1...4.566.0) (2026-12-18)
+
+### Bug Fixes
+
+* regenerate the client with json-schema-to-typescript v16 ([d98e474](https://github.com/mittwald/api-client-js/commit/d98e47471aeaafd2a320995a7f15a7dc5a8a3d05))
+
+### Features
+
+* update generated client ([f75449e](https://github.com/mittwald/api-client-js/commit/f75449e035dc4c15e90b77b96916da0cac462e9d)), closes [bcherny/json-schema-to-typescript#704](https://github.com/bcherny/json-schema-to-typescript/issues/704)
+
 ## [4.565.1](https://github.com/mittwald/api-client-js/compare/4.565.0...4.565.1) (2026-12-18)
 
 **Note:** Version bump only for package @mittwald/api-client
