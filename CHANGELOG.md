@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.565.1](https://github.com/mittwald/api-client-js/compare/4.565.0...4.565.1) (2026-12-18)
+
+### Bug Fixes
+
+* **commons:** read the HTTP error response off the original axios error ([#308](https://github.com/mittwald/api-client-js/issues/308)) ([6a98f84](https://github.com/mittwald/api-client-js/commit/6a98f8446d403f7443a16747208044784641e9bf))
+
 # [4.565.0](https://github.com/mittwald/api-client-js/compare/4.564.0...4.565.0) (2026-12-17)
 
 ### Features
