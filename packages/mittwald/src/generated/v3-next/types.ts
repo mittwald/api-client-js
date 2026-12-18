@@ -9476,7 +9476,7 @@ export declare namespace MittwaldAPIV3Next {
         disabled: boolean;
         id: string;
         /**
-         * Generated, immutable identifier of the Stack: `st-XXXXXX` for Stacks created through the API; the legacy default Stack of a Project (whose `id` equals the Project's `id`) uses the Project's short ID (`p-XXXXXX`) instead. Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
+         * Generated, immutable identifier of the Stack (`st-XXXXXX`). Legacy default Stacks (whose `id` equals the Project's `id`) keep the Project's short ID (`p-XXXXXX`). Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).
          *
          */
         prefix: string;
@@ -16936,6 +16936,38 @@ export declare namespace MittwaldAPIV3Next {
 
       export type DeMittwaldContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
+
+      export interface DeMittwaldContainerServiceOwnershipSummary {
+        id: string;
+        /**
+         * ID of the Project the Service belongs to.
+         */
+        projectId: string;
+        /**
+         * Short ID of the Service (`c-XXXXXX`), unique across all Services.
+         */
+        shortId: string;
+        /**
+         * ID of the Stack the Service belongs to.
+         */
+        stackId: string;
+      }
+
+      export interface DeMittwaldContainerStackSummary {
+        /**
+         * Whether the Stack is disabled, for example because its Project is disabled. Stored independently of `suspended`, so both can be true.
+         */
+        disabled: boolean;
+        id: string;
+        /**
+         * ID of the Project the Stack belongs to.
+         */
+        projectId: string;
+        /**
+         * Whether the Stack is suspended because its Project is suspended. Stored independently of `disabled`, so both can be true.
+         */
+        suspended: boolean;
+      }
     }
 
     namespace RequestSchemas {
@@ -30296,7 +30328,7 @@ export declare namespace MittwaldAPIV3Next {
                * Valid timezones can be retrieved via GET /v2/time-zones
                */
               timezone?: string;
-            };
+            } | null;
           }
 
           export type Header =
@@ -32768,7 +32800,7 @@ export declare namespace MittwaldAPIV3Next {
               expiresAt?: string | Date;
               message: string;
               startsAt?: string | Date;
-            };
+            } | null;
           }
 
           export type Header =
@@ -34192,7 +34224,7 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
-            notificationThresholdInBytes?: number;
+            notificationThresholdInBytes?: number | null;
           }
 
           export type Header =
@@ -34247,7 +34279,7 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
-            notificationThresholdInBytes?: number;
+            notificationThresholdInBytes?: number | null;
           }
 
           export type Header =
