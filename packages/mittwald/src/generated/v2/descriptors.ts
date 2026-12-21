@@ -13528,7 +13528,7 @@ export const getV2SignupMfa: OpenAPIOperation<
 };
 
 /**
- * Initialize Multi Factor Authentication. If successful, it needs to be confirmed, before usage of mfa.
+ * Initialize Multi Factor Authentication.
  * @deprecated
  */
 export const postV2SignupMfa: OpenAPIOperation<
@@ -23974,7 +23974,7 @@ export const userAuthenticate: OpenAPIOperation<
   operationId: "user-authenticate",
 };
 
-/** Authenticate an user with an access token retrieval key. */
+/** Authenticate a user with an access token retrieval key. */
 export const userAuthenticateWithAccessTokenRetrievalKey: OpenAPIOperation<
   RequestType<
     Simplify<MittwaldAPIV2.Paths.V2AuthenticateTokenRetrievalKey.Post.Parameters.RequestBody>,
@@ -25069,7 +25069,7 @@ export const userEditSshKey: OpenAPIOperation<
   operationId: "user-edit-ssh-key",
 };
 
-/** Remove a ssh-key. */
+/** Remove an ssh-key. */
 export const userDeleteSshKey: OpenAPIOperation<
   RequestType<
     Simplify<null>,
@@ -25545,7 +25545,7 @@ export const userUpdatePersonalInformation: OpenAPIOperation<
   operationId: "user-update-personal-information",
 };
 
-/** Initialize Multi Factor Authentication. If successful, it needs to be confirmed, before usage of mfa. */
+/** Initialize Multi Factor Authentication. */
 export const userInitMfa: OpenAPIOperation<
   RequestType<
     Simplify<MittwaldAPIV2.Paths.V2UsersSelfCredentialsInitMfa.Post.Parameters.RequestBody>,

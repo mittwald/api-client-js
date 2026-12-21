@@ -2344,7 +2344,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     ),
     /** Authenticate yourself to get an access token. */
     authenticate: this.requestFunctionFactory(descriptors.userAuthenticate),
-    /** Authenticate an user with an access token retrieval key. */
+    /** Authenticate a user with an access token retrieval key. */
     authenticateWithAccessTokenRetrievalKey: this.requestFunctionFactory(
       descriptors.userAuthenticateWithAccessTokenRetrievalKey,
     ),
@@ -2408,7 +2408,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     getSshKey: this.requestFunctionFactory(descriptors.userGetSshKey),
     /** Edit a stored ssh-key. */
     editSshKey: this.requestFunctionFactory(descriptors.userEditSshKey),
-    /** Remove a ssh-key. */
+    /** Remove an ssh-key. */
     deleteSshKey: this.requestFunctionFactory(descriptors.userDeleteSshKey),
     /** Delete your account and all your personal data. */
     deleteUser: this.requestFunctionFactory(descriptors.userDeleteUser),
@@ -2450,7 +2450,7 @@ export class MittwaldAPIV3NextClient extends ApiClientBase {
     updatePersonalInformation: this.requestFunctionFactory(
       descriptors.userUpdatePersonalInformation,
     ),
-    /** Initialize Multi Factor Authentication. If successful, it needs to be confirmed, before usage of mfa. */
+    /** Initialize Multi Factor Authentication. */
     initMfa: this.requestFunctionFactory(descriptors.userInitMfa),
     /** Initialize password reset process. */
     initPasswordReset: this.requestFunctionFactory(
