@@ -48948,6 +48948,13 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export type ApplicationJson =
@@ -49497,6 +49504,13 @@ export declare namespace MittwaldAPIV3Next {
             }
           }
 
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
+            }
+          }
+
           namespace $429 {
             namespace Content {
               export type ApplicationJson =
@@ -49535,6 +49549,13 @@ export declare namespace MittwaldAPIV3Next {
             namespace Content {
               export type ApplicationJson =
                 MittwaldAPIV3Next.Components.Responses.DeMittwaldCommonsValidationError.ApplicationJson;
+            }
+          }
+
+          namespace $403 {
+            namespace Content {
+              export type ApplicationJson =
+                MittwaldAPIV3Next.Components.Schemas.DeMittwaldCommonsError;
             }
           }
 
