@@ -40247,6 +40247,7 @@ export declare namespace MittwaldAPIV3Next {
               | "avatar"
               | "extensionAssetImage"
               | "extensionAssetVideo"
+              | "extensionIcon"
               | "anchorIcon"
               | "conversation";
           };

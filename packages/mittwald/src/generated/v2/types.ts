@@ -42321,6 +42321,7 @@ export declare namespace MittwaldAPIV2 {
               | "avatar"
               | "extensionAssetImage"
               | "extensionAssetVideo"
+              | "extensionIcon"
               | "anchorIcon"
               | "conversation";
           };
