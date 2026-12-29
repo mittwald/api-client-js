@@ -8973,6 +8973,7 @@ export declare namespace MittwaldAPIV3Next {
          * Whether the image config has ai generated data.
          */
         hasAiGeneratedData: boolean;
+        healthcheck?: MittwaldAPIV3Next.Components.Schemas.DeMittwaldContainerContainerImageConfigHealthcheck;
         /**
          * Whether ai generation is available for the image reference.
          */
@@ -10551,7 +10552,8 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldDatabaseCreateMySqlUser {
         /**
-         * An IP range (in CIDR notation) for which access should be allowed. This field currently has no effect.
+         * @deprecated
+         * Deprecated: has no effect, the value is stored but not evaluated.
          */
         accessIpMask?: string;
         /**
@@ -10578,7 +10580,8 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldDatabaseCreateMySqlUserWithDatabase {
         /**
-         * This field currently has no effect.
+         * @deprecated
+         * Deprecated: has no effect, the value is stored but not evaluated.
          */
         accessIpMask?: string;
         /**
@@ -10683,7 +10686,8 @@ export declare namespace MittwaldAPIV3Next {
 
       export interface DeMittwaldDatabaseMySqlUser {
         /**
-         * An IP range (in CIDR notation) for which access should be allowed. This field currently has no effect.
+         * @deprecated
+         * Deprecated: has no effect, the value is stored but not evaluated.
          */
         accessIpMask?: string;
         /**
@@ -16967,6 +16971,36 @@ export declare namespace MittwaldAPIV3Next {
          * Whether the Stack is suspended because its Project is suspended. Stored independently of `disabled`, so both can be true.
          */
         suspended: boolean;
+      }
+
+      /**
+       * Health check defined in the image (`HEALTHCHECK` instruction). Omitted if the image has none or disables it with `HEALTHCHECK NONE`. It is not applied automatically: a Service only uses the `healthcheck` it is configured with, whose limits the values of an image may exceed.
+       *
+       */
+      export interface DeMittwaldContainerContainerImageConfigHealthcheck {
+        /**
+         * Time between two checks. Omitted if the image does not define it.
+         */
+        interval?: string;
+        /**
+         * Number of consecutive failed checks after which the container counts as unhealthy. Omitted if the image does not define it.
+         *
+         */
+        retries?: number;
+        /**
+         * Time the container has to start before failed checks count. Omitted if the image does not define it.
+         *
+         */
+        start_period?: string;
+        /**
+         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` runs the command in a shell.
+         *
+         */
+        test: string[];
+        /**
+         * Time after which a single check counts as failed. Omitted if the image does not define it.
+         */
+        timeout?: string;
       }
     }
 
@@ -29271,6 +29305,10 @@ export declare namespace MittwaldAPIV3Next {
           };
 
           export interface RequestBody {
+            /**
+             * @deprecated
+             * Deprecated: has no effect, the value is stored but not evaluated.
+             */
             accessIpMask?: string;
             accessLevel: "full" | "readonly";
             description: string;
@@ -29375,7 +29413,8 @@ export declare namespace MittwaldAPIV3Next {
 
           export interface RequestBody {
             /**
-             * This field currently has no effect.
+             * @deprecated
+             * Deprecated: has no effect, the value is stored but not evaluated.
              */
             accessIpMask?: string;
             accessLevel?: "full" | "readonly";
