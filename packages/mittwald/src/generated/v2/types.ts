@@ -9941,6 +9941,36 @@ export declare namespace MittwaldAPIV2 {
         port: string;
       }
 
+      /**
+       * Health check defined in the image (`HEALTHCHECK` instruction). Omitted if the image has none or disables it with `HEALTHCHECK NONE`. It is not applied automatically: a Service only uses the `healthcheck` it is configured with, whose limits the values of an image may exceed.
+       *
+       */
+      export interface ContainerContainerImageConfigHealthcheck {
+        /**
+         * Time between two checks. Omitted if the image does not define it.
+         */
+        interval?: string;
+        /**
+         * Number of consecutive failed checks after which the container counts as unhealthy. Omitted if the image does not define it.
+         *
+         */
+        retries?: number;
+        /**
+         * Time the container has to start before failed checks count. Omitted if the image does not define it.
+         *
+         */
+        start_period?: string;
+        /**
+         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` runs the command in a shell.
+         *
+         */
+        test: string[];
+        /**
+         * Time after which a single check counts as failed. Omitted if the image does not define it.
+         */
+        timeout?: string;
+      }
+
       export interface ContainerContainerImageConfigVolume {
         /**
          * The description of the volume path.
@@ -10119,6 +10149,22 @@ export declare namespace MittwaldAPIV2 {
       export interface ContainerServiceLogsAnalysis {
         recommendation?: string;
         summary: string;
+      }
+
+      export interface ContainerServiceOwnershipSummary {
+        id: string;
+        /**
+         * ID of the Project the Service belongs to.
+         */
+        projectId: string;
+        /**
+         * Short ID of the Service (`c-XXXXXX`), unique across all Services.
+         */
+        shortId: string;
+        /**
+         * ID of the Stack the Service belongs to.
+         */
+        stackId: string;
       }
 
       export interface ContainerServicePullImageWebhookResponse {
@@ -10391,6 +10437,22 @@ export declare namespace MittwaldAPIV2 {
           timezone?: string;
         } | null;
         volumes: MittwaldAPIV2.Components.Schemas.ContainerVolumeResponse[];
+      }
+
+      export interface ContainerStackSummary {
+        /**
+         * Whether the Stack is disabled, for example because its Project is disabled. Stored independently of `suspended`, so both can be true.
+         */
+        disabled: boolean;
+        id: string;
+        /**
+         * ID of the Project the Stack belongs to.
+         */
+        projectId: string;
+        /**
+         * Whether the Stack is suspended because its Project is suspended. Stored independently of `disabled`, so both can be true.
+         */
+        suspended: boolean;
       }
 
       export interface ContainerTemplate {
@@ -17816,68 +17878,6 @@ export declare namespace MittwaldAPIV2 {
 
       export type ContainerVolumeSortOrder =
         "nameAsc" | "nameDesc" | "storageAsc" | "storageDesc";
-
-      export interface ContainerServiceOwnershipSummary {
-        id: string;
-        /**
-         * ID of the Project the Service belongs to.
-         */
-        projectId: string;
-        /**
-         * Short ID of the Service (`c-XXXXXX`), unique across all Services.
-         */
-        shortId: string;
-        /**
-         * ID of the Stack the Service belongs to.
-         */
-        stackId: string;
-      }
-
-      export interface ContainerStackSummary {
-        /**
-         * Whether the Stack is disabled, for example because its Project is disabled. Stored independently of `suspended`, so both can be true.
-         */
-        disabled: boolean;
-        id: string;
-        /**
-         * ID of the Project the Stack belongs to.
-         */
-        projectId: string;
-        /**
-         * Whether the Stack is suspended because its Project is suspended. Stored independently of `disabled`, so both can be true.
-         */
-        suspended: boolean;
-      }
-
-      /**
-       * Health check defined in the image (`HEALTHCHECK` instruction). Omitted if the image has none or disables it with `HEALTHCHECK NONE`. It is not applied automatically: a Service only uses the `healthcheck` it is configured with, whose limits the values of an image may exceed.
-       *
-       */
-      export interface ContainerContainerImageConfigHealthcheck {
-        /**
-         * Time between two checks. Omitted if the image does not define it.
-         */
-        interval?: string;
-        /**
-         * Number of consecutive failed checks after which the container counts as unhealthy. Omitted if the image does not define it.
-         *
-         */
-        retries?: number;
-        /**
-         * Time the container has to start before failed checks count. Omitted if the image does not define it.
-         *
-         */
-        start_period?: string;
-        /**
-         * The check to run: `["CMD", <executable>, <args>...]` runs the executable directly, `["CMD-SHELL", <command>]` runs the command in a shell.
-         *
-         */
-        test: string[];
-        /**
-         * Time after which a single check counts as failed. Omitted if the image does not define it.
-         */
-        timeout?: string;
-      }
     }
 
     namespace RequestSchemas {
